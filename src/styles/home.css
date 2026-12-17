@@ -11,9 +11,16 @@
 .hero-grid { /* width comes from .container, so the hero lines up with the sections below */ display: grid; gap: var(--space-6); align-items: center; }
 .hero-copy { container-type: inline-size; min-width: 0; }
 .hero-title span { white-space: nowrap; }
+/* Signature image in place of the word "Amy" (the word stays for screen readers and Google) */
+.hero-signature img {
+  display: inline-block; height: 2.2em; width: auto;
+  vertical-align: -0.6em; margin: -0.7em 0.02em -0.6em -0.09em;
+  /* Positioned so the tip of the "A" meets the bottom of "Hello, I’m Amanda but" */
+  position: relative; top: -0.38em;
+}
 .hero-title {
   /* Scales with the text column so each line always fits on one line; 64px max */
-  font-size: min(4rem, 8.9cqi);
+  font-size: min(4rem, 8.3cqi);
   font-weight: 600; line-height: 1.1; letter-spacing: -0.5px;
   color: #4b4b4b;
   margin-bottom: 1.8rem;

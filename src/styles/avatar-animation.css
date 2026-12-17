@@ -41,6 +41,7 @@
     width: var(--aa-w);
     /* right edge sits one page-margin past the column, i.e. pushed right */
     margin-left: calc(100% - var(--aa-w) + var(--gutter)); margin-right: 0;
+    translate: -10% 0; /* nudged 10% of its width to the left */
   }
 }
 .hero { overflow-x: clip; } /* never cause sideways scrolling */
