@@ -2,13 +2,18 @@
 /* Hero — matches the original site: 58px / 31px at desktop, hard rose→teal split */
 .hero {
   background: var(--color-surface-alt);
-  min-height: calc(100svh - 4.5rem);
-  display: grid; align-items: center;
-  padding-block: var(--space-8);
+  /* Height comes from the content (the tall avatar), so there's no empty band
+     before Selected Work; content starts close to the menu */
+  display: grid; align-items: start;
+  padding-top: var(--space-6);
+  padding-bottom: 0;
 }
-.hero-grid { width: min(100% - 2 * var(--gutter), 70rem); margin-inline: auto; display: grid; gap: var(--space-6); align-items: center; }
+.hero-grid { /* width comes from .container, so the hero lines up with the sections below */ display: grid; gap: var(--space-6); align-items: center; }
+.hero-copy { container-type: inline-size; min-width: 0; }
+.hero-title span { white-space: nowrap; }
 .hero-title {
-  font-size: clamp(2rem, 1.2rem + 3.4vw, 4rem); /* 64px on desktop, 32px on small phones */
+  /* Scales with the text column so each line always fits on one line; 64px max */
+  font-size: min(4rem, 8.9cqi);
   font-weight: 600; line-height: 1.1; letter-spacing: -0.5px;
   color: #4b4b4b;
   margin-bottom: 1.8rem;

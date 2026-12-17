@@ -1,0 +1,81 @@
+---
+// Animated hero avatar: floats, sways its head (WebGL), tilts toward the pointer and winks.
+// Respects prefers-reduced-motion; falls back to the plain image without WebGL.
+import '../styles/avatar-animation.css';
+---
+
+<div class="aa" data-amy-avatar role="img" aria-label="Animated illustration of Amy in a black leather jacket, pink lace top and black jeans">
+  <div class="aa-tilt">
+    <div class="aa-glow"></div>
+    <div class="aa-who"><div class="aa-float"><div class="aa-pic"><div class="aa-body"><div class="aa-head"><img class="aa-img" src="/images/hero-avatar-anim.webp" alt="" width="768" height="1152" fetchpriority="high" /><img class="aa-lid" src="/images/hero-avatar-wink.webp" alt="" width="124" height="86" /><canvas class="aa-gl" aria-hidden="true"></canvas><div class="aa-shine"></div></div></div><span class="aa-burst"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.7 5.6 4.4 9.3 10 10-5.6.7-9.3 4.4-10 10-.7-5.6-4.4-9.3-10-10C5.6 9.3 9.3 5.6 10 0z"/></svg></span></div></div></div>
+    <div class="aa-sparks"></div>
+  </div>
+</div>
+
+<script is:inline>
+/* Amy avatar animation: initialises every [data-amy-avatar] on the page */
+(function(){
+const WINK_EVERY_MS=7000, HEAD_SWAY_DEG=1.6, TILT_DEG=9;
+const STAR='<svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.7 5.6 4.4 9.3 10 10-5.6.7-9.3 4.4-10 10-.7-5.6-4.4-9.3-10-10C5.6 9.3 9.3 5.6 10 0z"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function init(root){
+  if(root.dataset.aaReady)return;root.dataset.aaReady='1';
+  const tilt=root.querySelector('.aa-tilt'),pic=root.querySelector('.aa-pic'),img=root.querySelector('.aa-img'),lid=root.querySelector('.aa-lid'),shine=root.querySelector('.aa-shine'),cv=root.querySelector('.aa-gl');
+  shine.style.setProperty('--m',`url(${img.src})`);
+  // sparkles
+  root.querySelector('.aa-sparks').innerHTML=[[14,22,0],[86,26,.8],[10,60,1.6],[90,64,2.2]].map(([x,y,d])=>`<span class="aa-spark" style="left:${x}%;top:${y}%;animation-delay:${d}s">${STAR}</span>`).join('');
+  // wink
+  let wt;
+  function wink(){pic.classList.remove('aa-winking');void pic.offsetWidth;pic.classList.add('aa-winking');clearTimeout(wt);wt=setTimeout(()=>pic.classList.remove('aa-winking'),520)}
+  root.querySelector('.aa-body').addEventListener('click',wink);
+  if(!reduce){setTimeout(wink,2200);setInterval(wink,WINK_EVERY_MS)}
+  // 3D tilt toward the pointer
+  let tx=0,ty=0,cx=0,cy=0,last=-1e9;
+  function aim(e){const r=root.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.8)));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*.8)));last=performance.now()}
+  addEventListener('pointermove',aim,{passive:true});addEventListener('pointerdown',aim,{passive:true});
+  function frame(now){
+    if(now-last>2500){tx=Math.sin(now/2600)*.45;ty=Math.sin(now/3700)*.2}
+    cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+    tilt.style.transform=`rotateY(${cx*TILT_DEG}deg) rotateX(${-cy*TILT_DEG*.66}deg)`;
+    shine.style.setProperty('--sx',`${50+cx*30}%`);shine.style.setProperty('--sy',`${30+cy*20}%`);
+    requestAnimationFrame(frame)}
+  if(!reduce)requestAnimationFrame(frame);
+  // head motion: warps only the head and upper hair, pinned at the neck (WebGL)
+  const g=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+  const ready=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=>{im.addEventListener('load',r);im.addEventListener('error',r)});
+  if(g)Promise.all([ready(img),ready(lid)]).then(()=>{try{
+    const vs='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    const fs=`precision mediump float;varying vec2 v;uniform sampler2D tB,tL;uniform float ang,nod,wk;
+    const vec2 piv=vec2(.5,.42);const vec2 ar=vec2(.6667,1.);const vec2 lp=vec2(.5322,.2357);const vec2 ls=vec2(.1611,.0742);
+    void main(){float w=1.-smoothstep(.37,.47,v.y);float a=-ang*w;vec2 q=(v-piv)*ar;
+      vec2 s=piv+vec2(cos(a)*q.x-sin(a)*q.y,sin(a)*q.x+cos(a)*q.y)/ar;s.y-=nod*w;
+      vec4 b=texture2D(tB,s);vec2 lu=(s-lp)/ls;vec4 l=vec4(0.);
+      if(lu.x>0.&&lu.x<1.&&lu.y>0.&&lu.y<1.)l=texture2D(tL,lu)*wk;
+      gl_FragColor=l+b*(1.-l.a);}`;
+    const sh=(type,src)=>{const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw g.getShaderInfoLog(s);return s};
+    const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,vs));g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);g.useProgram(pr);
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+    const loc=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
+    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    const tex=(im,unit)=>{g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);
+      for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v)};
+    tex(img,0);tex(lid,1);
+    g.uniform1i(g.getUniformLocation(pr,'tB'),0);g.uniform1i(g.getUniformLocation(pr,'tL'),1);
+    const uA=g.getUniformLocation(pr,'ang'),uN=g.getUniformLocation(pr,'nod'),uW=g.getUniformLocation(pr,'wk');
+    g.clearColor(0,0,0,0);
+    let wk=0,pt=performance.now();
+    const size=()=>{const r=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(W&&H&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H;g.viewport(0,0,W,H)}};
+    const draw=now=>{size();const dt=Math.min(50,now-pt);pt=now;
+      const target=pic.classList.contains('aa-winking')?1:0;wk+=Math.sign(target-wk)*Math.min(Math.abs(target-wk),dt/70);
+      const deg=reduce?0:Math.sin(now/3100)*HEAD_SWAY_DEG+Math.sin(now/1700)*.5+cx*2.2;
+      g.uniform1f(uA,deg*Math.PI/180);g.uniform1f(uN,reduce?0:Math.sin(now/4300)*.003);g.uniform1f(uW,wk);
+      g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLE_STRIP,0,4);
+      if(!reduce)requestAnimationFrame(draw)};
+    pic.classList.add('aa-glon');requestAnimationFrame(draw);
+    if(reduce)addEventListener('resize',()=>requestAnimationFrame(draw));
+  }catch(e){pic.classList.remove('aa-glon')}});
+}
+const start=()=>document.querySelectorAll('[data-amy-avatar]').forEach(init);
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
+})();
+</script>

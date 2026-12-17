@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
+import AnimatedAvatar from '../components/AnimatedAvatar.astro';
 import { site, hero, about, services, experience, formatMonth } from '../data/site';
 import '../styles/home.css';
 
@@ -16,12 +17,12 @@ const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title" class="hero-title">{hero.titleLines[0]}<br />{hero.titleLines[1]}</h1>
+        <h1 id="hero-title" class="hero-title"><span>{hero.titleLines[0]}</span><br /><span>{hero.titleLines[1]}</span></h1>
         <p class="hero-subtitle">{hero.subtitle}</p>
         <a href="#work" class="hero-link">— See my work</a>
       </div>
       <div class="hero-avatar">
-        <img src="/images/hero-avatar-v3.webp" alt="Illustrated avatar of Amy in a black leather jacket, holding a stylus" width="721" height="1224" fetchpriority="high" onerror="this.style.display='none'" />
+        <AnimatedAvatar />
       </div>
     </div>
   </section>
