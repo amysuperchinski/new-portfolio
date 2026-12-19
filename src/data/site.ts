@@ -147,7 +147,7 @@ export const experience: Job[] = [
     "summary": "Owned the end-to-end redesign of the company's website — a genetic-testing product where trust and clarity are what turn a visitor into a customer.",
     "highlights": [
       "Redesigned the site end-to-end, rebuilding the information architecture and user flow so dense scientific content became a path a non-expert could follow.",
-      "Improved how the product was communicated and increased the perceived reliability of its services by 40%, measured by testing the new design with the internal team and customers."
+      "Gathered feedback from 15 customers, investors and team members before launch, who rated the new site more trustworthy and easier to understand."
     ]
   }
 ];
