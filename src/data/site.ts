@@ -24,7 +24,7 @@ export const hero = {
   // Each item is one line of the hero heading (the break after "but" is intentional).
   titleLines: ['Hello, I’m Amanda but', 'you can call me Amy.'],
   subtitle:
-    'I’m a Senior Product Designer focused on accessible, human-centered solutions for complex products.',
+    'I’m a Senior Product Designer for complex products: dashboards, multi-step workflows and operational tools, mostly in fintech and payments.',
 };
 
 export const about = {
