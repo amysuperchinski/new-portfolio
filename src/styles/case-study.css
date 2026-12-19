@@ -136,3 +136,6 @@
 .cs-request .btn-outline-light { background: transparent; color: var(--color-on-dark); border-color: var(--color-on-dark); cursor: pointer; }
 .cs-request .btn-outline-light:hover, .cs-request .btn-outline-light[aria-expanded="true"] { background: rgb(255 255 255 / 0.12); }
 .private-access[hidden] { display: none; }
+
+/* Small italic note after a section (e.g. credit to the team) */
+.prose p.cs-note, .cs .prose p.cs-note { font-size: 0.9em; font-style: italic; color: var(--color-ink-soft); }

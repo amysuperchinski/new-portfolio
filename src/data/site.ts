@@ -119,7 +119,7 @@ export const experience: Job[] = [
     "location": "Remote · Rio de Janeiro, Brazil · Online education",
     "summary": "End-to-end product design on the mobile squad of one of Brazil's largest online education platforms, from discovery through engineering handoff, for an app used by more than 30,000 students.",
     "highlights": [
-      "Designed and shipped a new notifications feature that reached 80% approval in beta, contributing to a 20% lift in student activity and an increase of at least 70% in student satisfaction.",
+      "Designed and shipped a new notifications feature that 80% of beta students found useful, contributing to a 20%+ lift in student activity alongside gains in satisfaction, time in app and task completion.",
       "Ran discovery alongside the product manager — user interviews that surfaced the problems and opportunities feeding the squad's roadmap.",
       "Partnered with the accessibility team to deliver dark mode and high-contrast mode, making the app usable in dim light and for users with reduced vision.",
       "Translated learning-journey requirements into native iOS and Android patterns, prepared specs and handoff, and reviewed the build against the design."
