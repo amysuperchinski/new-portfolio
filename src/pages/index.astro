@@ -84,13 +84,16 @@ const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
     </div>
 
     <div class="container services">
-      <h3 class="services-title">What I Can Contribute To</h3>
+      <h3 class="services-title">How I Work</h3>
       <ul class="services-grid" role="list">
         {services.map((s) => (
           <li class="service">
-            <ServiceIcon name={s.icon} />
-            <h4>{s.title}</h4>
+            <div class="service-head">
+              <ServiceIcon name={s.icon} />
+              <h4>{s.title}</h4>
+            </div>
             <p>{s.text}</p>
+            <p class="service-see">See: {s.links.map((l, i) => (<>{i > 0 && ', '}<a href={l.href}>{l.label}</a></>))}</p>
           </li>
         ))}
       </ul>

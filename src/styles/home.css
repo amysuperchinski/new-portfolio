@@ -88,14 +88,18 @@
 
 .services { margin-top: var(--space-9); }
 .services-title { font-size: var(--text-lg); font-weight: 500; color: var(--color-muted); margin-bottom: var(--space-6); }
-.services-grid { list-style: none; padding: 0; display: grid; gap: var(--space-5); }
-@media (min-width: 700px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
+.services-grid { list-style: none; padding: 0; display: grid; gap: var(--space-7); }
+@media (min-width: 700px) { .services-grid { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-8); } }
+.service-head { display: flex; align-items: center; gap: var(--space-3); }
+.service-head .service-icon { flex: none; margin-bottom: 0; }
 .service { border-top: 1px solid #d9d9d9; /* same light line as the footer */ padding-top: var(--space-5); }
 .service-num { font-family: var(--font-serif); font-size: var(--text-xl); color: var(--color-rose); }
 .service-icon { display: block; color: var(--color-teal); margin-bottom: var(--space-4); }
 .service h4 { font-size: var(--text-md); font-weight: 600; }
 .service p { margin-top: var(--space-2); color: var(--color-ink-soft); font-size: var(--text-sm); }
+.service .service-see { margin-top: var(--space-3); color: var(--color-muted); }
+.service-see a { color: var(--color-teal-strong); text-underline-offset: 3px; }
+.service-see a:hover { color: var(--color-ink); }
 
 /* Experience */
 .experience { background: var(--color-rose-soft); }

@@ -38,24 +38,34 @@ export const about = {
 
 export const services = [
   {
-    title: 'User Research & Insights',
+    title: 'Research that changes the roadmap',
     icon: 'research' as const,
-    text: 'Conducting qualitative and quantitative research to uncover user needs, pain points, and motivations — turning insights into actionable design opportunities.',
+    text: 'I talk to users before I design. At Descomplica, interviews showed that students study in the gaps of their day, which led us to build audio lessons, offline downloads and dark mode in place of more features.',
+    links: [{ label: 'Descomplica Mobile', href: '/work/descomplica-mobile/' }],
   },
   {
-    title: 'Experience Strategy',
-    icon: 'strategy' as const,
-    text: 'Defining product vision and UX strategies that align user goals with business objectives, ensuring cohesive and impactful experiences across platforms.',
-  },
-  {
-    title: 'Interaction & Interface Design',
+    title: 'Clear interfaces for complex, live data',
     icon: 'interface' as const,
-    text: 'Creating seamless interactions and visually consistent interfaces that enhance usability, accessibility, and brand identity.',
+    text: 'I design tools people use under pressure. For Vision Next, that means helping support agents read real-time account and transaction data while they’re on a call with a customer.',
+    links: [{ label: 'Fiserv Vision Next', href: '/work/fiserv/' }],
   },
   {
-    title: 'Design Systems & Consistency',
+    title: 'Design systems as products',
     icon: 'systems' as const,
-    text: 'Developing scalable design systems to ensure visual coherence, improve efficiency, and support product growth across teams.',
+    text: 'At IcPay, the type scale, color tokens and components I created for the brand grew into the product’s design system. On Vision Next, I keep the system consistent across the app and propose new components through its governance process.',
+    links: [
+      { label: 'IcPay', href: '/work/icpay/' },
+      { label: 'Fiserv Vision Next', href: '/work/fiserv/' },
+    ],
+  },
+  {
+    title: 'Accessibility as part of done',
+    icon: 'accessibility' as const,
+    text: 'I design to WCAG guidelines and push for accessible patterns wherever I work. On Vision Next, I check and design every component against WCAG AA. At Descomplica, I worked with the accessibility team to design a high-contrast mode for students with low vision.',
+    links: [
+      { label: 'Fiserv Vision Next', href: '/work/fiserv/' },
+      { label: 'Descomplica Mobile', href: '/work/descomplica-mobile/' },
+    ],
   },
 ];
 
