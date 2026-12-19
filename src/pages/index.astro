@@ -59,7 +59,19 @@ const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
   <section id="about" class="section about" aria-labelledby="about-title">
     <div class="container about-grid">
       <div class="about-portrait">
-        <img src="/images/about-avatar-cat-white.webp" alt="Illustrated avatar of Amy in a black leather jacket, holding her fluffy black cat" width="1086" height="1448" loading="lazy" />
+        <video class="about-video" autoplay muted loop playsinline preload="metadata" width="834" height="1112"
+          poster="/images/about-cat-hd-poster.webp"
+          aria-label="Animated illustration of Amy in a black leather jacket, holding her fluffy black cat">
+          <source src="/images/about-cat-hd.webm" type="video/webm" />
+          <source src="/images/about-cat-hd.mp4" type="video/mp4" />
+        </video>
+        <p class="about-note">In my free time you can find me going to gigs, painting abstract pieces and spending time with my cat.</p>
+        <script is:inline>
+          // Respect "reduce motion": show the still first frame instead of playing
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.about-video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+          }
+        </script>
       </div>
       <div class="about-copy">
         <p class="eyebrow">About</p>

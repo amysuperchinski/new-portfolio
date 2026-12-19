@@ -60,6 +60,14 @@
 /* About */
 .about-grid { display: grid; gap: var(--space-7); align-items: center; }
 @media (min-width: 900px) { .about-grid { grid-template-columns: 5fr 7fr; gap: var(--space-9); } }
+.about-portrait video { display: block; width: min(100%, 26rem); height: auto; margin-inline: auto; background: #fff; }
+.about-note {
+  width: min(100%, 26rem); margin: calc(-1 * var(--space-7)) auto 0; /* overlaps the bottom of the animation */
+  position: relative; z-index: 1;
+  padding: var(--space-4) var(--space-5);
+  background: #e4f2ee; border-radius: var(--radius-md);
+  color: var(--color-ink-soft); font-size: var(--text-sm); line-height: 1.5;
+}
 .about-portrait img { width: min(100%, 26rem); height: auto; margin-inline: auto; }
 .about-portrait-empty { display: none; }
 .about-portrait.is-empty .about-portrait-empty {
