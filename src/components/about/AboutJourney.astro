@@ -1,0 +1,16 @@
+---
+import { aboutJourney as c } from '../../data/about';
+import { splitEmphasis } from '../../utils/emphasis';
+import '../../styles/about.css';
+---
+
+<section class="about-section about-journey" aria-labelledby="about-journey-title">
+  <div class="container about-split">
+    <h2 id="about-journey-title" class="about-h2">{c.title}</h2>
+    <div class="about-prose">
+      {c.body.map((p) => (
+        <p>{splitEmphasis(p, c.emphasis).map((part) => (part.em ? <strong>{part.text}</strong> : part.text))}</p>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+// "Life beyond the screen". Shows the gallery when photos exist (see src/data/gallery.ts),
+// otherwise a short text version. Everything is readable without JavaScript: the script only
+// turns the stacked categories into a category switcher.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { aboutLife } from '../../data/about';
+import { galleryCategories, type GalleryCategory } from '../../data/gallery';
+
+interface Props { categories?: GalleryCategory[] } // overridable for local testing only
+const source = Astro.props.categories ?? galleryCategories;
+
+// Keep only photos whose file really exists, and only categories that have photos
+const publicDir = join(process.cwd(), 'public');
+const categories = source
+  .map((c) => ({ ...c, images: c.images.filter((img) => existsSync(join(publicDir, img.src))) }))
+  .filter((c) => c.images.length > 0);
+const multiple = categories.length > 1;
+const meta = (img: GalleryCategory['images'][number]) => [img.caption, img.location, img.year].filter(Boolean).join(' · ');
+import '../../styles/about.css';
+---
+
+<section class="about-section about-life" aria-labelledby="about-life-title">
+  <div class="container">
+    <h2 id="about-life-title" class="about-h2">{aboutLife.title}</h2>
+
+    {categories.length === 0 ? (
+      <div class="about-life-text about-prose">
+        {aboutLife.fallback.map((p) => <p>{p}</p>)}
+      </div>
+    ) : (
+      <div class="gallery" data-gallery>
+        {multiple && (
+          <div class="gallery-tabs" role="tablist" aria-label="Photo categories" hidden data-gallery-tabs>
+            {categories.map((c, i) => (
+              <button type="button" role="tab" id={`gallery-tab-${c.id}`} aria-controls={`gallery-panel-${c.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.label}</button>
+            ))}
+          </div>
+        )}
+        {categories.map((c) => (
+          <div class="gallery-panel" id={`gallery-panel-${c.id}`} data-gallery-panel
+            aria-labelledby={multiple ? `gallery-tab-${c.id}` : undefined}>
+            {multiple && <h3 class="gallery-label">{c.label}</h3>}
+            <p class="gallery-intro">{c.intro}</p>
+            <div class="gallery-grid" data-count={Math.min(c.images.length, 4)}>
+              {c.images.map((img, i) => (
+                <figure class={`gallery-item${i === 0 ? ' is-lead' : ''}`}>
+                  <img src={img.src} width={img.width} height={img.height} alt={img.alt}
+                    loading="lazy" decoding="async" style={img.aspect ? `aspect-ratio: ${img.aspect}; object-fit: cover` : undefined} />
+                  {meta(img) && <figcaption>{meta(img)}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+{categories.length > 1 && <script>import '../../scripts/about-gallery';</script>}

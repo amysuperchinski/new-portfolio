@@ -1,10 +1,20 @@
 ---
-// Dedicated About page. Sections are separate components so new ones can be added below the intro.
+// Dedicated About page. Each section is its own component; add new ones in reading order.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutIntro from '../../components/about/AboutIntro.astro';
+import AboutJourney from '../../components/about/AboutJourney.astro';
+import AboutQuestions from '../../components/about/AboutQuestions.astro';
+import AboutGallery from '../../components/about/AboutGallery.astro';
+import AboutEducation from '../../components/about/AboutEducation.astro';
+import AboutClosing from '../../components/about/AboutClosing.astro';
 import { aboutMeta } from '../../data/about';
 ---
 
 <BaseLayout fullTitle={aboutMeta.title} description={aboutMeta.description}>
   <AboutIntro />
+  <AboutJourney />
+  <AboutQuestions />
+  <AboutGallery />
+  <AboutEducation />
+  <AboutClosing />
 </BaseLayout>

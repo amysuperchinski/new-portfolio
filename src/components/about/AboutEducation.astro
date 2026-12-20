@@ -1,0 +1,31 @@
+---
+import { aboutEducation as edu, aboutExploring as now } from '../../data/about';
+import { site } from '../../data/site';
+import '../../styles/about.css';
+---
+
+<section class="about-section about-learning" aria-label="Education and current interests">
+  <div class="container about-learning-grid">
+    <div class="about-learning-col">
+      <h2 class="about-h2 about-h2--small">{edu.title}</h2>
+      <ul class="edu-list" role="list">
+        {edu.schools.map((s) => (
+          <li class="edu-item">
+            <h3 class="edu-school">{s.institution}</h3>
+            {s.courses.length > 1
+              ? <ul class="edu-courses" role="list">{s.courses.map((c) => <li>{c}</li>)}</ul>
+              : <p class="edu-courses">{s.courses[0]}</p>}
+          </li>
+        ))}
+      </ul>
+      <a class="about-link" href={site.cv}>
+        {edu.cvLabel}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+      </a>
+    </div>
+    <div class="about-learning-col">
+      <h2 class="about-h2 about-h2--small">{now.title}</h2>
+      <div class="about-prose">{now.body.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </div>
+</section>

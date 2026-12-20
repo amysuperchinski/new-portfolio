@@ -1,0 +1,25 @@
+---
+import { aboutQuestions as c } from '../../data/about';
+const pad = (n: number) => String(n).padStart(2, '0');
+import '../../styles/about.css';
+---
+
+<section class="about-section about-questions" aria-labelledby="about-questions-title">
+  <div class="container">
+    <h2 id="about-questions-title" class="about-h2">{c.title}</h2>
+    <ol class="aq-list" role="list">
+      {c.items.map((item, i) => {
+        const [before, after] = item.link ? item.answer.split(item.link.text) : [item.answer];
+        return (
+          <li class="aq-row">
+            <span class="aq-num" aria-hidden="true">{pad(i + 1)}</span>
+            <h3 class="aq-question">{item.question}</h3>
+            <p class="aq-answer">
+              {item.link && after !== undefined ? <>{before}<a href={item.link.href}>{item.link.text}</a>{after}</> : item.answer}
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import { aboutClosing as c } from '../../data/about';
+import { site } from '../../data/site';
+import '../../styles/about.css';
+import '../../styles/contact.css'; // same look as the homepage contact section
+---
+
+<section class="contact about-closing" aria-labelledby="about-closing-title">
+  <div class="container">
+    <h2 id="about-closing-title" class="contact-title">{c.title}</h2>
+    <hr class="contact-divider" />
+    <p class="contact-text">{c.text}</p>
+    <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+    <div>
+      <a class="about-link" href={c.workHref}>
+        {c.workLabel}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+      </a>
+    </div>
+  </div>
+</section>

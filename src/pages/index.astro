@@ -6,6 +6,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 import AnimatedAvatar from '../components/AnimatedAvatar.astro';
 import { site, hero, about, services, experience, formatMonth, workCards } from '../data/site';
 import '../styles/home.css';
+import '../styles/contact.css';
 
 // The "Get to know me better" link only appears once the About page exists, so it's never a broken link.
 const hasAboutPage = Object.keys(import.meta.glob(['./about.astro', './about.mdx', './about/index.astro', './about/index.mdx'])).length > 0;

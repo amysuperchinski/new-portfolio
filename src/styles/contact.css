@@ -1,0 +1,22 @@
+/* Contact block: homepage contact section and the About page closing share this look. */
+.contact { padding-top: var(--section-y); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+.contact-title {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);   /* 48px at desktop */
+  font-weight: 400; line-height: 1.3; letter-spacing: 0;
+  color: #191919;
+}
+.contact-divider {
+  width: min(100%, 465px);
+  height: 4px; border: 0; margin: 36px 0 44px;
+  background: #000000;
+}
+.contact-text { font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); color: #191919; } /* 20px */
+.contact-email {
+  display: inline-block; margin-top: var(--space-1);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);  /* 36px */
+  font-weight: 600; text-decoration: none; overflow-wrap: anywhere;
+  background: linear-gradient(90deg, #e6a1a9 33.654%, #7cceae 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.contact-email:hover { text-decoration: underline; text-decoration-color: #7cceae; }
+@media (max-width: 699px) { .contact-break { display: none; } }
