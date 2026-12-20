@@ -7,6 +7,8 @@ import AnimatedAvatar from '../components/AnimatedAvatar.astro';
 import { site, hero, about, services, experience, formatMonth, workCards } from '../data/site';
 import '../styles/home.css';
 
+// The "Get to know me better" link only appears once the About page exists, so it's never a broken link.
+const hasAboutPage = Object.keys(import.meta.glob(['./about.astro', './about.mdx', './about/index.astro', './about/index.mdx'])).length > 0;
 const projects = (await getCollection('work', ({ data, id }) => !data.draft && id in workCards)).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -77,10 +79,18 @@ const projects = (await getCollection('work', ({ data, id }) => !data.draft && i
       <div class="about-copy">
         <p class="eyebrow">About</p>
         <h2 id="about-title" class="about-intro">{about.intro}</h2>
-        {about.body.map((para) => <p class="about-body">{para}</p>)}
-        <ul class="skills" role="list" aria-label="Core skills">
-          {about.skills.map((s) => <li>{s}</li>)}
-        </ul>
+        {about.body.map((para) => {
+          const [before, after] = para.split(about.emphasis);
+          return after === undefined
+            ? <p class="about-body">{para}</p>
+            : <p class="about-body">{before}<strong class="about-em">{about.emphasis}</strong>{after}</p>;
+        })}
+        {hasAboutPage && (
+          <a class="about-cta" href={about.cta.href}>
+            {about.cta.label}
+            <svg class="about-cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+          </a>
+        )}
       </div>
     </div>
 

@@ -30,11 +30,15 @@ export const hero = {
 export const about = {
   intro: 'A little more about me.',
   body: [
-    'I’ve been designing digital experiences since 2013, working everywhere from early-stage startups to global technology companies.',
-    'Over the years, I’ve developed a particular interest in products where complexity is unavoidable. Financial platforms, operational tools and information-heavy experiences are where I enjoy working most.',
-    'I like understanding how things work beneath the interface. That means collaborating closely with engineers, questioning requirements, exploring edge cases and building interactive prototypes to test ideas early.',
-    'Accessibility is a fundamental part of how I design. I believe people should be able to use a product confidently, regardless of their abilities or circumstances.',
+    'I’m a Brazilian Product Designer with a background in visual design and a particular interest in the intersection of design, technology and accessibility.',
+    'Having worked across early-stage startups and global companies, I’ve learned to navigate ambiguity, collaborate closely with engineers and balance the finer details of an interface with the bigger picture of a product.',
+    'I’m naturally curious, a little obsessive about details, and always looking for an excuse to learn something new.',
   ],
+  // Gently emphasised inside the first paragraph
+  emphasis: 'design, technology and accessibility',
+  // Link to the dedicated About page. Only shown once src/pages/about exists (see index.astro).
+  cta: { label: 'Get to know me better', href: '/about/' },
+  // Not shown on the homepage any more (How I Work covers these); kept for reuse on the About page.
   skills: ['Interface Design', 'Accessibility', 'User-Centered Design', 'Design Systems', 'UX Research', 'Strategic Design', 'User Journeys', 'Service Design'],
 };
 
