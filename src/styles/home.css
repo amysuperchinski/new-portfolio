@@ -30,7 +30,12 @@
 }
 /* Only two phrases in colour */
 .hero-subtitle strong { font-weight: inherit; }
-.hero-subtitle .hl-rose { color: #a85563; }
+.hero-subtitle .hl-rose {
+  /* Highlighter look, same as the About page statement: dark text on a soft pink block */
+  color: var(--color-ink); background: var(--color-rose-soft);
+  padding: 0 0.06em 0.04em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; /* tidy if it wraps */
+}
 .hero-subtitle .hl-teal { color: #2f7a70; }
 .hero-context {
   margin-top: var(--space-4);

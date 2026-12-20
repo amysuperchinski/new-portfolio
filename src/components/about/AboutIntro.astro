@@ -1,9 +1,10 @@
 ---
 // About page introduction: heading with the site signature, personal intro, one printed photo.
 import { aboutIntro as c } from '../../data/about';
+import { splitEmphasis } from '../../utils/emphasis';
 import '../../styles/about.css';
 
-const [before, after] = c.body[0].split(c.emphasis);
+
 ---
 
 <section class="about-hero" aria-labelledby="about-hero-title">
@@ -13,8 +14,9 @@ const [before, after] = c.body[0].split(c.emphasis);
         So, who’s <span class="about-hero-amy"><span class="about-hero-signature"><img src="/images/signature-amy.png" alt="" width="1034" height="1062" /><span class="visually-hidden">Amy</span></span>?</span>
       </h1>
       <p class="about-hero-lead">{c.lead}</p>
-      <p class="about-hero-text">{before}<strong>{c.emphasis}</strong>{after}</p>
-      {c.body.slice(1).map((p) => <p class="about-hero-text">{p}</p>)}
+      {c.body.map((p) => (
+        <p class="about-hero-text">{splitEmphasis(p, c.emphasis).map((part) => (part.em ? <strong>{part.text}</strong> : part.text))}</p>
+      ))}
     </div>
 
     <figure class="about-photo">

@@ -11,10 +11,10 @@ export const aboutIntro = {
   lead: 'My name is Amanda Superchinski, but most people call me Amy.',
   body: [
     'I’m a Brazilian Product Designer, an occasional abstract painter, a frequent concertgoer and a full-time cat person.',
-    'I’ve always been curious about how things work, how people think and how the smallest details can change the way we experience something.',
-    'That curiosity has shaped my approach to design since university, taking me through different disciplines and occasionally down some very interesting rabbit holes.',
+    'I’ve always been fascinated by psychology and human behaviour. I love understanding why people think, feel and act the way they do, and how even the smallest details can influence the way we experience the world around us.',
+    'Somewhere along the way, that curiosity found a natural home in design, and occasionally takes me down some very interesting rabbit holes.',
   ],
-  emphasis: 'Brazilian Product Designer', // gently emphasised, once
+  emphasis: ['Brazilian Product Designer', 'psychology and human behaviour'], // gently emphasised
   photo: {
     src: '/images/about/amy-camera-bw.webp', // 1221 × 1450, black and white
     srcSmall: '/images/about/amy-camera-bw-800.webp', // 800 × 950
@@ -30,12 +30,12 @@ export const aboutIntro = {
 export const aboutJourney = {
   title: 'How I got here.',
   body: [
-    'Even back at university, I was particularly drawn to usability, user experience and human-computer interaction. I was fascinated by how people understood technology and why some experiences felt so effortless while others were incredibly frustrating.',
-    'My first professional opportunities took me down a more visual path. I spent those years developing an eye for typography, composition and the small details that make an interface feel carefully crafted.',
-    'Product design eventually became the place where all those interests came together. It gave me room to explore human behaviour, solve complex problems and still get a little obsessive about the details.',
-    'Today, I particularly enjoy working on products where understanding the underlying complexity is just as important as designing what people see on the screen.',
+    'My interest in psychology and human behaviour naturally overlapped with my studies in Digital Design. At university, I found myself particularly drawn to usability, user experience and human-computer interaction.',
+    'I was fascinated by how people develop expectations, make decisions and interact with technology. Why do some experiences feel almost instinctive while others leave us feeling confused or frustrated?',
+    'My early professional opportunities took me down a more visual path, where I developed an eye for typography, composition and the finer details of an interface.',
+    'Product design became the place where these interests came together. It allows me to explore human behaviour, solve complex problems and indulge my love for visual design, all while creating experiences that make people’s lives a little easier.',
   ],
-  emphasis: ['usability, user experience and human-computer interaction', 'more visual path', 'Product design'],
+  emphasis: ['usability, user experience and human-computer interaction', 'visual path', 'Product design'],
 };
 
 // ---------- Questions I keep coming back to ----------
@@ -44,19 +44,18 @@ export const aboutQuestions = {
   title: 'Questions I keep coming back to.',
   items: [
     {
-      question: 'Where will someone actually use this?',
-      answer: 'At Descomplica, students told us they studied on the bus, at lunch and even at the gym. It made sense to let them listen to a lesson or save it for later.',
-      link: { text: 'Descomplica', href: '/work/descomplica-mobile/' },
+      question: 'Who might I be leaving out?',
+      answer: 'It’s easy to design around our own experiences and assumptions. I try to consider the different abilities, circumstances and ways people interact with technology, and how even a small design decision might unintentionally create a barrier for someone else.',
     },
     {
-      question: 'Can I finish this with a keyboard?',
-      answer: 'I follow the focus through the whole task, including what happens after an error or when a dialog closes. That’s often where the most useful design questions come up.',
+      question: 'How does this experience make people feel?',
+      answer: 'I pay attention to the moments where someone might hesitate, feel overwhelmed or wonder what to do next. I want the journey to feel natural and predictable, giving people the confidence to move forward and recover when something goes wrong.',
     },
     {
-      question: 'What would we learn by building it?',
-      answer: 'When a flow is hard to explain in static screens, I like to bring a small coded prototype into the conversation. It gives engineers and product managers something specific to try, question and change.',
+      question: 'Can it be beautiful, too?',
+      answer: 'I have a soft spot for beautifully crafted interfaces. I believe usability and aesthetics belong together, and I genuinely enjoy refining the little details that make an experience easier to understand and more enjoyable to use.',
     },
-  ],
+  ] as { question: string; answer: string; link?: { text: string; href: string } }[],
 };
 
 // ---------- Life beyond the screen ----------

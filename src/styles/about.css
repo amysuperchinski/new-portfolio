@@ -91,11 +91,29 @@
 /* Full-width, very pale pink band, directly after the introduction */
 .about-journey { padding-block: clamp(3rem, 2rem + 4vw, 6rem); background: var(--color-blush-soft); }
 .about-journey > .container { border-top: 0; padding-top: 0; }
-.about-journey + .about-section > .container { border-top: 0; } /* the colour change already separates them */
 .about-split { display: grid; gap: var(--space-5); }
 @media (min-width: 900px) {
   .about-split { grid-template-columns: 38fr 62fr; gap: var(--space-8); align-items: start; }
 }
+
+/* ---------- Statement between the journey and the questions ---------- */
+.about-statement { padding-block: clamp(3.5rem, 2rem + 5vw, 7rem) clamp(3rem, 1.75rem + 4.5vw, 6.5rem); }
+.about-statement-text {
+  max-width: 54rem; margin-inline: auto; text-align: center;
+  /* Same type as the page headings (DM Sans 600, like "So, who’s Amy?") */
+  font-weight: 600; color: #4b4b4b;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.125rem); /* 28px → 50px */
+  line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance;
+}
+.about-statement-text em {
+  /* Highlighter look: dark italic text on a soft pink block (the homepage Experience pink) */
+  font-style: italic; color: var(--color-ink);
+  background: var(--color-rose-soft);
+  padding: 0.02em 0.06em 0.06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; /* keeps the block tidy if it wraps */
+}
+/* The questions follow straight after: keep their divider, drop the extra space above it */
+.about-statement + .about-section { padding-top: 0; }
 
 /* ---------- Questions I keep coming back to: three editorial rows ---------- */
 .aq-list { list-style: none; padding: 0; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
@@ -113,7 +131,8 @@
   padding-top: 0.45em;
 }
 .aq-question {
-  font-family: var(--font-serif); font-weight: 400; color: var(--color-ink);
+  /* Same type as the page heading "So, who’s Amy?" (DM Sans 600) */
+  font-weight: 600; color: #4b4b4b; letter-spacing: -0.02em;
   font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); line-height: 1.2; text-wrap: balance;
 }
 .aq-answer {

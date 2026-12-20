@@ -30,12 +30,12 @@ export const hero = {
 export const about = {
   intro: 'A little more about me.',
   body: [
-    'I’m a Brazilian Product Designer with a background in visual design and a particular interest in the intersection of design, technology and accessibility.',
-    'Having worked across early-stage startups and global companies, I’ve learned to navigate ambiguity, collaborate closely with engineers and balance the finer details of an interface with the bigger picture of a product.',
-    'I’m naturally curious, a little obsessive about details, and always looking for an excuse to learn something new.',
+    'I’m a Brazilian Product Designer with a strong foundation in user experience and usability, an eye for visual detail and a commitment to accessibility.',
+    'I’ve worked across early-stage startups and global companies, designing everything from mobile learning experiences to complex financial platforms and operational tools.',
+    'I enjoy understanding how things work beneath the interface, questioning requirements, exploring edge cases and working closely with engineers to bring ideas to life.',
   ],
   // Gently emphasised inside the first paragraph
-  emphasis: 'design, technology and accessibility',
+  emphasis: 'user experience and usability',
   // Link to the dedicated About page. Only shown once src/pages/about exists (see index.astro).
   cta: { label: 'Get to know me better', href: '/about/' },
   // Not shown on the homepage any more (How I Work covers these); kept for reuse on the About page.

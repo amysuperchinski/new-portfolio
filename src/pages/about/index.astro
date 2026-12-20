@@ -3,6 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutIntro from '../../components/about/AboutIntro.astro';
 import AboutJourney from '../../components/about/AboutJourney.astro';
+import AboutStatement from '../../components/about/AboutStatement.astro';
 import AboutQuestions from '../../components/about/AboutQuestions.astro';
 import AboutGallery from '../../components/about/AboutGallery.astro';
 import AboutEducation from '../../components/about/AboutEducation.astro';
@@ -13,6 +14,7 @@ import { aboutMeta } from '../../data/about';
 <BaseLayout fullTitle={aboutMeta.title} description={aboutMeta.description}>
   <AboutIntro />
   <AboutJourney />
+  <AboutStatement />
   <AboutQuestions />
   <AboutGallery />
   <AboutEducation />
