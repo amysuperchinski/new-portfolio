@@ -17,9 +17,13 @@ const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title" class="hero-title"><span>Hello, I’m Amanda</span><br /><span>but you can call me <span class="hero-signature"><img src="/images/signature-amy.png" alt="" width="1034" height="1062" /><span class="visually-hidden">Amy</span></span>.</span></h1>
-        <p class="hero-subtitle">I’m a Senior Product Designer for <span class="hl-rose">complex products</span>: dashboards, multi-step workflows and operational tools, mostly in <span class="hl-teal">fintech and payments</span>.</p>
-        <a href="#work" class="hero-link">— See my work</a>
+        <h1 id="hero-title" class="hero-title"><span>Hello, I’m Amanda,</span><br /><span>but you can call me <span class="hero-signature"><img src="/images/signature-amy.png" alt="" width="1034" height="1062" /><span class="visually-hidden">Amy</span></span>.</span></h1>
+        <p class="hero-subtitle">I’m a <strong class="hl-rose">Senior Product Designer</strong> turning complex workflows into intuitive, accessible experiences for <strong class="hl-teal">fintech and enterprise software</strong>.</p>
+        <p class="hero-context">From early-stage startups to global technology companies.</p>
+        <a href="#work" class="hero-link">
+          Explore my work
+          <svg class="hero-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+        </a>
       </div>
       <div class="hero-avatar">
         <AnimatedAvatar />
@@ -65,7 +69,7 @@ const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
           <source src="/images/about-cat-hd.webm" type="video/webm" />
           <source src="/images/about-cat-hd.mp4" type="video/mp4" />
         </video>
-        <p class="about-note">In my free time you can find me going to gigs, painting abstract pieces and spending time with my cat.</p>
+        <p class="about-note">Outside of design, you’ll probably find me at a gig, painting something abstract or spending time with my very fluffy black cat.</p>
         <script is:inline>
           // Respect "reduce motion": show the still first frame instead of playing
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) {

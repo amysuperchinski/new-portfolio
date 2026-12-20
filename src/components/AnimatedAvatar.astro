@@ -11,6 +11,10 @@ import '../styles/avatar-animation.css';
     <div class="aa-sparks"></div>
   </div>
 </div>
+<button type="button" class="aa-toggle" aria-pressed="false" aria-label="Pause animation">
+  <svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+  <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+</button>
 
 <script is:inline>
 /* Amy avatar animation: initialises every [data-amy-avatar] on the page */
@@ -26,7 +30,10 @@ function init(root){
   root.querySelector('.aa-sparks').innerHTML=[[14,22,0],[86,26,.8],[10,60,1.6],[90,64,2.2]].map(([x,y,d])=>`<span class="aa-spark" style="left:${x}%;top:${y}%;animation-delay:${d}s">${STAR}</span>`).join('');
   // wink
   let wt;
-  function wink(){pic.classList.remove('aa-winking');void pic.offsetWidth;pic.classList.add('aa-winking');clearTimeout(wt);wt=setTimeout(()=>pic.classList.remove('aa-winking'),520)}
+  const paused=()=>root.classList.contains('aa-paused');
+  const tog=root.parentElement&&root.parentElement.querySelector('.aa-toggle');
+  if(tog)tog.addEventListener('click',()=>{const p=!paused();root.classList.toggle('aa-paused',p);tog.setAttribute('aria-pressed',String(p))});
+  function wink(){if(paused())return;pic.classList.remove('aa-winking');void pic.offsetWidth;pic.classList.add('aa-winking');clearTimeout(wt);wt=setTimeout(()=>pic.classList.remove('aa-winking'),520)}
   root.querySelector('.aa-body').addEventListener('click',wink);
   if(!reduce){setTimeout(wink,2200);setInterval(wink,WINK_EVERY_MS)}
   // 3D tilt toward the pointer
@@ -34,6 +41,7 @@ function init(root){
   function aim(e){const r=root.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.8)));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*.8)));last=performance.now()}
   addEventListener('pointermove',aim,{passive:true});addEventListener('pointerdown',aim,{passive:true});
   function frame(now){
+    if(paused()){requestAnimationFrame(frame);return}
     if(now-last>2500){tx=Math.sin(now/2600)*.45;ty=Math.sin(now/3700)*.2}
     cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
     tilt.style.transform=`rotateY(${cx*TILT_DEG}deg) rotateX(${-cy*TILT_DEG*.66}deg)`;
@@ -65,7 +73,7 @@ function init(root){
     g.clearColor(0,0,0,0);
     let wk=0,pt=performance.now();
     const size=()=>{const r=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(W&&H&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H;g.viewport(0,0,W,H)}};
-    const draw=now=>{size();const dt=Math.min(50,now-pt);pt=now;
+    const draw=now=>{if(paused()){pt=now;requestAnimationFrame(draw);return}size();const dt=Math.min(50,now-pt);pt=now;
       const target=pic.classList.contains('aa-winking')?1:0;wk+=Math.sign(target-wk)*Math.min(Math.abs(target-wk),dt/70);
       const deg=reduce?0:Math.sin(now/3100)*HEAD_SWAY_DEG+Math.sin(now/1700)*.5+cx*2.2;
       g.uniform1f(uA,deg*Math.PI/180);g.uniform1f(uN,reduce?0:Math.sin(now/4300)*.003);g.uniform1f(uW,wk);

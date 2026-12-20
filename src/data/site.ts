@@ -28,29 +28,31 @@ export const hero = {
 };
 
 export const about = {
-  intro: 'Hello! I’m Amanda, a Senior Product Designer who makes complex, data-dense products clear and usable.',
+  intro: 'A little more about me.',
   body: [
-    'I’ve been designing digital products since 2013 — the last seven years in product, across fintech, payments, online education and health. I specialize in multi-step workflows, dashboards and operational tools, where usability has to hold up against real technical and business constraints.',
-    'I work across the full process, from research and information architecture to prototypes and polished UI, and partner closely with business analysts and engineers to turn ambiguous requirements into clear product logic. I treat design systems as products, and accessibility as part of the definition of done.',
+    'I’ve been designing digital experiences since 2013, working everywhere from early-stage startups to global technology companies.',
+    'Over the years, I’ve developed a particular interest in products where complexity is unavoidable. Financial platforms, operational tools and information-heavy experiences are where I enjoy working most.',
+    'I like understanding how things work beneath the interface. That means collaborating closely with engineers, questioning requirements, exploring edge cases and building interactive prototypes to test ideas early.',
+    'Accessibility is a fundamental part of how I design. I believe people should be able to use a product confidently, regardless of their abilities or circumstances.',
   ],
   skills: ['Interface Design', 'Accessibility', 'User-Centered Design', 'Design Systems', 'UX Research', 'Strategic Design', 'User Journeys', 'Service Design'],
 };
 
 export const services = [
   {
-    title: 'Research that changes the roadmap',
+    title: 'Research that shapes product decisions',
     icon: 'research' as const,
     text: 'I talk to users before I design. At Descomplica, interviews showed that students study in the gaps of their day, which led us to build audio lessons, offline downloads and dark mode in place of more features.',
     links: [{ label: 'Descomplica Mobile', href: '/work/descomplica-mobile/' }],
   },
   {
-    title: 'Clear interfaces for complex, live data',
+    title: 'Clarity in complex workflows',
     icon: 'interface' as const,
     text: 'I design tools people use under pressure. For Vision Next, that means helping support agents read real-time account and transaction data while they’re on a call with a customer.',
     links: [{ label: 'Fiserv Vision Next', href: '/work/fiserv/' }],
   },
   {
-    title: 'Design systems as products',
+    title: 'Design systems that scale',
     icon: 'systems' as const,
     text: 'At IcPay, the type scale, color tokens and components I created for the brand grew into the product’s design system. On Vision Next, I keep the system consistent across the app and propose new components through its governance process.',
     links: [
@@ -59,13 +61,25 @@ export const services = [
     ],
   },
   {
-    title: 'Accessibility as part of done',
+    title: 'Accessibility from day one',
     icon: 'accessibility' as const,
     text: 'I design to WCAG guidelines and push for accessible patterns wherever I work. On Vision Next, I check and design every component against WCAG AA. At Descomplica, I worked with the accessibility team to design a high-contrast mode for students with low vision.',
     links: [
       { label: 'Fiserv Vision Next', href: '/work/fiserv/' },
       { label: 'Descomplica Mobile', href: '/work/descomplica-mobile/' },
     ],
+  },
+  {
+    title: 'Prototyping beyond Figma',
+    icon: 'prototype' as const,
+    text: 'I use interactive coded prototypes to explore complex behaviors, validate assumptions and help product and engineering teams align before implementation.',
+    links: [{ label: 'Fiserv Vision Next', href: '/work/fiserv/' }],
+  },
+  {
+    title: 'Designing with technical constraints',
+    icon: 'constraints' as const,
+    text: 'I work closely with engineers to understand API capabilities, system limitations and edge cases early, so the experiences I design can be built as intended.',
+    links: [{ label: 'Fiserv Vision Next', href: '/work/fiserv/' }],
   },
 ];
 

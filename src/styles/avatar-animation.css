@@ -28,20 +28,34 @@
 
 /* Size inside the hero */
 /* The figure keeps its 2:3 shape whatever the box size (never squeezed) */
+.hero-avatar { position: relative; }
 .hero-avatar .aa { container-type: size; }
 .hero-avatar .aa-pic { height: min(100cqh, 150cqw); max-width: none; }
 .hero-avatar .aa { height: min(648px, (100vw - 2 * var(--gutter)) * 1.5); margin-inline: auto; }
 @media (min-width: 960px) {
-  /* Text column back to 60% so the heading returns to its full 64px size */
   .hero .hero-grid { grid-template-columns: 3fr 2fr; }
-  /* Avatar keeps its size and is pushed right, into the page margin */
   .hero-avatar .aa {
     --aa-w: min(clamp(464px, 65.33vh, 592px), 100% + var(--gutter) + 2rem);
     height: auto; aspect-ratio: 2 / 3;
     width: var(--aa-w);
-    /* right edge sits one page-margin past the column, i.e. pushed right */
     margin-left: calc(100% - var(--aa-w) + var(--gutter)); margin-right: 0;
-    translate: -10% 0; /* nudged 10% of its width to the left */
+    translate: -10% 0;
   }
 }
 .hero { overflow-x: clip; } /* never cause sideways scrolling */
+
+/* Pause / play control for the continuous animation (WCAG 2.2.2) */
+.aa-toggle {
+  position: absolute; right: 0; bottom: var(--space-2); z-index: 2;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid #d9d9d9; border-radius: 50%;
+  background: rgba(255,255,255,.85); color: var(--color-ink); cursor: pointer;
+  transition: background-color 200ms, border-color 200ms;
+}
+.aa-toggle:hover { background: #fff; border-color: var(--color-ink); }
+.aa-toggle:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 3px; }
+.aa-toggle .i-play { display: none; }
+.aa-toggle[aria-pressed="true"] .i-play { display: block; }
+.aa-toggle[aria-pressed="true"] .i-pause { display: none; }
+.aa-paused *, .aa-paused *::before, .aa-paused *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .aa-toggle { display: none; } }
