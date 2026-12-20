@@ -17,12 +17,20 @@ accent: "#b34700"
 linkColor: "#ffffff"
 protected: true
 ---
+import Metrics from '../../components/case/Metrics.astro';
+
 
 ## Overview
 
 **Vision Next** is Fiserv’s next-generation card issuing and payment processing platform — built from scratch, cloud-native and API-first. It replaces older batch-processing systems with real-time, event-driven processing, and manages credit, debit, prepaid, commercial cards, buy-now-pay-later and loans on a single platform. It’s designed for banks and credit unions moving off legacy systems, and for fintechs that need to launch quickly and scale.
 
-Vision Next is made up of several applications used by different types of agents — such as Customer Service, Back Office and Product Configuration. Through Globant, I design the end-to-end experience of the **Customer Service Management (CSM)** application: the tool support agents use to handle live customer interactions, as the platform scales from internal build to its first global clients, in multiple languages and countries.
+Vision Next is made up of several applications used by different types of agents — such as Customer Service, Back Office and Product Configuration. Through Globant, I design the end-to-end experience of the **Customer Service Management (CSM)** application: the tool support agents use to handle live customer interactions. I started on it during the internal build, and it’s now live with its first clients, in English, Spanish and Portuguese.
+
+<Metrics items={[
+  { value: '200+', label: 'screens designed across my POD and the wider product team' },
+  { value: 'Live', label: 'in production with its first clients' },
+  { value: '3', label: 'languages supported from day one' },
+]} border="#f26a10" />
 
 ## The Design Challenge
 
@@ -35,8 +43,28 @@ A next-generation platform raises the bar for the people operating it:
 
 ## My Role
 
-- Facilitate design thinking sessions with business analysts and product owners to surface deeper insight into features and their user journeys.
+- Facilitate design thinking sessions with business analysts and product owners to understand features and their user journeys in more depth.
 - Translate operational requirements into structured, scalable UI patterns that hold up across a large, growing platform.
-- Work directly with engineers to validate feasibility against the platform’s underlying APIs before designs are finalized.
-- Own consistent implementation of the design system across the application, and propose new components through its governance process where gaps exist.
-- Introduced interactive coded prototypes alongside Figma to shorten alignment cycles, and support product owners outside my own team with prototypes and journey definition.
+- Work directly with engineers to check feasibility against the platform’s APIs before designs are finalized.
+- Own consistent use of the design system across the application. Components I designed, such as new progress indicators and info message boxes, were approved by the design system team and are now used in the product.
+- Design and review against WCAG AA, focusing on color contrast and error messages, and fix gaps in existing components, such as tags that didn’t meet contrast guidelines.
+- Build interactive coded prototypes alongside Figma, so product owners and engineers can walk through a journey before final screens exist. This makes alignment discussions faster and more concrete.
+- Beyond my own POD, partner with the wider product team to define user journeys and business rules for other parts of the platform.
+
+## Two Decisions, in Brief
+
+### Editing customer details without errors
+
+In the first version of the customer details page, agents edited all addresses in one form. Every customer needed at least one preferred address, so saving often triggered several errors at once, while the agent was on a call. I split each address into its own card that agents edit one at a time, and added a simple “Set as preferred” link to each card. Each change is now small and checked on its own. Validation errors dropped, and product owners said the journey was much clearer. I later extended the design to cover preferences at account level, which I go into in the full case study.
+
+### Breaking up the Add Card journey
+
+Issuing a card means many decisions: choosing or adding the customer, setting the embossed name, picking the card design and more. Putting all of that on one screen would have overloaded agents and made mistakes more likely. I designed it as a step-by-step modal with one group of decisions per step and visible progress, so agents always know where they are and what’s left. This also cut validation errors, and product owners said the flow was much clearer than before.
+
+## How I Use AI
+
+I built a custom agent in the company’s AI platform to support my work: exploring UX decisions, research, drafting interface copy, and writing prompts for Claude Code when I build coded prototypes. I make the design decisions and review everything it produces before it reaches a screen or a stakeholder.
+
+## Measuring Success
+
+The platform has only just gone live, so there’s no formal usability data yet. I’m advocating for user testing with agents. In the meantime, the signals I watch are fewer validation errors and escalations, and less training time for agents moving from legacy tools. As the platform grows, I’d expect average handling time and first-contact resolution to become the key measures.

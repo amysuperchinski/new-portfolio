@@ -1,11 +1,11 @@
 ---
 // Row of key results. items: [{ value: '80%', label: 'approval in beta' }]
 import '../../styles/case-study.css';
-interface Props { items: { value: string; label: string }[] }
-const { items } = Astro.props;
+interface Props { items: { value: string; label: string }[]; border?: string }
+const { items, border } = Astro.props; // border: optional outline colour, e.g. when the page tint is too pale
 ---
 
-<dl class="cs-metrics">
+<dl class="cs-metrics" style={border ? `--metric-border: ${border}` : undefined}>
   {items.map((m) => (
     <div>
       <dt>{m.label}</dt>
