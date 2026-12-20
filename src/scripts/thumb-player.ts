@@ -96,7 +96,7 @@ class PhonePreview extends Preview {
     }
     const total = t;
 
-    return this.shots.map((img, j) => {
+    const anims = this.shots.map((img, j) => {
       const visible = j === 0;
       const frames: Keyframe[] = [{ offset: 0, opacity: visible ? 1 : 0, transform: 'translateX(0)' }];
       const add = (ms: number, opacity: number, x: number, easing = 'linear') =>
@@ -118,61 +118,91 @@ class PhonePreview extends Preview {
       frames.forEach((f, k) => { if (k && (f.offset as number) < (frames[k - 1].offset as number)) f.offset = frames[k - 1].offset; });
       return img.animate(frames, { duration: total, fill: 'none' });
     });
+    const rig = this.reframe(steps, total);
+    return rig ? [...anims, rig] : anims;
+  }
+
+  /** Moves the whole phone up when a screen's important controls sit below the visible area. */
+  private reframe(steps: { to: number; at: number }[], total: number): Animation | null {
+    const rig = this.el.querySelector<HTMLElement>('.tphone-rig');
+    const view = this.el.querySelector<HTMLElement>('.tphone-view');
+    if (!rig || !view) return null;
+    const frame = this.el.getBoundingClientRect();
+    const v = view.getBoundingClientRect(); // measured at rest, so it matches the current size
+    const margin = frame.height * 0.05;
+    const lift = (j: number) => {
+      const f = Number(this.shots[j].dataset.focus);
+      if (!f) return 0;
+      return Math.max(0, Math.round(v.top + f * v.height + margin - frame.bottom));
+    };
+    const MOVE = 750;
+    const points: [number, number][] = [[0, 0]];
+    let cur = 0;
+    for (const s of steps) {
+      const target = lift(s.to);
+      if (target === cur) continue; // same focal area: don't move
+      points.push([s.at, cur], [s.at + MOVE, target]);
+      cur = target;
+    }
+    if (points.length === 1) return null;
+    const dur = Math.max(total, points[points.length - 1][0]);
+    if (points[points.length - 1][0] < dur) points.push([dur, cur]);
+    const frames: Keyframe[] = points.map(([ms, y], i) => ({
+      offset: ms / dur,
+      transform: `translateY(${-y}px)`,
+      easing: i < points.length - 1 && points[i + 1][1] !== y ? 'cubic-bezier(0.45, 0, 0.55, 1)' : 'linear',
+    }));
+    return rig.animate(frames, { duration: dur, fill: 'none' });
   }
 }
 
-/** One browser window, scrolling a tall page screenshot. */
+/** One browser window: a resting screenshot (scrolls gently if taller than the window),
+ *  then the following screenshots crossfade in, then it fades back to the resting frame. */
 class ScrollPreview extends Preview {
   page = this.el.querySelector<HTMLImageElement>('.tb-page:not(.tb-page--reset)')!;
   reset = this.el.querySelector<HTMLImageElement>('.tb-page--reset')!;
+  nexts = [...this.el.querySelectorAll<HTMLImageElement>('.tb-next')];
   view = this.el.querySelector<HTMLElement>('.tbrowser-view')!;
-  pauses = (this.el.dataset.pauses ?? '').split(',').map(Number).filter((x) => x > 0 && x < 1);
 
   protected async prepare() {
     this.page.loading = 'eager';
     await this.page.decode();
+    await Promise.all(this.nexts.map((img) => { if (!img.getAttribute('src')) img.src = img.dataset.src!; return img.decode(); }));
     this.reset.src = this.page.currentSrc || this.page.src;
     await this.reset.decode();
   }
 
   protected build(): Animation[] {
-    // Measured every time it plays, so it is always right for the current size.
-    const h = this.page.getBoundingClientRect().height;
-    const vh = this.view.clientHeight;
-    const dist = Math.max(0, h - vh);
-    if (dist < 1) return [];
+    const FADE_IN = 400, FADE_BACK = 450, PAUSE = 300;
+    // Measured every time it plays, so it is right for the current size
+    const dist = Math.max(0, Math.round(this.page.getBoundingClientRect().height - this.view.clientHeight));
+    const scrolls = dist > 24; // never scroll something that already fits
+    const SCROLL = Math.min(2000, Math.max(1500, dist * 6));
 
-    const HOLD_TOP = 1500, PAUSE = 1000, HOLD_END = 1000, XFADE = 600;
-    const SCROLL = Math.min(9000, Math.max(5500, dist * 4.2)); // total scrolling time, comfortable at any size
-    // Stops: each pause puts its section near the top of the window
-    const stops = [...this.pauses.map((p) => Math.min(dist, Math.max(0, p * h - vh * 0.06))), dist]
-      .filter((y, i, a) => i === 0 || y > a[i - 1] + 8);
+    let t = Number(this.page.dataset.hold) || 2500;
+    const pageFrames: [number, number][] = [[0, 0], [t, 0]];
+    if (scrolls) { t += SCROLL; pageFrames.push([t, dist]); t += PAUSE; }
+    const fadeStarts = this.nexts.map((img) => { const at = t; t += FADE_IN + (Number(img.dataset.hold) || 2500); return at; });
+    if (!this.nexts.length && !scrolls) return [];
+    const total = t + FADE_BACK;
+    pageFrames.push([total, pageFrames[pageFrames.length - 1][1]]);
 
-    const frames: Keyframe[] = [];
-    let t = HOLD_TOP, y = 0;
-    const timeline: [number, number][] = [[0, 0], [t, 0]];
-    stops.forEach((stop, i) => {
-      t += SCROLL * ((stop - y) / dist);
-      y = stop;
-      timeline.push([t, y]);
-      if (i < stops.length - 1) { t += PAUSE; timeline.push([t, y]); }
-    });
-    t += HOLD_END;
-    timeline.push([t, y]);
-    const total = t + XFADE;
-    timeline.push([total, y]);
-    timeline.forEach(([ms, py], i) => frames.push({
+    const anims = [this.page.animate(pageFrames.map(([ms, y], i) => ({
       offset: ms / total,
-      transform: `translateY(${-py}px)`,
-      easing: i < timeline.length - 1 && timeline[i + 1][1] !== py ? 'cubic-bezier(0.45, 0, 0.35, 1)' : 'linear',
-    }));
+      transform: `translateY(${-y}px)`,
+      easing: i < pageFrames.length - 1 && pageFrames[i + 1][1] !== y ? 'cubic-bezier(0.45, 0, 0.35, 1)' : 'linear',
+    })), { duration: total, fill: 'none' })];
 
-    // The page doesn't scroll back up: a copy at the top fades in over it, then everything resets.
-    const fade = this.reset.animate(
-      [{ opacity: 0, offset: 0 }, { opacity: 0, offset: (total - XFADE) / total, easing: 'ease-in-out' }, { opacity: 1, offset: 1 }],
-      { duration: total, fill: 'none' },
-    );
-    return [this.page.animate(frames, { duration: total, fill: 'none' }), fade];
+    const fadeIn = (img: HTMLElement, at: number, dur: number) => img.animate([
+      { offset: 0, opacity: 0 },
+      { offset: at / total, opacity: 0, easing: 'ease-in-out' },
+      { offset: (at + dur) / total, opacity: 1 },
+      { offset: 1, opacity: 1 },
+    ], { duration: total, fill: 'none' });
+    this.nexts.forEach((img, k) => anims.push(fadeIn(img, fadeStarts[k], FADE_IN)));
+    // Back to the resting frame with a crossfade (a copy at the top fades in), never a fast scroll up
+    anims.push(fadeIn(this.reset, total - FADE_BACK, FADE_BACK));
+    return anims;
   }
 }
 

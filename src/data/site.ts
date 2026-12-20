@@ -210,9 +210,10 @@ export interface WorkThumb {
   size?: [number, number]; // the image's real pixel size, to reserve space while loading
   // phone: app screens shown in sequence inside one phone. The first is the static frame.
   //   fx = how a screen arrives ('slide' between screens, 'fade' between modes of the same screen); hold = ms on screen.
-  screens?: { src: string; fx?: 'slide' | 'fade'; hold: number }[];
-  // scroll: a tall page screenshot scrolled inside a browser window. pauses = section tops, as a fraction of the image height.
-  pauses?: number[];
+  //   focus = optional point (0–1 of the screen height) that must be visible; the phone moves up to reveal it.
+  screens?: { src: string; fx?: 'slide' | 'fade'; hold: number; focus?: number }[];
+  // scroll: browser window. screens[0] is the resting frame (scrolls gently if taller than the window),
+  //   the next screens crossfade in; it always ends back on screens[0].
 }
 export const workCards: Record<string, WorkCard> = {
   fiserv: {
@@ -233,10 +234,10 @@ export const workCards: Record<string, WorkCard> = {
       screens: [
         { src: '/images/work/thumbs/descomplica-01-course-home.webp', hold: 1500 },
         { src: '/images/work/thumbs/descomplica-02-notifications.webp', fx: 'slide', hold: 1300 },
-        { src: '/images/work/thumbs/descomplica-03-reading-light.webp', fx: 'slide', hold: 1300 },
-        { src: '/images/work/thumbs/descomplica-04-reading-dark.webp', fx: 'fade', hold: 1200 },
-        { src: '/images/work/thumbs/descomplica-05-reading-contrast.webp', fx: 'fade', hold: 1300 },
-        { src: '/images/work/thumbs/descomplica-06-audio-player.webp', fx: 'slide', hold: 1400 },
+        { src: '/images/work/thumbs/descomplica-03-reading-light.webp', fx: 'slide', hold: 1500, focus: 0.8 },   // theme picker
+        { src: '/images/work/thumbs/descomplica-04-reading-dark.webp', fx: 'fade', hold: 1200, focus: 0.8 },
+        { src: '/images/work/thumbs/descomplica-05-reading-contrast.webp', fx: 'fade', hold: 1300, focus: 0.8 },
+        { src: '/images/work/thumbs/descomplica-06-audio-player.webp', fx: 'slide', hold: 1600, focus: 0.875 },  // audio player bar
       ],
     },
   },
@@ -256,9 +257,12 @@ export const workCards: Record<string, WorkCard> = {
     highlights: [{ text: 'Evaluated with 15 customers, investors and team members' }],
     coverPosition: '50% 62%',
     thumb: {
-      type: 'scroll', src: '/images/work/thumbs/futura-homepage-scroll.webp', size: [1200, 4240], bg: '#BCE5E3',
-      pauses: [0.159, 0.724], // "Our Products" and "Frequently Asked Questions"
-      alt: 'Animated preview scrolling through the redesigned Futura Genetics homepage, from the hero through products, customer stories, the lab, privacy and FAQ sections.',
+      type: 'scroll', src: '/images/work/thumbs/futura-conditions.webp', size: [1200, 1500], bg: '#56B4B3',
+      alt: 'Animated preview of the Futura Genetics website: the conditions covered by the DNA test, shown with illustrated figures and colour-coded categories, followed by the page explaining how to read the report.',
+      screens: [
+        { src: '/images/work/thumbs/futura-conditions.webp', hold: 2500 },
+        { src: '/images/work/thumbs/futura-report.webp', fx: 'fade', hold: 2500 },
+      ],
     },
   },
 };

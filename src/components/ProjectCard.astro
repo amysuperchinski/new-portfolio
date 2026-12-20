@@ -38,11 +38,10 @@ const cta = isProtected ? 'Explore project' : 'View case study';
       class={`pcard-media pcard-media--${thumb.type}`}
       style={vars || undefined}
       data-thumb-player={thumb.type}
-      data-pauses={thumb.pauses?.join(',')}
     >
       <div class="tp-stage" role="img" aria-label={alt}>
         {thumb.type === 'phone' ? (
-          <div class="tphone">
+          <div class="tphone-rig"><div class="tphone">
             <div class="tphone-screen">
               <div class="tphone-status"><span class="tphone-cam"></span></div>
               <div class="tphone-view">
@@ -53,6 +52,7 @@ const cta = isProtected ? 'Explore project' : 'View case study';
                     data-src={i > 0 ? sc.src : undefined}
                     data-fx={sc.fx ?? 'slide'}
                     data-hold={sc.hold}
+                    data-focus={sc.focus}
                     alt=""
                     width={w}
                     height={h}
@@ -62,12 +62,15 @@ const cta = isProtected ? 'Explore project' : 'View case study';
                 ))}
               </div>
             </div>
-          </div>
+          </div></div>
         ) : (
           <div class="tbrowser">
             <div class="tbrowser-bar"><span></span><span></span><span></span></div>
             <div class="tbrowser-view">
-              <img class="tb-page" src={thumb.src} alt="" width={w} height={h} loading={loading} decoding="async" />
+              <img class="tb-page" src={thumb.src} data-hold={thumb.screens?.[0]?.hold} alt="" width={w} height={h} loading={loading} decoding="async" />
+              {(thumb.screens ?? []).slice(1).map((sc) => (
+                <img class="tb-next" data-src={sc.src} data-hold={sc.hold} alt="" decoding="async" />
+              ))}
               <img class="tb-page tb-page--reset" alt="" width={w} height={h} decoding="async" />
             </div>
           </div>
