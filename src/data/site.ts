@@ -175,3 +175,70 @@ export function formatMonth(value: string | null): string {
     timeZone: 'UTC',
   });
 }
+
+// Homepage "Selected work" cards. Kept separate from the case study frontmatter,
+// so changing these never changes the individual case study pages.
+// highlights: { value } is shown emphasised (a number), { text } as a plain item.
+export interface WorkCard {
+  category: string;
+  description: string;
+  highlights: { value?: string; text: string }[];
+  cover?: string;          // optional homepage-only image (4:3); defaults to the case study cover
+  coverPosition?: string;  // object-position for the 4:3 crop
+  thumb?: WorkThumb;       // optional thumbnail artwork setup (overrides cover)
+}
+/**
+ * Homepage thumbnail artwork. All values except type and src are optional.
+ * - image:   the picture fills the 4:3 frame (object-fit: cover); position = focal point.
+ * - device:  a mockup on a flat colour. width / left / top are % of the frame.
+ * - browser: a screenshot in a simple CSS browser window on a flat colour.
+ *            cropTop = how far down the screenshot starts, as % of its width.
+ */
+export interface WorkThumb {
+  type: 'image' | 'device' | 'browser';
+  src: string;
+  alt?: string;
+  bg?: string;
+  width?: string;
+  left?: string;
+  top?: string;
+  position?: string;
+  cropTop?: string;
+  shadow?: string;         // CSS filter, e.g. drop-shadow(...), only for artwork without its own shadow
+  size?: [number, number]; // the image's real pixel size, to reserve space while loading
+}
+export const workCards: Record<string, WorkCard> = {
+  fiserv: {
+    category: 'Fintech · Enterprise SaaS',
+    description: 'Designing a customer service platform that helps support agents navigate complex financial information and make decisions in real time.',
+    highlights: [{ text: 'Multi-market platform' }, { text: 'Real-time data' }, { text: 'Accessibility' }],
+    cover: '/images/work/fiserv-cover-orange-mobile.png',
+  },
+  'descomplica-mobile': {
+    category: 'EdTech · Mobile Experience',
+    description: 'Helping students learn on their own terms through a more accessible and engaging mobile experience, shaped by their everyday study habits.',
+    highlights: [{ value: '20%+', text: 'increase in student activity' }, { value: '30K+', text: 'students' }],
+    coverPosition: '50% 30%',
+    // #56D0AC is the flat colour baked into the image, so the frame blends with it seamlessly
+    thumb: { type: 'device', src: '/images/work/descomplica/dark-mode.webp', bg: '#56D0AC', width: '105.3%', left: '-2.4%', top: '0%', size: [2000, 1333],
+      alt: 'Three phones showing the Descomplica app reading screen in its Solar, Meia Luz and Lunar colour themes, including the theme picker.' },
+  },
+  icpay: {
+    category: 'Fintech · Product Design · Design Systems',
+    description: 'Taking a growing fintech from its first brand identity to a complete business banking experience across desktop and mobile.',
+    highlights: [{ text: 'Sole designer' }, { text: '0→1 product' }, { text: 'Design system' }],
+    coverPosition: '50% 50%',
+    // Transparent export (thumb-devices.webp) on petrol blue, with a soft lighter centre for separation
+    thumb: { type: 'device', src: '/images/work/icpay/thumb-devices.webp', bg: 'radial-gradient(ellipse 70% 65% at 50% 48%, #1E5D76 0%, #164B61 55%, #123B50 100%)', width: '93%', left: '3.5%', top: '16%', size: [1824, 998],
+      shadow: 'drop-shadow(0 18px 28px rgb(4 24 34 / 0.35))',
+      alt: 'IcPay business banking dashboard on a laptop alongside the mobile banking application.' },
+  },
+  'futura-genetics': {
+    category: 'HealthTech · Information Architecture',
+    description: 'Making genetic testing easier to understand through clearer information architecture, product transparency and a more intuitive digital experience.',
+    highlights: [{ text: 'Evaluated with 15 customers, investors and team members' }],
+    coverPosition: '50% 62%',
+    thumb: { type: 'browser', src: '/images/work/futura/conditions.webp', bg: '#BCE5E3', cropTop: '9.6%', size: [2000, 3354],
+      alt: 'Futura Genetics interface presenting the conditions covered by its DNA test through illustrated figures and colour-coded categories.' },
+  },
+};

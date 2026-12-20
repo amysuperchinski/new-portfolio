@@ -1,0 +1,93 @@
+/* Homepage project cards (Selected work). Kept in a CSS file so edits reload reliably. */
+.pcard { position: relative; display: flex; flex-direction: column; height: 100%; }
+/* ---- Thumbnail frame: same 4:3 frame for every type ---- */
+.pcard-media {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: var(--radius-lg); /* 20px */
+  background: var(--thumb-bg, #eee);
+}
+.pcard-art { transition: transform 300ms var(--ease-out); }
+/* Only the artwork scales; the coloured frame stays still */
+.pcard:hover .pcard-art,
+.pcard:has(.pcard-link:focus-visible) .pcard-art { transform: scale(1.03); }
+
+/* image: fills the frame */
+.pcard-media--image .pcard-art { width: 100%; height: 100%; object-fit: cover; object-position: var(--thumb-pos, 50% 50%); }
+
+/* device: mockup on its own colour, sized and placed as % of the frame */
+.pcard-media--device .pcard-art {
+  position: absolute; left: var(--thumb-x, 0%); top: var(--thumb-y, 0%);
+  width: var(--thumb-w, 100%); max-width: none; height: auto;
+  filter: var(--thumb-shadow, none);
+}
+
+/* browser: one simple window that runs off the bottom edge */
+.pcard-browser {
+  position: absolute; left: 6%; right: 6%; top: 5.5%; bottom: -4%;
+  display: flex; flex-direction: column;
+  border-radius: 10px 10px 0 0; overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(22 22 22 / 0.06), 0 18px 40px -12px rgb(20 60 60 / 0.28);
+  transform-origin: 50% 0;
+}
+.pcard-browser-bar {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  height: clamp(18px, 2.2vw, 24px); padding-inline: 12px;
+  background: #f3f4f4; border-bottom: 1px solid #e6e8e8;
+}
+.pcard-browser-bar span { width: 7px; height: 7px; border-radius: 50%; background: #d3d6d6; }
+.pcard-browser-view { flex: 1; overflow: hidden; }
+.pcard-browser-view img { display: block; width: 100%; max-width: none; height: auto; margin-top: calc(-1 * var(--thumb-crop, 0%)); }
+
+.pcard-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-5); /* 24px */
+  font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.04em;
+  color: var(--color-muted); /* 6:1 */
+}
+.pcard-nda { display: inline-flex; align-items: center; gap: 0.35em; color: var(--color-ink-soft); }
+
+.pcard-title {
+  margin-top: var(--space-3); /* 12px */
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.375rem); /* 28px → 38px */
+  line-height: var(--leading-tight); color: var(--color-ink);
+}
+.pcard-link { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; text-decoration-thickness: 1.5px; transition: text-decoration-color 250ms; }
+/* Whole card clickable, still one link */
+.pcard-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.pcard:hover .pcard-link { text-decoration-color: currentColor; }
+.pcard-link:focus-visible { outline: none; }
+.pcard:has(.pcard-link:focus-visible) { outline: 2px solid var(--color-teal-strong); outline-offset: 8px; border-radius: var(--radius-lg); }
+.pcard:has(.pcard-link:focus-visible) .pcard-link { text-decoration-color: currentColor; }
+
+.pcard-desc {
+  margin-top: var(--space-3); max-width: 46ch;
+  font-size: var(--text-base); line-height: 1.55; color: var(--color-ink-soft);
+}
+
+.pcard-highlights {
+  margin-top: var(--space-4); /* 16px */
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-ink);
+}
+.pcard-dot { color: var(--color-muted); }
+.pcard-stats {
+  list-style: none; padding: 0; margin-top: var(--space-4);
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6);
+  font-size: var(--text-sm); color: var(--color-ink-soft);
+}
+.pcard-stats strong { font-size: var(--text-lg); font-weight: 600; color: var(--color-ink); margin-right: 0.2em; }
+
+.pcard-cta {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  margin-top: auto; padding-top: var(--space-5); /* pushes CTAs to the same line across a row */
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-ink);
+}
+.pcard-cta svg { transition: transform 250ms var(--ease-out); }
+.pcard:hover .pcard-cta svg, .pcard:has(.pcard-link:focus-visible) .pcard-cta svg { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard-art, .pcard-cta svg { transition: none; }
+  .pcard:hover .pcard-art, .pcard:has(.pcard-link:focus-visible) .pcard-art { transform: none; }
+  .pcard:hover .pcard-cta svg, .pcard:has(.pcard-link:focus-visible) .pcard-cta svg { transform: none; }
+}

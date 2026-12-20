@@ -4,10 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import AnimatedAvatar from '../components/AnimatedAvatar.astro';
-import { site, hero, about, services, experience, formatMonth } from '../data/site';
+import { site, hero, about, services, experience, formatMonth, workCards } from '../data/site';
 import '../styles/home.css';
 
-const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
+const projects = (await getCollection('work', ({ data, id }) => !data.draft && id in workCards)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 ---
@@ -44,12 +44,9 @@ const projects = (await getCollection('work', ({ data }) => !data.draft)).sort(
             <ProjectCard
               href={`/work/${p.id}/`}
               title={p.data.title}
-              summary={p.data.summary}
-              category={p.data.category}
+              card={workCards[p.id]}
               cover={p.data.cover}
               coverAlt={p.data.coverAlt}
-              accent={p.data.accent}
-              linkColor={p.data.linkColor}
               isProtected={p.data.protected}
               index={i}
             />
