@@ -182,34 +182,70 @@ class ScrollPreview extends Preview {
   }
 
   protected build(): Animation[] {
-    const FADE_IN = 400, FADE_BACK = 450, PAUSE = 300;
-    // Measured every time it plays, so it is right for the current size
-    const dist = Math.max(0, Math.round(this.page.getBoundingClientRect().height - this.view.clientHeight));
-    const scrolls = dist > 24; // never scroll something that already fits
-    const SCROLL = Math.min(2000, Math.max(1500, dist * 6));
+    const FADE_IN = 400, FADE_BACK = 450;
+    const vh = this.view.clientHeight; // the content area only (the toolbar is outside .tbrowser-view)
+    type Stop = { at: number; anchor: 'top' | 'bottom'; hold: number };
+    const ease = 'cubic-bezier(0.45, 0, 0.35, 1)';
 
-    let t = Number(this.page.dataset.hold) || 2500;
-    const pageFrames: [number, number][] = [[0, 0], [t, 0]];
-    if (scrolls) { t += SCROLL; pageFrames.push([t, dist]); t += PAUSE; }
-    const fadeStarts = this.nexts.map((img) => { const at = t; t += FADE_IN + (Number(img.dataset.hold) || 2500); return at; });
-    if (!this.nexts.length && !scrolls) return [];
+    /** Time track for one screenshot: its own height, its own scroll distance, always starting at 0. */
+    const plan = (img: HTMLImageElement, start: number) => {
+      const h = img.getBoundingClientRect().height;
+      const dist = Math.max(0, Math.round(h - vh));
+      const points: [number, number][] = [[start, 0]];
+      let t = start + (Number(img.dataset.hold) || 2000), y = 0;
+      points.push([t, 0]);
+      if (dist > 24) { // never scroll something that already fits
+        let stops: Stop[] = [];
+        try { stops = JSON.parse(img.dataset.path || '[]'); } catch {}
+        for (const s of stops) {
+          const target = Math.round(Math.min(dist, Math.max(0, s.anchor === 'bottom' ? s.at * h - vh : s.at * h)));
+          if (Math.abs(target - y) < 4) continue;
+          t += Math.min(1600, Math.max(900, Math.abs(target - y) * 4)); // gentle, proportional to distance
+          y = target;
+          points.push([t, y]);
+          t += s.hold;
+          points.push([t, y]);
+        }
+      }
+      return { points, end: t };
+    };
+    const toFrames = (points: [number, number][], total: number): Keyframe[] => {
+      const pts = points[0][0] > 0 ? [[0, 0] as [number, number], ...points] : points;
+      if (pts[pts.length - 1][0] < total) pts.push([total, pts[pts.length - 1][1]]);
+      return pts.map(([ms, y], i) => ({
+        offset: Math.min(1, ms / total),
+        transform: `translateY(${-y}px)`,
+        easing: i < pts.length - 1 && pts[i + 1][1] !== y ? ease : 'linear',
+      }));
+    };
+
+    const tracks: { img: HTMLImageElement; points: [number, number][]; fadeAt?: number }[] = [];
+    let t = 0;
+    const first = plan(this.page, 0);
+    tracks.push({ img: this.page, points: first.points });
+    t = first.end;
+    for (const img of this.nexts) {
+      const fadeAt = t;
+      const p = plan(img, t + FADE_IN);
+      tracks.push({ img, points: p.points, fadeAt });
+      t = p.end;
+    }
+    if (tracks.length === 1 && tracks[0].points.length <= 2) return [];
     const total = t + FADE_BACK;
-    pageFrames.push([total, pageFrames[pageFrames.length - 1][1]]);
-
-    const anims = [this.page.animate(pageFrames.map(([ms, y], i) => ({
-      offset: ms / total,
-      transform: `translateY(${-y}px)`,
-      easing: i < pageFrames.length - 1 && pageFrames[i + 1][1] !== y ? 'cubic-bezier(0.45, 0, 0.35, 1)' : 'linear',
-    })), { duration: total, fill: 'none' })];
 
     const fadeIn = (img: HTMLElement, at: number, dur: number) => img.animate([
       { offset: 0, opacity: 0 },
       { offset: at / total, opacity: 0, easing: 'ease-in-out' },
-      { offset: (at + dur) / total, opacity: 1 },
+      { offset: Math.min(1, (at + dur) / total), opacity: 1 },
       { offset: 1, opacity: 1 },
     ], { duration: total, fill: 'none' });
-    this.nexts.forEach((img, k) => anims.push(fadeIn(img, fadeStarts[k], FADE_IN)));
-    // Back to the resting frame with a crossfade (a copy at the top fades in), never a fast scroll up
+
+    const anims: Animation[] = [];
+    for (const tr of tracks) {
+      anims.push(tr.img.animate(toFrames(tr.points, total), { duration: total, fill: 'none' }));
+      if (tr.fadeAt !== undefined) anims.push(fadeIn(tr.img, tr.fadeAt, FADE_IN));
+    }
+    // Back to the resting frame (top of the first screenshot) with a crossfade, never a fast scroll up
     anims.push(fadeIn(this.reset, total - FADE_BACK, FADE_BACK));
     return anims;
   }
@@ -260,6 +296,15 @@ const controller = new (class {
         p.cancel();
       });
     }
+    const widths = new Map<Element, number>();
+    const ro = new ResizeObserver((es) => es.forEach((e) => {
+      const w = Math.round(e.contentRect.width), prev = widths.get(e.target);
+      widths.set(e.target, w);
+      const p = this.find(e.target);
+      if (p && prev !== undefined && prev !== w && p.state !== 'idle') { p.cancel(); if (this.current === p) this.current = null; }
+    }));
+    this.previews.forEach((p) => ro.observe(p.el));
+    this.cleanups.push(() => ro.disconnect());
     this.observers.push(near, vis);
 
     const onVis = () => {

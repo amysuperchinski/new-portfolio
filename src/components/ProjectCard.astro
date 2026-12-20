@@ -68,9 +68,9 @@ const cta = isProtected ? 'Explore project' : 'View case study';
           <div class="tbrowser">
             <div class="tbrowser-bar"><span></span><span></span><span></span></div>
             <div class="tbrowser-view">
-              <img class="tb-page" src={thumb.src} data-hold={thumb.screens?.[0]?.hold} alt="" width={w} height={h} loading={loading} decoding="async" />
+              <img class="tb-page" src={thumb.src} data-hold={thumb.screens?.[0]?.hold} data-path={JSON.stringify(thumb.screens?.[0]?.path ?? [])} alt="" width={w} height={h} loading={loading} decoding="async" />
               {(thumb.screens ?? []).slice(1).map((sc) => (
-                <img class="tb-next" data-src={sc.src} data-hold={sc.hold} alt="" decoding="async" />
+                <img class="tb-next" data-src={sc.src} data-hold={sc.hold} data-path={JSON.stringify(sc.path ?? [])} alt="" decoding="async" />
               ))}
               <img class="tb-page tb-page--reset" alt="" width={w} height={h} decoding="async" />
             </div>
@@ -119,8 +119,8 @@ const cta = isProtected ? 'Explore project' : 'View case study';
   )}
 
   <span class="pcard-cta" aria-hidden="true">
-    {cta}
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+    <span class="pcard-cta-text">{cta}</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
   </span>
 
   {(thumb.type === 'phone' || thumb.type === 'scroll') && (

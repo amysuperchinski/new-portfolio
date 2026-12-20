@@ -212,7 +212,9 @@ export interface WorkThumb {
   //   fx = how a screen arrives ('slide' between screens, 'fade' between modes of the same screen); hold = ms on screen.
   //   focus = optional point (0–1 of the screen height) that must be visible; the phone moves up to reveal it.
   //   dur = ms of the transition into that screen (for screens[0], the transition back at the end).
-  screens?: { src: string; fx?: 'slide' | 'fade'; hold: number; focus?: number; dur?: number }[];
+  // scroll only: path = where the window scrolls to after the hold. at = fraction of the image height;
+  //   anchor 'top' puts that point at the top of the window, 'bottom' at the bottom. hold = ms to stay there.
+  screens?: { src: string; fx?: 'slide' | 'fade'; hold: number; focus?: number; dur?: number; path?: { at: number; anchor: 'top' | 'bottom'; hold: number }[] }[];
   // scroll: browser window. screens[0] is the resting frame (scrolls gently if taller than the window),
   //   the next screens crossfade in; it always ends back on screens[0].
 }
@@ -257,11 +259,17 @@ export const workCards: Record<string, WorkCard> = {
     highlights: [{ text: 'Evaluated with 15 customers, investors and team members' }],
     coverPosition: '50% 62%',
     thumb: {
-      type: 'scroll', src: '/images/work/thumbs/futura-conditions.webp', size: [1200, 1500], bg: '#56B4B3',
+      // Full-width screenshots (nothing cropped), shown at the full width of the browser window
+      type: 'scroll', src: '/images/work/thumbs/futura-conditions-full.webp', size: [1200, 2012], bg: '#56B4B3',
       alt: 'Animated preview of the Futura Genetics website: the conditions covered by the DNA test, shown with illustrated figures and colour-coded categories, followed by the page explaining how to read the report.',
       screens: [
-        { src: '/images/work/thumbs/futura-conditions.webp', hold: 2500 },
-        { src: '/images/work/thumbs/futura-report.webp', fx: 'fade', hold: 2500 },
+        { src: '/images/work/thumbs/futura-conditions-full.webp', hold: 1500, path: [
+          { at: 0.055, anchor: 'top', hold: 1800 },    // title + both illustrated figures
+          { at: 0.781, anchor: 'bottom', hold: 500 },  // end of the colour-coded categories (before the footer)
+        ] },
+        { src: '/images/work/thumbs/futura-report-full.webp', fx: 'fade', hold: 2000, path: [
+          { at: 1, anchor: 'bottom', hold: 600 },      // the rest of the page, only if it doesn't fit
+        ] },
       ],
     },
   },

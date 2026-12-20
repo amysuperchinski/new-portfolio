@@ -79,15 +79,19 @@
 .pcard-stats strong { font-size: var(--text-md); font-weight: 600; color: var(--color-ink); margin-right: 0.2em; }
 
 .pcard-cta {
-  display: inline-flex; align-items: center; gap: var(--space-2);
+  /* Same text-link style as the "See:" links in How I Work */
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
   margin-top: auto; padding-top: var(--space-5); /* pushes CTAs to the same line across a row */
-  font-size: var(--text-sm); font-weight: 500; color: var(--color-ink);
+  font-size: var(--text-sm); color: var(--color-teal-strong);
+  transition: color 200ms;
 }
-.pcard-cta svg { transition: transform 250ms var(--ease-out); }
+.pcard-cta-text { text-decoration: underline; text-underline-offset: 3px; } /* underline on the words only */
+.pcard-cta svg { flex: none; transition: transform 250ms var(--ease-out); }
+.pcard:hover .pcard-cta, .pcard:has(.pcard-link:focus-visible) .pcard-cta { color: var(--color-ink); }
 .pcard:hover .pcard-cta svg, .pcard:has(.pcard-link:focus-visible) .pcard-cta svg { transform: translateX(3px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .pcard-art, .pcard-cta svg { transition: none; }
-  .pcard:hover .pcard-art, .pcard:has(.pcard-link:focus-visible) .pcard-art { transform: none; }
+  .pcard-art, .pcard-cta, .pcard-cta svg { transition: none; }
   .pcard:hover .pcard-cta svg, .pcard:has(.pcard-link:focus-visible) .pcard-cta svg { transform: none; }
+  .pcard:hover .pcard-art, .pcard:has(.pcard-link:focus-visible) .pcard-art { transform: none; }
 }

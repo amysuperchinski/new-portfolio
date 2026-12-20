@@ -59,10 +59,15 @@
 }
 .tbrowser-bar span { width: 6px; height: 6px; border-radius: 50%; background: #dfe2e2; }
 .tbrowser-view { position: relative; flex: 1; overflow: hidden; }
-.tb-page { position: absolute; top: 0; left: 0; display: block; width: 100%; max-width: none; height: auto; }
+/* Screenshots always show their full width at their natural height (never cover-cropped).
+   The window clips only the vertical overflow, which the animation scrolls through. */
+.tb-page, .tb-next {
+  position: absolute; top: 0; left: 0;
+  display: block; width: 100%; max-width: 100%; height: auto;
+  object-fit: contain; object-position: top center;
+}
 .tb-page--reset { opacity: 0; }
-/* Following screens fill the window (top aligned) and fade in over the first */
-.tb-next { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; opacity: 0; }
+.tb-next { opacity: 0; } /* following screens fade in over the first */
 
 /* ---------- Pause / play / replay control ----------
    Separate from the card link, which covers the card with z-index 1. */
