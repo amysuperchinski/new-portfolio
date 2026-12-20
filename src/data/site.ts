@@ -192,10 +192,12 @@ export interface WorkCard {
  * - image:   the picture fills the 4:3 frame (object-fit: cover); position = focal point.
  * - device:  a mockup on a flat colour. width / left / top are % of the frame.
  * - browser: a screenshot in a simple CSS browser window on a flat colour.
+ * - phone:   animated sequence of app screens in one CSS phone (see screens).
+ * - scroll:  animated scroll through a tall page screenshot in a CSS browser window (see pauses).
  *            cropTop = how far down the screenshot starts, as % of its width.
  */
 export interface WorkThumb {
-  type: 'image' | 'device' | 'browser';
+  type: 'image' | 'device' | 'browser' | 'phone' | 'scroll';
   src: string;
   alt?: string;
   bg?: string;
@@ -206,6 +208,11 @@ export interface WorkThumb {
   cropTop?: string;
   shadow?: string;         // CSS filter, e.g. drop-shadow(...), only for artwork without its own shadow
   size?: [number, number]; // the image's real pixel size, to reserve space while loading
+  // phone: app screens shown in sequence inside one phone. The first is the static frame.
+  //   fx = how a screen arrives ('slide' between screens, 'fade' between modes of the same screen); hold = ms on screen.
+  screens?: { src: string; fx?: 'slide' | 'fade'; hold: number }[];
+  // scroll: a tall page screenshot scrolled inside a browser window. pauses = section tops, as a fraction of the image height.
+  pauses?: number[];
 }
 export const workCards: Record<string, WorkCard> = {
   fiserv: {
@@ -219,9 +226,19 @@ export const workCards: Record<string, WorkCard> = {
     description: 'Helping students learn on their own terms through a more accessible and engaging mobile experience, shaped by their everyday study habits.',
     highlights: [{ value: '20%+', text: 'increase in student activity' }, { value: '30K+', text: 'students' }],
     coverPosition: '50% 30%',
-    // #56D0AC is the flat colour baked into the image, so the frame blends with it seamlessly
-    thumb: { type: 'device', src: '/images/work/descomplica/dark-mode.webp', bg: '#56D0AC', width: '105.3%', left: '-2.4%', top: '0%', size: [2000, 1333],
-      alt: 'Three phones showing the Descomplica app reading screen in its Solar, Meia Luz and Lunar colour themes, including the theme picker.' },
+    thumb: {
+      type: 'phone', src: '/images/work/thumbs/descomplica-01-course-home.webp', size: [520, 1060],
+      bg: 'radial-gradient(ellipse 75% 70% at 50% 45%, #5ED6B3 0%, #56D0AC 55%, #4EC7A3 100%)',
+      alt: 'Animated preview of the Descomplica app on a phone: the course home, notifications, an article in light, dark and high-contrast reading modes, and the audio player.',
+      screens: [
+        { src: '/images/work/thumbs/descomplica-01-course-home.webp', hold: 1500 },
+        { src: '/images/work/thumbs/descomplica-02-notifications.webp', fx: 'slide', hold: 1300 },
+        { src: '/images/work/thumbs/descomplica-03-reading-light.webp', fx: 'slide', hold: 1300 },
+        { src: '/images/work/thumbs/descomplica-04-reading-dark.webp', fx: 'fade', hold: 1200 },
+        { src: '/images/work/thumbs/descomplica-05-reading-contrast.webp', fx: 'fade', hold: 1300 },
+        { src: '/images/work/thumbs/descomplica-06-audio-player.webp', fx: 'slide', hold: 1400 },
+      ],
+    },
   },
   icpay: {
     category: 'Fintech · Product Design · Design Systems',
@@ -229,7 +246,7 @@ export const workCards: Record<string, WorkCard> = {
     highlights: [{ text: 'Sole designer' }, { text: '0→1 product' }, { text: 'Design system' }],
     coverPosition: '50% 50%',
     // Transparent export (thumb-devices.webp) on petrol blue, with a soft lighter centre for separation
-    thumb: { type: 'device', src: '/images/work/icpay/thumb-devices.webp', bg: 'radial-gradient(ellipse 70% 65% at 50% 48%, #1E5D76 0%, #164B61 55%, #123B50 100%)', width: '93%', left: '3.5%', top: '16%', size: [1824, 998],
+    thumb: { type: 'device', src: '/images/work/icpay/thumb-devices.webp', bg: 'radial-gradient(ellipse 70% 65% at 50% 48%, #1E5D76 0%, #164B61 55%, #123B50 100%)', width: '89%', left: '5.5%', top: '17.5%', size: [1824, 998],
       shadow: 'drop-shadow(0 18px 28px rgb(4 24 34 / 0.35))',
       alt: 'IcPay business banking dashboard on a laptop alongside the mobile banking application.' },
   },
@@ -238,7 +255,10 @@ export const workCards: Record<string, WorkCard> = {
     description: 'Making genetic testing easier to understand through clearer information architecture, product transparency and a more intuitive digital experience.',
     highlights: [{ text: 'Evaluated with 15 customers, investors and team members' }],
     coverPosition: '50% 62%',
-    thumb: { type: 'browser', src: '/images/work/futura/conditions.webp', bg: '#BCE5E3', cropTop: '9.6%', size: [2000, 3354],
-      alt: 'Futura Genetics interface presenting the conditions covered by its DNA test through illustrated figures and colour-coded categories.' },
+    thumb: {
+      type: 'scroll', src: '/images/work/thumbs/futura-homepage-scroll.webp', size: [1200, 4240], bg: '#BCE5E3',
+      pauses: [0.159, 0.724], // "Our Products" and "Frequently Asked Questions"
+      alt: 'Animated preview scrolling through the redesigned Futura Genetics homepage, from the hero through products, customer stories, the lab, privacy and FAQ sections.',
+    },
   },
 };

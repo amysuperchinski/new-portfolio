@@ -3,6 +3,7 @@
 // The whole card is clickable through the title link (one link, one focus stop).
 import type { WorkCard } from '../data/site';
 import '../styles/project-card.css';
+import '../styles/thumb-preview.css';
 interface Props {
   href: string;
   title: string;
@@ -31,6 +32,49 @@ const cta = isProtected ? 'Explore project' : 'View case study';
 ---
 
 <article class="pcard">
+  {thumb.type === 'phone' || thumb.type === 'scroll' ? (
+    /* Animated product preview. Without JavaScript, or with reduced motion, it stays on its first frame. */
+    <div
+      class={`pcard-media pcard-media--${thumb.type}`}
+      style={vars || undefined}
+      data-thumb-player={thumb.type}
+      data-pauses={thumb.pauses?.join(',')}
+    >
+      <div class="tp-stage" role="img" aria-label={alt}>
+        {thumb.type === 'phone' ? (
+          <div class="tphone">
+            <div class="tphone-screen">
+              <div class="tphone-status"><span class="tphone-cam"></span></div>
+              <div class="tphone-view">
+                {(thumb.screens ?? [{ src: thumb.src, hold: 0 }]).map((sc, i) => (
+                  <img
+                    class="tp-shot"
+                    src={i === 0 ? sc.src : undefined}
+                    data-src={i > 0 ? sc.src : undefined}
+                    data-fx={sc.fx ?? 'slide'}
+                    data-hold={sc.hold}
+                    alt=""
+                    width={w}
+                    height={h}
+                    loading={i === 0 ? loading : undefined}
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div class="tbrowser">
+            <div class="tbrowser-bar"><span></span><span></span><span></span></div>
+            <div class="tbrowser-view">
+              <img class="tb-page" src={thumb.src} alt="" width={w} height={h} loading={loading} decoding="async" />
+              <img class="tb-page tb-page--reset" alt="" width={w} height={h} decoding="async" />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  ) : (
   <div class={`pcard-media pcard-media--${thumb.type}`} style={vars || undefined}>
     {thumb.type === 'browser' ? (
       <div class="pcard-art pcard-browser">
@@ -43,6 +87,7 @@ const cta = isProtected ? 'Explore project' : 'View case study';
       <img class="pcard-art" src={thumb.src} alt={alt} width={w} height={h} loading={loading} decoding="async" />
     )}
   </div>
+  )}
 
   <p class="pcard-meta">
     <span>{card.category}</span>
@@ -73,4 +118,18 @@ const cta = isProtected ? 'Explore project' : 'View case study';
     {cta}
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
   </span>
+
+  {(thumb.type === 'phone' || thumb.type === 'scroll') && (
+    /* Pause / play / replay for the animated preview. It sits on the thumbnail visually,
+       but comes after the project link in reading and tab order. */
+  <button type="button" class="tp-ctrl" data-title={title} hidden>
+    <svg class="tp-i tp-i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" /><rect x="14" y="5" width="3.5" height="14" rx="1" fill="currentColor" /></svg>
+    <svg class="tp-i tp-i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor" /></svg>
+    <svg class="tp-i tp-i-replay" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4.5h4.5" /></svg>
+  </button>
+  )}
 </article>
+
+<script>
+  import '../scripts/thumb-player';
+</script>
