@@ -1,0 +1,10 @@
+---
+// Dedicated About page. Sections are separate components so new ones can be added below the intro.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutIntro from '../../components/about/AboutIntro.astro';
+import { aboutMeta } from '../../data/about';
+---
+
+<BaseLayout fullTitle={aboutMeta.title} description={aboutMeta.description}>
+  <AboutIntro />
+</BaseLayout>

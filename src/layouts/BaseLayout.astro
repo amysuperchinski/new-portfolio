@@ -12,10 +12,11 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean; // hide the page from search engines (private links)
+  fullTitle?: string; // exact <title>, used as is (no " — site name" suffix added)
 }
 
-const { title, description = site.description, image = '/images/og-image-v4.jpg', noindex = false } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
+const { title, description = site.description, image = '/images/og-image-v4.jpg', noindex = false, fullTitle } = Astro.props;
+const pageTitle = fullTitle ?? (title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 ---

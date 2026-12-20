@@ -1,0 +1,53 @@
+/* About page (/about/). Uses the global tokens only; nothing here affects other pages. */
+
+.about-hero { padding-block: clamp(2.5rem, 1.25rem + 5vw, 7rem); } /* ~44px mobile → ~112px desktop */
+.about-hero-grid { display: grid; gap: clamp(2.5rem, 2rem + 2vw, 3.5rem); align-items: center; }
+@media (min-width: 960px) {
+  .about-hero-grid { grid-template-columns: 52fr 48fr; gap: clamp(3rem, 6vw, 6rem); }
+}
+
+/* Heading: "So, who’s" + the homepage signature + "?" in the project-title serif */
+.about-hero-title {
+  font-family: var(--font-serif); font-weight: 400; color: var(--color-ink);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5.25rem); /* 40px → 84px */
+  line-height: 1.1; letter-spacing: -0.01em;
+  padding-block: 0.12em 0.18em; /* room for the signature's strokes */
+}
+.about-hero-amy { white-space: nowrap; } /* signature and "?" never split */
+.about-hero-signature img {
+  /* The artwork's baseline (under "my") sits at ~68% of its height, so this lines it up with the text */
+  display: inline-block; height: 1.8em; width: auto;
+  vertical-align: -0.58em; margin: -0.7em -0.1em -0.55em -0.12em;
+  position: relative; top: -0.29em; /* optical: sits "my" on the text baseline, like the homepage hero */
+}
+
+/* Introduction */
+.about-hero-lead {
+  margin-top: var(--space-6); max-width: 30em;
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.4375rem); /* 20 → 23px */
+  line-height: 1.5; color: var(--color-ink); text-wrap: pretty;
+}
+.about-hero-text {
+  margin-top: 1.25rem; max-width: 34em;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); /* 17 → 19px */
+  line-height: 1.62; color: var(--color-ink-soft); text-wrap: pretty;
+}
+.about-hero-text strong { font-weight: 500; color: var(--color-ink); }
+
+/* One printed photo: white border, a little more at the bottom for the caption, slight tilt */
+.about-photo {
+  justify-self: center;
+  width: min(78vw, 340px);
+  margin: 0;
+  padding: 10px 10px 0;
+  background: #fff; border-radius: 4px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 22px 44px -22px rgb(0 0 0 / 0.3);
+  rotate: 1.5deg;
+}
+@media (min-width: 960px) { .about-photo { width: clamp(340px, 28vw, 400px); rotate: 2.5deg; } }
+.about-photo img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.about-photo figcaption {
+  padding: 0.7rem 0 0.85rem; text-align: center;
+  font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  color: var(--color-ink-soft);
+}

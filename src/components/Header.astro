@@ -1,5 +1,10 @@
 ---
 import { site, nav } from '../data/site';
+// On the About page, "About" points to the page itself and is marked as the current page.
+const onAbout = Astro.url.pathname.replace(/\/$/, '') === '/about';
+const items = nav.map((item) =>
+  item.label === 'About' && onAbout ? { ...item, href: '/about/', current: true } : { ...item, current: false }
+);
 ---
 
 <header class="site-header">
@@ -16,8 +21,8 @@ import { site, nav } from '../data/site';
 
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
-        {nav.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
+        {items.map((item) => (
+          <li><a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a></li>
         ))}
         <li><a href={site.cv} class="nav-cv">CV</a></li>
       </ul>
@@ -44,6 +49,10 @@ import { site, nav } from '../data/site';
   .site-nav ul { list-style: none; padding: 0; display: flex; gap: var(--space-6); align-items: center; }
   .site-nav a { color: var(--color-ink-soft); text-decoration: none; font-size: var(--text-sm); font-weight: 500; padding-block: var(--space-2); }
   .site-nav a:hover { color: var(--color-ink); text-decoration: underline; }
+  .site-nav a[aria-current='page'] {
+    color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rose-light);
+    text-decoration-thickness: 2px; text-underline-offset: 6px;
+  }
   .site-nav .nav-cv {
     border: 1.5px solid var(--color-ink); border-radius: var(--radius-pill);
     padding: 0.4rem 1rem; color: var(--color-ink);
