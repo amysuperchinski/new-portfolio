@@ -36,8 +36,10 @@
 }
 .tphone-view { position: absolute; inset: 3.55% 0 0; overflow: hidden; }
 .tp-shot {
-  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
-  object-fit: cover; opacity: 0;
+  /* Top aligned at its natural height: full screens fill the view exactly,
+     partial ones (cropped at the bottom in their source mockup) end below the visible area */
+  position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none;
+  opacity: 0;
 }
 .tp-shot:first-child { opacity: 1; }
 

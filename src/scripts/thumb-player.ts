@@ -83,38 +83,44 @@ class PhonePreview extends Preview {
   protected build(): Animation[] {
     const n = this.shots.length;
     if (n < 2) return [];
-    // Timeline: hold first screen, then for each next screen a transition + its hold, then slide back to screen 1.
+    // Timeline: hold the first screen, then each next screen (transition + hold), then back to screen 1.
     type Step = { from: number; to: number; at: number; dur: number; fx: string };
     const steps: Step[] = [];
-    let t = Number(this.shots[0].dataset.hold) || 1500;
+    const num = (img: HTMLImageElement, k: string, d: number) => Number(img.dataset[k]) || d;
+    let t = num(this.shots[0], 'hold', 1500);
     for (let i = 1; i <= n; i++) {
       const to = i % n;
-      const fx = to === 0 ? 'slide' : this.shots[to].dataset.fx || 'slide';
-      const dur = fx === 'fade' ? FADE : SLIDE;
+      const fx = this.shots[to].dataset.fx || 'slide';
+      const dur = num(this.shots[to], 'dur', fx === 'fade' ? FADE : SLIDE);
       steps.push({ from: i - 1, to, at: t, dur, fx });
-      t += dur + (to === 0 ? 0 : Number(this.shots[to].dataset.hold) || 1300);
+      t += dur + (to === 0 ? 0 : num(this.shots[to], 'hold', 1300));
     }
     const total = t;
 
     const anims = this.shots.map((img, j) => {
-      const visible = j === 0;
-      const frames: Keyframe[] = [{ offset: 0, opacity: visible ? 1 : 0, transform: 'translateX(0)' }];
-      const add = (ms: number, opacity: number, x: number, easing = 'linear') =>
+      const frames: Keyframe[] = [{ offset: 0, opacity: j === 0 ? 1 : 0, transform: 'translateX(0)' }];
+      const add = (ms: number, opacity: number, x = 0, easing = 'linear') =>
         frames.push({ offset: Math.min(1, ms / total), opacity, transform: `translateX(${x}%)`, easing });
       for (const s of steps) {
+        const end = s.at + s.dur;
+        if (s.fx === 'slide') {
+          if (s.to === j) { add(s.at, 0, SHIFT, EASE); add(end, 1); }
+          if (s.from === j) { add(s.at, 1, 0, EASE); add(end, 0, -SHIFT); }
+          continue;
+        }
+        // Crossfade: whichever screen is on top does the fading, so it never dips through to black
+        const incomingOnTop = s.to > s.from;
         if (s.to === j) {
-          // Arriving: slides in from the right, or fades in on top (modes of the same screen)
-          add(s.at, 0, s.fx === 'slide' ? SHIFT : 0, EASE);
-          add(s.at + s.dur, 1, 0);
-        } else if (s.from === j) {
-          if (s.fx === 'slide') { add(s.at, 1, 0, EASE); add(s.at + s.dur, 0, -SHIFT); }
-          else { add(s.at + s.dur - 1, 1, 0); add(s.at + s.dur, 0, 0); } // stays put under the fade, then hides
+          if (incomingOnTop) { add(s.at, 0, 0, 'ease-in-out'); add(end, 1); }
+          else { add(s.at, 0); add(s.at, 1); } // already fully visible underneath
+        }
+        if (s.from === j) {
+          if (incomingOnTop) { add(end, 1); add(end, 0); }
+          else { add(s.at, 1, 0, 'ease-in-out'); add(end, 0); }
         }
       }
-      if (frames[frames.length - 1].offset !== 1) {
-        const last = frames[frames.length - 1];
-        frames.push({ offset: 1, opacity: last.opacity, transform: last.transform });
-      }
+      const last = frames[frames.length - 1];
+      if (last.offset !== 1) frames.push({ offset: 1, opacity: last.opacity, transform: last.transform });
       frames.forEach((f, k) => { if (k && (f.offset as number) < (frames[k - 1].offset as number)) f.offset = frames[k - 1].offset; });
       return img.animate(frames, { duration: total, fill: 'none' });
     });
@@ -123,7 +129,7 @@ class PhonePreview extends Preview {
   }
 
   /** Moves the whole phone up when a screen's important controls sit below the visible area. */
-  private reframe(steps: { to: number; at: number }[], total: number): Animation | null {
+  private reframe(steps: { to: number; at: number; dur: number }[], total: number): Animation | null {
     const rig = this.el.querySelector<HTMLElement>('.tphone-rig');
     const view = this.el.querySelector<HTMLElement>('.tphone-view');
     if (!rig || !view) return null;
@@ -141,7 +147,10 @@ class PhonePreview extends Preview {
     for (const s of steps) {
       const target = lift(s.to);
       if (target === cur) continue; // same focal area: don't move
-      points.push([s.at, cur], [s.at + MOVE, target]);
+      // Moving up: once the new screen is fully in. Moving down: done before the next screen appears.
+      // (So a screen cropped at the bottom is never seen lifted.)
+      const start = target > cur ? s.at + s.dur : Math.max(points[points.length - 1][0], s.at - MOVE);
+      points.push([start, cur], [start + MOVE, target]);
       cur = target;
     }
     if (points.length === 1) return null;

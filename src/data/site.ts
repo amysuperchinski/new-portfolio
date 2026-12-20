@@ -211,7 +211,8 @@ export interface WorkThumb {
   // phone: app screens shown in sequence inside one phone. The first is the static frame.
   //   fx = how a screen arrives ('slide' between screens, 'fade' between modes of the same screen); hold = ms on screen.
   //   focus = optional point (0–1 of the screen height) that must be visible; the phone moves up to reveal it.
-  screens?: { src: string; fx?: 'slide' | 'fade'; hold: number; focus?: number }[];
+  //   dur = ms of the transition into that screen (for screens[0], the transition back at the end).
+  screens?: { src: string; fx?: 'slide' | 'fade'; hold: number; focus?: number; dur?: number }[];
   // scroll: browser window. screens[0] is the resting frame (scrolls gently if taller than the window),
   //   the next screens crossfade in; it always ends back on screens[0].
 }
@@ -228,16 +229,15 @@ export const workCards: Record<string, WorkCard> = {
     highlights: [{ value: '20%+', text: 'increase in student activity' }, { value: '30K+', text: 'students' }],
     coverPosition: '50% 30%',
     thumb: {
-      type: 'phone', src: '/images/work/thumbs/descomplica-01-course-home.webp', size: [520, 1060],
+      type: 'phone', src: '/images/work/thumbs/descomplica-s1-course-unread.webp', size: [520, 863],
       bg: 'radial-gradient(ellipse 75% 70% at 50% 45%, #5ED6B3 0%, #56D0AC 55%, #4EC7A3 100%)',
-      alt: 'Animated preview of the Descomplica app on a phone: the course home, notifications, an article in light, dark and high-contrast reading modes, and the audio player.',
+      alt: 'Descomplica mobile app showing a course with an unread notification, an introduction to dark mode and the available reading themes.',
+      // Screens 1–2 are cut from mockups that crop the bottom of the phone; that part is never in view at rest.
       screens: [
-        { src: '/images/work/thumbs/descomplica-01-course-home.webp', hold: 1500 },
-        { src: '/images/work/thumbs/descomplica-02-notifications.webp', fx: 'slide', hold: 1300 },
-        { src: '/images/work/thumbs/descomplica-03-reading-light.webp', fx: 'slide', hold: 1500, focus: 0.8 },   // theme picker
-        { src: '/images/work/thumbs/descomplica-04-reading-dark.webp', fx: 'fade', hold: 1200, focus: 0.8 },
-        { src: '/images/work/thumbs/descomplica-05-reading-contrast.webp', fx: 'fade', hold: 1300, focus: 0.8 },
-        { src: '/images/work/thumbs/descomplica-06-audio-player.webp', fx: 'slide', hold: 1600, focus: 0.875 },  // audio player bar
+        { src: '/images/work/thumbs/descomplica-s1-course-unread.webp', fx: 'fade', dur: 400, hold: 1800 },
+        { src: '/images/work/thumbs/descomplica-s2-dark-mode-tooltip.webp', fx: 'fade', dur: 330, hold: 2000 },
+        { src: '/images/work/thumbs/descomplica-03-reading-light.webp', fx: 'fade', dur: 420, hold: 2000, focus: 0.8 }, // theme picker
+        { src: '/images/work/thumbs/descomplica-04-reading-dark.webp', fx: 'fade', dur: 300, hold: 1300, focus: 0.8 },  // dark mode applied
       ],
     },
   },

@@ -7,6 +7,7 @@
   --color-rose: #b45f6d;        /* 4.4:1 on white — large text / accents */
   --color-rose-strong: #9c4a58; /* 5.9:1 — small text on light backgrounds */
   --color-rose-soft: #ebd6da;   /* section background */
+  --color-rose-light: #e8b4bf;  /* decorative hover underline on project titles */
   --color-teal: #2f7a70;        /* 5.1:1 on white */
   --color-teal-strong: #2a6f66; /* links, focus */
   --color-teal-deep: #184341;   /* dark surfaces */
