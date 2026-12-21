@@ -2,7 +2,7 @@
 // "Life beyond the screen": a two-column editorial gallery.
 // Left: heading, category navigation and the active category's text (sticky on desktop).
 // Right: the photos. The first photo of a category is the large featured one.
-// Without JavaScript, each category shows its text and photos stacked, and every photo links to its large version.
+// Photos are static images (no links, no enlarging). Without JavaScript, each category shows its text and photos stacked.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import '../../styles/about.css';
@@ -58,11 +58,11 @@ const layoutOf = (c: GalleryCategory) => (c.id === 'places' ? 'places' : c.image
             {c.heading ? (
               <>
                 <h3 class="gallery-heading">{c.heading}</h3>
-                {c.subtitle && <p class="gallery-role"><strong>{c.subtitle.role}</strong>{' '}<span>· {c.subtitle.details}</span></p>}
-                {c.description && <p class="gallery-intro">{c.description}</p>}
+                {c.subtitle && <p class="gallery-role"><strong>{c.subtitle.role}</strong><span class="gallery-role-sep"> · </span><span class="gallery-role-details">{c.subtitle.details}</span></p>}
+                {c.description?.map((p) => <p class="gallery-intro">{p}</p>)}
               </>
             ) : (
-              c.intro && <p class="gallery-intro">{c.intro}</p>
+              c.intro?.map((p) => <p class="gallery-intro">{p}</p>)
             )}
           </div>
         ))}
@@ -75,19 +75,19 @@ const layoutOf = (c: GalleryCategory) => (c.id === 'places' ? 'places' : c.image
             {/* Text shown with the photos when JavaScript is off (removed once the tabs are set up) */}
             <div class="gallery-copy gallery-copy--inline" data-inline-copy>
               <h3 class="gallery-heading">{c.heading ?? c.label}</h3>
-              {c.subtitle && <p class="gallery-role"><strong>{c.subtitle.role}</strong>{' '}<span>· {c.subtitle.details}</span></p>}
-              {(c.description ?? c.intro) && <p class="gallery-intro">{c.description ?? c.intro}</p>}
+              {c.subtitle && <p class="gallery-role"><strong>{c.subtitle.role}</strong><span class="gallery-role-sep"> · </span><span class="gallery-role-details">{c.subtitle.details}</span></p>}
+              {(c.description ?? c.intro)?.map((p) => <p class="gallery-intro">{p}</p>)}
             </div>
             <ul class={`gallery-photos gallery-photos--${layoutOf(c)}`} role="list">
               {c.images.map((img, index) => (
                 <li class={`photo photo--${index + 1}${index === 0 ? ' photo--featured' : ''}`}>
                   <figure>
-                    <a href={img.src} class="photo-link" data-lightbox data-index={index} data-full={img.src}
-                      data-width={img.width} data-height={img.height} data-caption={img.location}>
-                      <img src={img.srcSmall} alt={img.alt} width={800} height={Math.round(800 * img.height / img.width)}
+                    <div class="photo-frame">
+                      <img src={img.srcSmall} srcset={`${img.srcSmall} 800w, ${img.src} ${img.width}w`}
+                        sizes={index === 0 ? '(min-width: 900px) 36vw, (min-width: 700px) 60vw, 100vw' : '(min-width: 900px) 27vw, 50vw'}
+                        alt={img.alt} width={800} height={Math.round(800 * img.height / img.width)}
                         loading="lazy" decoding="async" style={img.position ? `object-position:${img.position}` : undefined} />
-                      <span class="visually-hidden"> (opens a larger view)</span>
-                    </a>
+                    </div>
                     {img.location && <figcaption>{img.location}</figcaption>}
                   </figure>
                 </li>
@@ -97,25 +97,8 @@ const layoutOf = (c: GalleryCategory) => (c.id === 'places' ? 'places' : c.image
         ))}
       </div>
 
-      <dialog class="lightbox" aria-label="Photo viewer" data-lightbox-dialog>
-        <div class="lightbox-inner">
-          <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          </button>
-          <figure class="lb-figure">
-            <img class="lb-img" alt="" data-lb-img />
-            <figcaption class="lb-caption"><span data-lb-caption></span> <span class="lb-count" data-lb-count></span></figcaption>
-          </figure>
-          <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous photo">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></svg>
-          </button>
-          <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next photo">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-          </button>
-        </div>
-      </dialog>
     </div>
   </section>
 )}
 
-{categories.length > 0 && <script>import '../../scripts/about-gallery';</script>}
+{categories.length > 1 && <script>import '../../scripts/about-gallery';</script>}

@@ -27,11 +27,11 @@ export interface GalleryCategory {
   id: string; // letters and dashes only
   label: string; // shown in the category navigation
   icon?: 'cat';
-  intro?: string;
+  intro?: string[]; // one entry per paragraph
   // Optional heading block (used by "Meet Junior")
   heading?: string;
   subtitle?: { role: string; details: string };
-  description?: string;
+  description?: string[]; // one entry per paragraph
   images: GalleryImage[];
 }
 
@@ -45,17 +45,23 @@ export const galleryCategories: GalleryCategory[] = [
   {
     id: 'art',
     label: 'Art',
-    intro: 'Sometimes I like to make something without a brief, a deadline or an undo button.',
+    intro: [
+      'I’ve always been drawn to abstract art. There’s something about experimenting with colours, textures and unexpected combinations that I find incredibly satisfying.',
+      'I also quite enjoy making something without a brief, a deadline or an undo button. Although I do occasionally miss the undo button.',
+    ],
     images: [
       g('art', 'pink-canvas', 1600, 1600, 'A finished abstract painting in soft pink with bold black shapes and drips, leaning against a wall.', { position: '50% 50%' }),
-      g('art', 'pink-details', 1200, 1600, 'Close-up of a painting in progress, with splashes of pink, black, white and gold.', { position: '50% 45%' }),
+      g('art', 'pink-pour', 1280, 1600, 'An abstract pour painting on canvas in hot pink, lilac and turquoise, with white splashes.', { position: '50% 50%' }),
       g('art', 'blue-canvas', 1200, 1600, 'An abstract painting in progress, with pours of bright blue, lilac, white and black.', { position: '50% 40%' }),
     ],
   },
   {
     id: 'live-music',
     label: 'Live music',
-    intro: 'One of my favourite places to be is somewhere in a crowd, listening to a band I love.',
+    intro: [
+      'One of my favourite places to be is somewhere in a crowd, listening to a band I love and singing along to every single word.',
+      'I also love photographing concerts, which means I’m usually torn between capturing the moment and putting my camera away to enjoy it.',
+    ],
     images: [
       g('music', 'linkin-park', 1200, 1600, 'Amy looking back over her shoulder in the crowd at a Linkin Park concert.', { position: '50% 60%' }),
       g('music', 'acoustic-show', 1207, 1600, 'A smiling performer playing an acoustic guitar on a dark stage.', { position: '50% 30%' }),
@@ -65,7 +71,10 @@ export const galleryCategories: GalleryCategory[] = [
   {
     id: 'places',
     label: 'Places',
-    intro: 'A few places I’ve been lucky enough to explore, including a city I’ve called home twice.',
+    intro: [
+      'I love exploring new places, getting lost in unfamiliar streets and photographing the little details that catch my eye along the way.',
+      'London, however, has a very special place in my heart. I’ve been lucky enough to call it home twice, and somehow, every time I leave, I find myself wanting to go back.',
+    ],
     images: [
       g('places', 'vatican-sunset', 1067, 1600, 'St Peter’s Basilica and an obelisk silhouetted against a pink sunset sky.', { location: 'Vatican City', position: '50% 50%' }),
       g('places', 'london-autumn', 1067, 1600, 'A white London terrace on a bright autumn day, framed by yellow leaves.', { location: 'London', position: '50% 45%' }),
@@ -81,7 +90,10 @@ export const galleryCategories: GalleryCategory[] = [
     icon: 'cat',
     heading: 'Meet Junior.',
     subtitle: { role: 'Junior Product Designer', details: 'Full-time · Remote' },
-    description: 'My favourite coworker. Despite years of experience, Junior has shown very little interest in becoming a Senior.',
+    description: [
+      'My favourite coworker, occasional meeting guest and very opinionated design critic. His main responsibilities include supervising my work, demanding attention and finding comfortable places to sleep.',
+      'Despite years of experience, Junior has shown very little interest in becoming a Senior.',
+    ],
     images: [
       g('junior', 'junior-surprised', 900, 1600, 'Junior looking up at the camera with wide yellow eyes.', { position: '50% 30%' }),
       g('junior', 'junior-blanket', 1200, 1600, 'Junior wrapped in a grey blanket on the sofa, looking straight at the camera.', { position: '50% 35%' }),

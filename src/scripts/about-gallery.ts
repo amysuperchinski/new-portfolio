@@ -1,5 +1,5 @@
-// About page gallery: category tabs and an accessible lightbox.
-// Without JavaScript, everything stays visible and each photo links to its large version.
+// About page gallery: category tabs (WAI-ARIA tabs pattern). Photos are static.
+// Without JavaScript, every category stays visible, stacked.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 const fadeIn = (el: HTMLElement) => {
   if (!reduce.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
@@ -45,68 +45,6 @@ function setupTabs(root: HTMLElement) {
   select(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')), false, false);
 }
 
-function setupLightbox(root: HTMLElement) {
-  const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
-  if (!dialog || typeof dialog.showModal !== 'function') return; // falls back to opening the image
-  const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
-  const caption = dialog.querySelector<HTMLElement>('[data-lb-caption]')!;
-  const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
-  let items: HTMLAnchorElement[] = [];
-  let index = 0;
-  let opener: HTMLElement | null = null;
-
-  const render = () => {
-    const a = items[index];
-    const thumb = a.querySelector('img')!;
-    img.src = a.dataset.full!;
-    img.width = Number(a.dataset.width); img.height = Number(a.dataset.height);
-    img.alt = thumb.alt;
-    caption.textContent = a.dataset.caption ?? '';
-    count.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
-    dialog.classList.toggle('is-single', items.length < 2);
-  };
-  const go = (d: number) => { index = (index + d + items.length) % items.length; render(); };
-
-  root.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let "open in new tab" work
-      e.preventDefault();
-      const panel = a.closest('[data-gallery-panel]')!;
-      items = [...panel.querySelectorAll<HTMLAnchorElement>('[data-lightbox]')]; // every photo in the category, all pages
-      index = items.indexOf(a);
-      opener = a;
-      render();
-      document.documentElement.classList.add('lightbox-open'); // stops the page scrolling behind
-      dialog.showModal();
-      dialog.querySelector<HTMLElement>('[data-lb-close]')!.focus();
-    });
-  });
-
-  dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
-  dialog.querySelector('[data-lb-prev]')!.addEventListener('click', () => go(-1));
-  dialog.querySelector('[data-lb-next]')!.addEventListener('click', () => go(1));
-  dialog.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-  });
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); }); // click outside the photo
-  dialog.addEventListener('close', () => {
-    document.documentElement.classList.remove('lightbox-open');
-    img.removeAttribute('src');
-    // If the photo is on a hidden page (Places), return focus to its category instead
-    opener?.focus({ preventScroll: true });
-  });
-
-  // Swipe left / right on touch screens
-  let startX = 0, startY = 0;
-  dialog.addEventListener('pointerdown', (e) => { startX = e.clientX; startY = e.clientY; });
-  dialog.addEventListener('pointerup', (e) => {
-    const dx = e.clientX - startX, dy = e.clientY - startY;
-    if (e.pointerType !== 'mouse' && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-  });
-}
-
 document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
   setupTabs(root);
-  setupLightbox(root);
 });
