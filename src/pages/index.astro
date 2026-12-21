@@ -79,7 +79,7 @@ const projects = (await getCollection('work', ({ data, id }) => !data.draft && i
       </div>
       <div class="about-copy">
         <p class="eyebrow">About</p>
-        <h2 id="about-title" class="about-intro">{about.intro}</h2>
+        <h2 id="about-title" class="section-title about-intro">{about.intro}</h2>
         {about.body.map((para) => {
           const [before, after] = para.split(about.emphasis);
           return after === undefined

@@ -93,7 +93,7 @@
 @media (max-width: 899px) {
   .about-portrait video, .about-note { width: min(100%, 21rem); }
 }
-.about-intro { font-size: var(--text-xl); font-weight: 500; margin-top: var(--space-2); }
+.about-intro { margin-top: var(--space-2); } /* size, weight and colour come from .section-title, like Case Studies and Work Experience */
 .about-body {
   margin-top: var(--space-4); max-width: 34em;
   font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-soft);

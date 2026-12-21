@@ -118,6 +118,11 @@
 .about-statement + .about-section { padding-top: 0; }
 
 /* ---------- Questions I keep coming back to: three editorial rows ---------- */
+/* Full-width, very subtle grey band (like the pink and green bands) */
+.about-section.about-questions { padding-block: clamp(3rem, 2rem + 4vw, 6rem); background: var(--color-grey-soft); }
+.about-questions > .container { border-top: 0; padding-top: 0; }
+.about-questions + .about-section > .container { border-top: 0; } /* the colour change already separates them */
+.about-questions .aq-row, .about-questions .aq-row:last-child { border-color: rgb(22 22 22 / 0.1); }
 .aq-list { list-style: none; padding: 0; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
 .aq-row {
   display: grid; gap: var(--space-2) var(--space-6);
@@ -134,7 +139,7 @@
 }
 .aq-question {
   /* Same type as the page heading "So, who’s Amy?" (DM Sans 600) */
-  font-weight: 600; color: var(--color-rose-large); letter-spacing: -0.02em; /* light pink; passes AA for large text (always 24px+ here) */
+  font-weight: 400; font-style: italic; color: var(--color-rose-large); letter-spacing: -0.015em; /* light pink, regular italic; passes AA for large text (always 24px+ here) */
   font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); line-height: 1.2; text-wrap: balance;
 }
 .aq-answer {
