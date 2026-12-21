@@ -2,6 +2,7 @@
 // About page introduction: heading with the site signature, personal intro, one printed photo.
 import { aboutIntro as c } from '../../data/about';
 import { splitEmphasis } from '../../utils/emphasis';
+import BackLink from '../BackLink.astro';
 import '../../styles/about.css';
 
 
@@ -10,6 +11,7 @@ import '../../styles/about.css';
 <section class="about-hero" aria-labelledby="about-hero-title">
   <div class="container about-hero-grid">
     <div class="about-hero-copy">
+      <BackLink href="/" label="Back to home" class="about-back" />
       <h1 id="about-hero-title" class="about-hero-title">
         So, who’s <span class="about-hero-amy"><span class="about-hero-signature"><img src="/images/signature-amy.png" alt="" width="1034" height="1062" /><span class="visually-hidden">Amy</span></span>?</span>
       </h1>

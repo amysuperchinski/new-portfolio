@@ -13,6 +13,8 @@
   color: #4b4b4b;
   padding-block: 0.3em 0.25em; /* room for the signature's strokes */
 }
+/* "← Back to home": ~32px to the heading (the heading keeps 0.3em of room above for the signature's strokes) */
+.about-back { position: relative; z-index: 1; margin-top: -0.75rem; margin-bottom: calc(-1 * clamp(0px, (100vw - 390px) * 0.0105, 11px)); } /* ~32px from the label to the heading letters at every size (the heading keeps room above for the signature) */
 .about-hero-amy { white-space: nowrap; } /* signature and "?" never split */
 .about-hero-signature img {
   display: inline-block; height: 1.9em; width: auto; /* a little smaller than the homepage hero */
