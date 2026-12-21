@@ -1,0 +1,94 @@
+/* Editorial case study opening (src/components/case/CaseOpening.astro).
+   Only loaded by case studies that set `opening` in their frontmatter.
+   The project's green comes from the case study's --tint. */
+
+.co-wrap { width: min(100% - 2 * var(--gutter), 70rem); margin-inline: auto; }
+
+/* ---------- Intro ---------- */
+.co-hero { padding-top: clamp(1.5rem, 1rem + 2vw, 3rem); }
+.co-back { margin-left: -2px; }
+.co-label {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.01em; color: var(--color-muted); /* 6.4:1 */
+}
+/* Same display type as the homepage and About page headings (DM Sans 600) */
+.co-title {
+  margin-top: var(--space-3); max-width: 14em; /* about two lines on desktop */
+  font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem); /* 40px → 64px */
+  font-weight: 600; line-height: 1.16; letter-spacing: -0.02em; /* a little extra room so the highlight never touches the line above */
+  color: #4b4b4b; text-wrap: balance;
+}
+/* Highlighter look, like the About page statement, in a soft version of the project green */
+.co-hl {
+  color: var(--color-ink); /* 14:1 on the highlight */
+  --hl: color-mix(in srgb, var(--tint) 35%, #fff); /* #c4ebdc for Descomplica */
+  /* Starts a little below the top of the letters' box so it doesn't touch the line above */
+  background: linear-gradient(to bottom, transparent 0.14em, var(--hl) 0.14em);
+  padding: 0 0.06em 0.02em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; /* tidy if it wraps */
+}
+.co-intro {
+  margin-top: var(--space-5); max-width: 40rem; /* ~640px reading width */
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); /* 18 → 22px */
+  line-height: 1.5; color: var(--color-ink-soft); text-wrap: pretty;
+}
+.co-tags {
+  list-style: none; padding: 0; margin-top: var(--space-5);
+  display: flex; flex-wrap: wrap; row-gap: var(--space-1);
+  font-size: var(--text-sm); color: var(--color-muted);
+}
+.co-dot { padding-inline: 0.55em; }
+
+/* ---------- Product showcase ---------- */
+.co-showcase {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  background: var(--tint); /* the image itself is transparent, so this is its only background */
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.co-showcase img { display: block; width: 100%; height: auto; border-radius: 0; }
+
+/* ---------- Project information ---------- */
+.co-facts {
+  display: grid; grid-template-columns: 1fr; gap: var(--space-5) var(--space-6);
+  padding-block: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  border-bottom: 1px solid #d9d9d9; /* same divider as the standard facts row */
+}
+@media (min-width: 480px) { .co-facts { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .co-facts { grid-template-columns: 1fr 1fr 1fr 1.35fr; } } /* "Team" is the longest value */
+.co-facts dt {
+  font-size: var(--text-xs); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--color-muted);
+}
+.co-facts dd { margin-top: var(--space-2); font-size: var(--text-base); font-weight: 500; line-height: 1.5; color: var(--color-ink); text-wrap: pretty; }
+
+/* ---------- Impact at a glance ---------- */
+.co-impact { padding-top: clamp(3.5rem, 2rem + 5vw, 7rem); }
+.co-impact-title {
+  font-size: var(--text-2xl); font-weight: 500; letter-spacing: -0.01em; color: var(--color-ink-soft); /* like the homepage section titles */
+}
+.co-metrics {
+  list-style: none; padding: 0; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: grid; grid-template-columns: 1fr; gap: var(--space-7);
+}
+@media (min-width: 760px) { .co-metrics { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); } }
+.co-metrics li { padding-top: var(--space-5); border-top: 1px solid var(--color-line); position: relative; }
+/* Restrained green accent: a short project-green segment on each metric's top rule */
+.co-metrics li::before {
+  content: ''; position: absolute; top: -1px; left: 0; width: 3rem; height: 3px; background: var(--tint);
+}
+.co-metric-value {
+  font-size: clamp(3.5rem, 2.4rem + 3vw, 5.5rem); /* 56px → 88px */
+  font-weight: 600; line-height: 1; letter-spacing: -0.035em; color: var(--color-ink);
+  font-variant-numeric: lining-nums;
+}
+.co-metric-label {
+  margin-top: var(--space-3); max-width: 18em;
+  font-size: var(--text-md); line-height: 1.5; color: var(--color-ink-soft); text-wrap: pretty;
+}
+.co-impact-note {
+  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); max-width: 40rem;
+  font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); /* 6.4:1 */
+}
+
+/* The story continues straight after; trim the standard body's top gap */
+.co-impact + .cs-body .prose { margin-top: 0; }

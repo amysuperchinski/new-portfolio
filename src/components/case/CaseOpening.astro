@@ -1,0 +1,91 @@
+---
+// Editorial opening for a case study: back link, label, headline, intro, tags,
+// hero image, project info and "Impact at a glance". Used only when a case study
+// sets `opening` in its frontmatter, so other case studies keep the standard hero.
+import BackLink from '../BackLink.astro';
+import '../../styles/case-opening.css';
+
+interface Opening {
+  headline: string;
+  highlight?: string;
+  intro: string;
+  tags: string[];
+  heroSizes: number[];
+  heroWidth: number;
+  heroHeight: number;
+  facts: { label: string; value: string }[];
+  impact?: { heading: string; items: { value: string; label: string }[]; note?: string };
+}
+interface Props { label: string; opening: Opening; heroImage: string; heroAlt: string }
+const { label, opening: o, heroImage, heroAlt } = Astro.props;
+
+// Split the headline around the highlighted phrase
+const [before, after] = o.highlight ? o.headline.split(o.highlight) : [o.headline, undefined];
+
+// Responsive copies sit next to the original: hero.webp -> hero-800.webp, hero-1200.webp
+const variant = (w: number) => heroImage.replace(/(\.\w+)$/, `-${w}$1`);
+const srcset = o.heroSizes.length
+  ? [...o.heroSizes.map((w) => `${variant(w)} ${w}w`), `${heroImage} ${o.heroWidth}w`].join(', ')
+  : undefined;
+---
+
+<header class="co-hero">
+  <div class="co-wrap">
+    <BackLink href="/#work" label="Back to work" class="co-back" />
+    <p class="co-label">{label}</p>
+    <h1 class="co-title">
+      {after === undefined ? o.headline : <>{before}<span class="co-hl">{o.highlight}</span>{after}</>}
+    </h1>
+    <p class="co-intro">{o.intro}</p>
+    {o.tags.length > 0 && (
+      <ul class="co-tags" aria-label="Project categories">
+        {o.tags.map((t, i) => (
+          <li>{i > 0 && <span class="co-dot" aria-hidden="true">·</span>}{t}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  <div class="co-wrap">
+    <div class="co-showcase">
+      <img
+        src={heroImage}
+        srcset={srcset}
+        sizes="(min-width: 1200px) 1120px, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2.5rem))"
+        alt={heroAlt}
+        width={o.heroWidth}
+        height={o.heroHeight}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</header>
+
+{o.facts.length > 0 && (
+  <div class="co-wrap">
+    <dl class="co-facts">
+      {o.facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}
+
+{o.impact && (
+  <section class="co-impact co-wrap" aria-labelledby="impact-title">
+    <h2 id="impact-title" class="co-impact-title">{o.impact.heading}</h2>
+    <ul class="co-metrics" role="list">
+      {o.impact.items.map((m) => (
+        <li>
+          <p class="co-metric-value">{m.value}</p>
+          <p class="co-metric-label">{m.label}</p>
+        </li>
+      ))}
+    </ul>
+    {o.impact.note && <p class="co-impact-note">{o.impact.note}</p>}
+  </section>
+)}

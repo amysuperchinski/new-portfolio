@@ -25,6 +25,23 @@ const work = defineCollection({
     protected: z.boolean().default(false), // true = teaser only + "request access"
     highlights: z.array(z.string()).default([]), // key outcomes, shown near the top
     draft: z.boolean().default(false),
+    // Optional editorial opening (label, headline, intro, hero, project info, impact).
+    // When set, it replaces the standard hero + facts row for that case study only.
+    opening: z.object({
+      headline: z.string(),                          // the page's H1
+      highlight: z.string().optional(),              // phrase inside the headline to highlight
+      intro: z.string(),
+      tags: z.array(z.string()).default([]),         // shown inline, separated by middle dots
+      heroSizes: z.array(z.number()).default([]),    // widths of smaller copies, e.g. [800, 1200] -> hero-800.webp
+      heroWidth: z.number().default(1440),
+      heroHeight: z.number().default(960),
+      facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      impact: z.object({
+        heading: z.string(),
+        items: z.array(z.object({ value: z.string(), label: z.string() })),
+        note: z.string().optional(),
+      }).optional(),
+    }).optional(),
   }),
 });
 
