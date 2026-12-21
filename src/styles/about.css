@@ -152,10 +152,16 @@
 .about-life-text { margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); display: grid; gap: 1.25rem; }
 .about-life-text.about-prose p { margin: 0; } /* same body text as the other sections */
 @media (min-width: 900px) { .about-life-text { grid-template-columns: 1fr 1fr; column-gap: var(--space-8); } }
-.gallery { margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+/* Two columns on desktop: text left (~38%, sticky), photos right (~62%) */
+.life-grid { display: grid; gap: var(--space-6); }
+@media (min-width: 900px) {
+  .life-grid { grid-template-columns: 38fr 62fr; column-gap: clamp(3rem, 4vw, 4rem); align-items: start; }
+  .life-side { position: sticky; top: calc(4.5rem + var(--space-6)); } /* below the fixed header; stops at the end of the section */
+}
+@media (min-width: 900px) and (max-height: 560px) { .life-side { position: static; } } /* only sticky when it fits */
 
 /* Category navigation: plain text, pink underline on the selected one */
-.gallery-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 1rem + 1.5vw, 2.5rem); }
+.gallery-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 0.75rem + 1.2vw, 2rem); margin-top: var(--space-6); }
 .gallery-tabs[hidden] { display: none; }
 .gallery-tabs button {
   position: relative; display: inline-flex; align-items: center; gap: 0.4em;
@@ -172,66 +178,78 @@
 .gallery-tabs button:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 4px; border-radius: 2px; }
 .gallery-cat { flex: none; margin-top: -2px; }
 
-/* Panels (stacked when JavaScript is off) */
-.gallery-panel + .gallery-panel { margin-top: var(--space-8); }
-.gallery.is-enhanced .gallery-panel + .gallery-panel { margin-top: 0; }
-.gallery.is-enhanced .gallery-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.gallery-panel:focus-visible { outline: none; }
-.gallery-copy { margin-top: var(--space-5); max-width: 40rem; min-height: 4.5rem; } /* keeps the photos from jumping when the copy changes */
-.gallery-label { font-size: var(--text-md); font-weight: 600; color: var(--color-ink); margin-bottom: var(--space-2); }
-.gallery-intro {
-  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65; color: var(--color-ink-soft); text-wrap: pretty;
-}
+/* Category text */
+.gallery-copy { margin-top: var(--space-5); max-width: 34rem; }
+.gallery-copy[hidden] { display: none; }
+.gallery-copy--inline { margin-top: 0; margin-bottom: var(--space-5); }
+.gallery-intro { font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65; color: var(--color-ink-soft); text-wrap: pretty; }
 .gallery-heading { font-size: var(--text-xl); font-weight: 600; color: #4b4b4b; letter-spacing: -0.02em; }
+.gallery-heading + .gallery-intro { margin-top: var(--space-2); }
 /* Same look as the homepage Work Experience rows: role in medium weight, the rest in italic */
 .gallery-role { margin-top: var(--space-2); font-size: var(--text-md); color: var(--color-ink); }
 .gallery-role strong { font-weight: 500; }
 .gallery-role span { font-style: italic; color: var(--color-ink-soft); white-space: nowrap; }
 .gallery-role + .gallery-intro { margin-top: var(--space-3); }
 
-/* Three prints laid out on a desk: the centre one ~18% larger, the others tilted and offset */
-.prints {
-  list-style: none; padding: clamp(1.5rem, 1rem + 2vw, 3rem) 0 clamp(1rem, 0.5rem + 1.5vw, 2rem); margin: 0 auto;
-  max-width: 62rem; display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: clamp(1.25rem, 0.5rem + 3vw, 3.5rem); align-items: center;
-}
-.prints[hidden] { display: none; }
-.print figure {
-  margin: 0; padding: 8px; background: #fff; border-radius: 4px;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 14px 30px -16px rgb(0 0 0 / 0.28);
-  rotate: var(--r, 0deg); translate: 0 var(--y, 0);
-  transition: rotate 300ms var(--ease-out), scale 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
-}
-.print--left { --r: -1.8deg; --y: 1.25rem; }
-.print--centre { --r: 0.4deg; --y: -0.5rem; }
-.print--right { --r: 1.5deg; --y: 2rem; }
-.print-link { display: block; border-radius: 2px; cursor: zoom-in; }
-.print-link img { display: block; width: 100%; height: auto; border-radius: 2px; background: #f2f2f2; }
-.print figcaption { padding: 0.55rem 0 0.15rem; text-align: center; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-soft); }
-.print figure:hover, .print figure:has(.print-link:focus-visible) {
-  rotate: 0deg; scale: 1.03;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 22px 40px -18px rgb(0 0 0 / 0.34);
-}
-.print-link:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 4px; }
+/* Panels: stacked when JavaScript is off, one at a time with it */
+.gallery-panel + .gallery-panel { margin-top: var(--space-8); }
+.is-enhanced .gallery-panel + .gallery-panel { margin-top: 0; }
+.gallery-panel:focus-visible { outline: none; }
 
-/* Phones: featured photo first, the other two side by side below it */
+/* ---------- Photos: clean, edge to edge, rounded corners, no frames ---------- */
+.gallery-photos { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.photo, .photo figure { margin: 0; min-width: 0; min-height: 0; }
+.photo figure { display: flex; flex-direction: column; height: 100%; }
+.photo-link { position: relative; display: block; flex: 1; min-height: 0; overflow: hidden; border-radius: 10px; background: #f0f0f0; cursor: zoom-in; }
+.photo-link img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 300ms var(--ease-out);
+}
+.photo-link:hover img, .photo-link:focus-visible img { transform: scale(1.03); }
+.photo-link:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 3px; }
+.photo figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-muted); text-align: left; }
+
+/* Three photos: large featured photo left (~57%), two stacked on the right */
+.gallery-photos--trio {
+  grid-template-columns: 57fr 43fr; grid-template-rows: 1fr 1fr;
+  height: clamp(26rem, 2rem + 36vw, 34rem); /* ~416px → 544px */
+}
+.gallery-photos--trio .photo--featured { grid-row: 1 / span 2; }
+
+/* Places: six photos in one mosaic; the Vatican and London photos are the largest */
+.gallery-photos--places {
+  grid-template-columns: 58fr 42fr;
+  grid-template-rows: repeat(13, minmax(0, 1fr));
+  height: clamp(52rem, 20rem + 52vw, 72rem);
+  grid-template-areas:
+    'p1 p3' 'p1 p3' 'p1 p3' 'p1 p3'
+    'p1 p4' 'p1 p4' 'p1 p4'
+    'p2 p5' 'p2 p5' 'p2 p5'
+    'p2 p6' 'p2 p6' 'p2 p6';
+}
+.gallery-photos--places .photo--1 { grid-area: p1; } /* Vatican City */
+.gallery-photos--places .photo--2 { grid-area: p2; } /* London, autumn */
+.gallery-photos--places .photo--3 { grid-area: p3; } /* London rooftops */
+.gallery-photos--places .photo--4 { grid-area: p4; } /* Rome ceiling */
+.gallery-photos--places .photo--5 { grid-area: p5; } /* Colosseum */
+.gallery-photos--places .photo--6 { grid-area: p6; } /* London streets */
+
+/* Any other number of photos: a simple two-column flow */
+.gallery-photos--flow { grid-template-columns: 1fr 1fr; }
+.gallery-photos--flow .photo-link { aspect-ratio: 4 / 5; }
+
+/* Phones and small tablets */
 @media (max-width: 699px) {
-  .prints { grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); max-width: 30rem; }
-  .print--centre { order: -1; grid-column: 1 / -1; justify-self: center; width: 88%; --r: 0deg; --y: 0; }
-  .print--left { --r: -1deg; --y: 0.5rem; }
-  .print--right { --r: 1deg; --y: 0.5rem; }
-  .print figure { padding: 6px; }
+  .gallery-photos { gap: 10px; }
+  .gallery-photos--trio { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .gallery-photos--trio .photo--featured { grid-row: auto; grid-column: 1 / -1; }
+  .gallery-photos--trio .photo--featured .photo-link { aspect-ratio: 4 / 5; }
+  .gallery-photos--trio .photo:not(.photo--featured) .photo-link { aspect-ratio: 3 / 4; }
+  .gallery-photos--places {
+    height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, minmax(10rem, 34vw));
+    grid-template-areas: 'p1 p3' 'p1 p4' 'p2 p5' 'p2 p6';
+  }
 }
-
-/* Places: previous / next and a page count */
-.gallery-pager { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-2); }
-.gallery-pager[hidden] { display: none; }
-.pager-btn {
-  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
-  background: none; color: var(--color-ink-soft); cursor: pointer; transition: color 200ms, background-color 200ms;
-}
-.pager-btn:hover { color: var(--color-ink); background: rgb(22 22 22 / 0.05); }
-.pager-btn:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 2px; }
-.pager-count { font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.06em; color: var(--color-ink-soft); font-variant-numeric: tabular-nums; }
 
 /* Large view */
 :root.lightbox-open { overflow: hidden; }
@@ -258,8 +276,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-tabs button::after, .about-link, .about-link svg, .print figure { transition: none; }
-  .print figure:hover, .print figure:has(.print-link:focus-visible) { scale: none; }
+  .gallery-tabs button::after, .about-link, .about-link svg, .photo-link img { transition: none; }
+  .photo-link:hover img, .photo-link:focus-visible img { transform: none; }
   .about-link:hover svg, .about-link:focus-visible svg { transform: none; }
 }
 
@@ -285,5 +303,3 @@
 .about-closing { padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
 .about-closing .about-link { margin-top: var(--space-6); }
 .about-closing .contact-text { max-width: 34em; text-wrap: pretty; }
-/* Desktop: the same space for every category's copy, so the photos never jump when switching */
-@media (min-width: 900px) { .gallery.is-enhanced .gallery-copy { min-height: 9.65rem; } } /* height of the "Meet Junior" copy */

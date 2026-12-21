@@ -1,28 +1,36 @@
-// About page gallery: category tabs, paging (Places) and an accessible lightbox.
+// About page gallery: category tabs and an accessible lightbox.
 // Without JavaScript, everything stays visible and each photo links to its large version.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-const enter = (el: HTMLElement) => {
-  if (!reduce.matches) el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+const fadeIn = (el: HTMLElement) => {
+  if (!reduce.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
 };
 
 function setupTabs(root: HTMLElement) {
   const tablist = root.querySelector<HTMLElement>('[data-gallery-tabs]');
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-gallery-panel]')];
-  if (!tablist || tabs.length < 2) return;
+  const copies = new Map([...root.querySelectorAll<HTMLElement>('[data-copy-for]')].map((c) => [c.dataset.copyFor, c]));
+  // One category only: show its text in the side column, no tabs needed
+  root.querySelectorAll<HTMLElement>('[data-inline-copy]').forEach((c) => { c.hidden = true; });
   root.classList.add('is-enhanced');
+  if (!tablist || tabs.length < 2) {
+    const only = panels[0];
+    if (only) copies.get(only.dataset.id)!.hidden = false;
+    return;
+  }
   tablist.hidden = false;
   panels.forEach((p) => { p.setAttribute('role', 'tabpanel'); p.tabIndex = -1; });
 
-  const select = (i: number, focus = false) => {
+  const select = (i: number, focus = false, animate = true) => {
     tabs.forEach((t, k) => {
       const on = k === i;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
       panels[k].hidden = !on;
+      copies.get(panels[k].dataset.id)!.hidden = !on;
     });
-    enter(panels[i]);
-    if (focus) tabs[i].focus();
+    if (animate) { fadeIn(panels[i]); fadeIn(copies.get(panels[i].dataset.id)!); }
+    if (focus) tabs[i].focus({ preventScroll: true });
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => { if (tab.getAttribute('aria-selected') !== 'true') select(i); });
@@ -34,25 +42,7 @@ function setupTabs(root: HTMLElement) {
       select(next, true);
     });
   });
-  tabs.forEach((t, k) => { panels[k].hidden = t.getAttribute('aria-selected') !== 'true'; });
-}
-
-function setupPager(panel: HTMLElement) {
-  const pages = [...panel.querySelectorAll<HTMLElement>('[data-page]')];
-  const pager = panel.querySelector<HTMLElement>('[data-pager]');
-  if (!pager || pages.length < 2) return;
-  pager.hidden = false;
-  const current = pager.querySelector<HTMLElement>('[data-pager-current]')!;
-  let page = 0;
-  const show = (n: number, animate = true) => {
-    page = (n + pages.length) % pages.length;
-    pages.forEach((p, k) => { p.hidden = k !== page; });
-    current.textContent = String(page + 1).padStart(2, '0');
-    if (animate) enter(pages[page]);
-  };
-  pager.querySelector('[data-pager-prev]')!.addEventListener('click', () => show(page - 1));
-  pager.querySelector('[data-pager-next]')!.addEventListener('click', () => show(page + 1));
-  show(0, false);
+  select(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')), false, false);
 }
 
 function setupLightbox(root: HTMLElement) {
@@ -104,8 +94,7 @@ function setupLightbox(root: HTMLElement) {
     document.documentElement.classList.remove('lightbox-open');
     img.removeAttribute('src');
     // If the photo is on a hidden page (Places), return focus to its category instead
-    if (opener && opener.offsetParent !== null) opener.focus();
-    else opener?.closest<HTMLElement>('[data-gallery-panel]')?.querySelector<HTMLElement>('[data-pager-next], a')?.focus();
+    opener?.focus({ preventScroll: true });
   });
 
   // Swipe left / right on touch screens
@@ -119,6 +108,5 @@ function setupLightbox(root: HTMLElement) {
 
 document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
   setupTabs(root);
-  root.querySelectorAll<HTMLElement>('[data-gallery-panel]').forEach(setupPager);
   setupLightbox(root);
 });
