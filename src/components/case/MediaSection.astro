@@ -2,11 +2,13 @@
 // Image (~45%) + text (~55%) sub-section. On tall enough desktop screens the image stays
 // in view (sticky) while the longer text scrolls past it. Stacks on mobile, image first.
 import '../../styles/case-editorial.css';
-interface Props { label: string; title: string; id: string; src: string; alt: string; width: number; height: number; sticky?: boolean }
-const { label, title, id, src, alt, width, height, sticky = false } = Astro.props;
+// phone: a single tall phone image, capped in height and centred in its column.
+// copyFirst: on mobile, show the text before the image.
+interface Props { label: string; title: string; id: string; src: string; alt: string; width: number; height: number; sticky?: boolean; phone?: boolean; copyFirst?: boolean }
+const { label, title, id, src, alt, width, height, sticky = false, phone = false, copyFirst = false } = Astro.props;
 ---
 
-<section class:list={['ce-media', { 'ce-media--sticky': sticky }]} aria-labelledby={id}>
+<section class:list={['ce-media', { 'ce-media--sticky': sticky, 'ce-media--phone': phone, 'ce-media--copy-first': copyFirst }]} aria-labelledby={id}>
   <div class="ce-media-figure">
     <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
   </div>

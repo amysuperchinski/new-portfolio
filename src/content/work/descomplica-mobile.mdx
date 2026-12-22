@@ -142,13 +142,13 @@ import Validation from '../../components/case/Validation.astro';
       width={1533}
       height={2401}
       modes={[
-        { id: 'preferences', tab: 'Reading preferences', title: 'Giving students a choice.', src: '/images/work/descomplica/reading-preferences.webp',
+        { id: 'preferences', tab: 'Settings', icon: 'sliders', title: 'Giving students a choice.', src: '/images/work/descomplica/reading-preferences.webp',
           text: 'Students could personalise their reading experience directly from a course summary, choosing between three themes — Solar, Meia Luz and Lunar — without leaving the content they were reading.',
           alt: 'A course summary in the Descomplica app with the Personalise panel open over it, showing three reading themes to choose from: Solar (selected), Meia Luz and Lunar, with Cancel and Save changes buttons.' },
-        { id: 'dark', tab: 'Dark mode', title: 'A softer approach to contrast.', src: '/images/work/descomplica/reading-dark.webp', shift: '0.42% -0.33%',
+        { id: 'dark', tab: 'Dark mode', icon: 'moon', title: 'A softer approach to contrast.', src: '/images/work/descomplica/reading-dark.webp', shift: '0.42% -0.33%',
           text: 'I chose a very dark grey for the reading background to soften the contrast between the text and its surroundings. The intention was to create a more subtle reading experience while preserving the familiar visual language of the app.',
           alt: 'The course summary “Visão Geral da Arquitetura de Computadores” in dark mode: light text on a very dark grey background, with the Descomplica logo and a line illustration in green.' },
-        { id: 'contrast', tab: 'High contrast', title: 'Making visual distinctions clearer.', src: '/images/work/descomplica/reading-contrast.webp', shift: '0.1% 0%',
+        { id: 'contrast', tab: 'High contrast', icon: 'contrast', title: 'Making visual distinctions clearer.', src: '/images/work/descomplica/reading-contrast.webp', shift: '0.1% 0%',
           text: 'Drawing on the accessibility research behind the desktop experience, I adapted a more restricted colour palette for mobile, combining a near-black background, light text and bright yellow accents to create stronger visual distinctions.',
           alt: 'The same course summary in high contrast: light text on a near-black background, with the Descomplica logo and the line illustration in bright yellow.' },
       ]}
@@ -159,15 +159,35 @@ import Validation from '../../components/case/Validation.astro';
   </Fragment>
 </EditorialSection>
 
-## Audio & Offline Learning
+<EditorialSection label="The solution · 03" title="Learning beyond the screen." id="solution-audio" layout="split" accent>
+  <p>During our interviews, students told us they often studied while commuting, exercising or fitting coursework around their jobs. In many of those situations, watching a video or reading a summary simply wasn’t practical.</p>
+  <p>These conversations helped bring audio summaries into our roadmap, creating an opportunity to make studying more flexible and better suited to students’ everyday routines.</p>
+  <Fragment slot="after">
+    <MediaSection label="Text-to-speech" title="Turning written summaries into audio." id="text-to-speech" src="/images/work/descomplica/player-audio.webp" width={591} height={1057} phone copyFirst alt="A phone showing the course summary “O que é Gestão de Produtos” (What is Product Management) in the Descomplica app, with a green audio player bar above the bottom navigation.">
+      <p>Using text-to-speech technology, we explored how students could listen to their course summaries directly within the app.</p>
+      <p>I designed a compact audio player positioned above the bottom navigation, keeping the current lesson and playback controls visible while leaving the reading material accessible.</p>
+      <figure class="ce-detail">
+        <img src="/images/work/descomplica/player-audio-bar.webp" width="455" height="73" loading="lazy" decoding="async" alt="Close-up of the green audio player: a stop button, the text “Lendo resumo da aula ‘O que é Gestão de Prod…’” (Reading the summary of the lesson “What is Product Management…”) and “Volume: 25%”." />
+        <figcaption>The compact player displays the current summary, volume and playback control.</figcaption>
+      </figure>
+    </MediaSection>
 
-For students studying on the commute or at the gym, reading isn’t always possible. We designed and shipped audio versions of the lesson summaries, along with an in-app player, so students could keep learning with their eyes and hands busy.
-
-The player sits as a compact bar above the navigation, showing what’s playing and the volume, with a single control to stop. Students can keep browsing their courses while listening, instead of being locked into a full-screen player.
-
-Alongside it, I redesigned the bottom navigation around three clear destinations — **Courses**, **Downloads** and **My app**. Downloads let students save lessons and study offline: on the commute, with unstable connections, or without spending their mobile data.
-
-<Band src="/images/work/descomplica/audio-player.webp" alt="Two phones: the course list with the new bottom navigation (Courses, Downloads, My app), and a lesson summary playing as audio, with the player bar above the navigation." width={2000} height={1333} />
+    <SubSection label="Navigation & offline learning" title="Bringing essential destinations closer." id="bottom-navigation" layout="split">
+      <p>Previously, students accessed the app’s main destinations through a hamburger menu. As we expanded the mobile experience, we wanted to make frequently used areas easier to reach.</p>
+      <p>I designed a new bottom navigation that brought three destinations into persistent view, allowing students to move between their courses, downloaded content and personal area more directly.</p>
+      <Fragment slot="after">
+        <ZoomImage src="/images/work/descomplica/audio-player.webp" sizes={[800, 1200]} width={2000} height={1333} bg="color-mix(in srgb, var(--tint) 12%, #fff)" alt="Two phones showing the new bottom navigation with three destinations: Disciplinas (Courses), Downloads and Meu app (My app). Left: the course list. Right: a lesson summary being read aloud, with the green audio player bar above the navigation." />
+        <Annotations numbered={false} items={[
+          { title: 'Courses', text: 'Access current subjects and learning materials.' },
+          { title: 'Downloads', text: 'Find saved videos and summaries for offline study.' },
+          { title: 'My app', text: 'Access the personal area of the app.' },
+        ]} />
+        <p class="ce-closing">Video downloads were already available in the app. Making Downloads a permanent navigation destination gave offline learning a more visible place in the experience.</p>
+        <p class="ce-scope-note">The audio experience was entering implementation towards the end of my time at Descomplica.</p>
+      </Fragment>
+    </SubSection>
+  </Fragment>
+</EditorialSection>
 
 <Split src="/images/work/descomplica/subtitles-tooltip.webp" bg="#51cca4" alt="Phone showing a video lesson with a tooltip announcing subtitles." title="Tooltips for New Features" width={1681} height={2048} reverse>
   <p>New features only create value if students find them. I proposed a lightweight tooltip pattern that introduces new features and updates in context, right where students use them.</p>
@@ -179,7 +199,7 @@ Alongside it, I redesigned the bottom navigation around three clear destinations
 - **Notifications validated with students.** After an initial beta release, in-app notifications were made available to everyone. In a survey of more than 150 students following the full release, 80% said they found in-app notifications useful.
 - **More activity in the app.** The squad’s KPI dashboards showed student activity in the app rose by more than 20% after these releases.
 - **Happier, more engaged students.** Satisfaction surveys improved, along with time spent in the app and the number of tasks students completed.
-- **Learning on the move.** Audio lessons, an in-app player and offline downloads let students keep studying on the commute or with a poor connection.
+- **Designed for learning on the move.** Student research brought text-to-speech audio summaries into the roadmap; the audio experience was entering implementation towards the end of my time at Descomplica. A new bottom navigation made Downloads, where students could find saved videos and summaries, a permanent destination.
 - **More ways to read.** Reading preferences with dark and high-contrast themes gave students more choice in how they read course summaries, in different environments and for different visual needs.
 - **A pattern the squad reused.** In-context tooltips gave the team a standard way to announce new features.
 

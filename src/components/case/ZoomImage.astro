@@ -3,13 +3,14 @@
 // Keyboard: the image is a button (Enter/Space opens), Esc or the close button closes,
 // and focus returns to the image. On phones the enlarged image can be panned.
 import '../../styles/case-editorial.css';
-interface Props { src: string; alt: string; width: number; height: number; sizes?: number[] }
-const { src, alt, width, height, sizes = [] } = Astro.props;
+// bg: background behind a transparent image (also used in the enlarged view).
+interface Props { src: string; alt: string; width: number; height: number; sizes?: number[]; bg?: string }
+const { src, alt, width, height, sizes = [], bg } = Astro.props;
 const variant = (w: number) => src.replace(/(\.\w+)$/, `-${w}$1`);
 const srcset = sizes.length ? [...sizes.map((w) => `${variant(w)} ${w}w`), `${src} ${width}w`].join(', ') : undefined;
 ---
 
-<figure class="ce-zoom" data-zoom>
+<figure class="ce-zoom" data-zoom style={bg ? `--zoom-bg: ${bg}` : undefined}>
   <button type="button" class="ce-zoom-trigger" aria-haspopup="dialog" aria-label={`Enlarge image: ${alt}`} data-zoom-open>
     <img
       src={src} srcset={srcset}

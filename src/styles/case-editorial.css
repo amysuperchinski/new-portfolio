@@ -289,22 +289,41 @@
   letter-spacing: -0.01em; color: var(--color-ink); text-wrap: balance;
 }
 
-/* Tabs: same interaction and type as the About gallery categories, with a green indicator */
-.rm-tabs { grid-area: tabs; display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 0.6rem + 1vw, 1.5rem); margin-top: var(--space-4); }
+/* Tabs as a segmented control: a grey track with the selected segment raised in white */
+.rm-tabs {
+  grid-area: tabs; justify-self: start;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, auto); gap: 2px;
+  margin-top: 1.875rem; /* ~30px below the heading */
+  padding: 4px; border-radius: 12px;
+  background: #e8e8e8; /* a step darker than the showcase grey */
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); /* visible edge */
+}
 .rm-tabs[hidden] { display: none; }
 .rm-tabs button {
-  position: relative; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
-  font: inherit; font-size: var(--text-base); font-weight: 500; color: var(--color-muted); /* 6:1 on the grey */
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: 44px; padding: 0.4rem 0.95rem; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
+  font: inherit; font-size: var(--text-sm); font-weight: 500; line-height: 1.2; text-align: center;
+  color: var(--color-ink-soft); /* 8.6:1 on the track */
+  transition: background-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
 }
-.rm-tabs button::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px;
-  background: var(--accent, var(--color-ink)); /* dark Descomplica green, 5.5:1 on the grey */
-  transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease-out);
+.rm-tab-icon { flex: none; width: 17px; height: 17px; }
+.rm-tabs button:hover { background: rgb(255 255 255 / 0.55); color: var(--color-ink); }
+.rm-tabs button[aria-selected='true'] {
+  background: #fff; color: var(--color-ink); font-weight: 600; /* not colour alone: raised surface + weight */
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 1px 6px rgb(0 0 0 / 0.06);
 }
-.rm-tabs button:hover { color: var(--color-ink); }
-.rm-tabs button[aria-selected='true'] { color: var(--color-ink); font-weight: 600; } /* not colour alone: weight + underline */
-.rm-tabs button[aria-selected='true']::after { transform: scaleX(1); }
-.rm-tabs button:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 4px; border-radius: 2px; }
+.rm-tabs button[aria-selected='true'] .rm-tab-icon { color: var(--accent, var(--color-ink)); }
+.rm-tabs button:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 2px; position: relative; z-index: 1; }
+
+/* Narrow showcases: drop the icons first, then let labels wrap inside equal segments */
+.rm { container-type: inline-size; }
+/* Desktop, before the left column is wide enough for icons + labels on one line */
+@media (min-width: 900px) and (max-width: 1199px) { .rm-tab-icon { display: none; } }
+@container (max-width: 30rem) {
+  .rm-tabs { justify-self: stretch; grid-auto-columns: minmax(0, 1fr); }
+  .rm-tabs button { padding-inline: 0.5rem; }
+  .rm-tab-icon { display: none; }
+}
 
 /* Phone: all screens share one box, so switching never moves or resizes anything */
 .rm-stage {
@@ -335,7 +354,7 @@
     grid-template-areas: ". stage" "title stage" "tabs stage" "copy stage" ". stage";
   }
   .rm-stage { margin-top: 0; align-self: center; width: clamp(19rem, 12rem + 10vw, 22rem); } /* phone ~500–550px tall */
-  .rm-copy { margin-top: clamp(1.5rem, 1rem + 1vw, 2.25rem); }
+  .rm-copy { margin-top: 2rem; } /* ~32px below the control */
 }
 
 /* Without JavaScript: three screens side by side, every description visible */
@@ -348,7 +367,7 @@
 .rm.is-starting .rm-screen, .rm.is-starting .rm-panel { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rm-screen, .rm-panel, .rm-panel.is-active, .rm-tabs button::after { transition: none; }
+  .rm-screen, .rm-panel, .rm-panel.is-active, .rm-tabs button { transition: none; }
 }
 
 /* ---------- Further reading ---------- */
@@ -357,3 +376,40 @@
 .ce-ref-link a { text-underline-offset: 3px; } /* site link colour (teal, 5.6:1) */
 .ce-ref-icon { display: inline-block; margin-left: 0.3em; vertical-align: -0.08em; }
 .cs .ce-ref-text { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
+
+/* ======================================================================
+   The solution · 03 (audio summaries + bottom navigation)
+   ====================================================================== */
+.ce-after > .ce-media:first-child { margin-top: clamp(1rem, 0.5rem + 1.5vw, 2rem); }
+
+/* A single tall phone: capped height, centred, original proportions */
+.ce-media--phone .ce-media-figure { max-width: none; display: flex; justify-content: center; }
+.ce-media--phone .ce-media-figure img { width: auto; max-width: 100%; max-height: min(35rem, 80vh); border-radius: 0; } /* ~560px tall on desktop */
+/* The mockup's soft shadow is cut off at the image edges; fade only those outer few pixels (the phone itself is untouched) */
+.ce-media--phone .ce-media-figure img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 98%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 98%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 899px) {
+  .ce-media--copy-first .ce-media-figure { order: 2; }
+  .ce-media--phone .ce-media-figure img { max-height: 32rem; }
+}
+@media (min-width: 900px) { .ce-media--phone { align-items: center; } }
+
+/* Enlarged crop of an interface detail */
+.ce-detail { margin: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) 0 0; }
+.ce-detail img { display: block; width: 100%; max-width: 455px; height: auto; border-radius: var(--radius-sm); } /* shown at its natural size or smaller */
+.cs .ce-detail figcaption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+
+/* Showcase background for transparent images, also behind the enlarged view */
+.ce-zoom-trigger { background: var(--zoom-bg, none); }
+.ce-zoom-scroll { background: var(--zoom-bg, transparent); }
+
+/* Destinations under the navigation showcase: no numbers */
+.ce-notes--plain .ce-note-title { margin-top: 0; }
+
+/* Closing paragraph and small scope note */
+.cs .ce-closing { margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); max-width: 46rem; font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65; color: var(--color-ink-soft); text-wrap: pretty; }
+.cs .ce-scope-note { margin-top: var(--space-5); font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); } /* like the Impact note, 6.4:1 */

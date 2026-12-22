@@ -46,7 +46,7 @@ export const services = [
   {
     title: 'Research that shapes product decisions',
     icon: 'research' as const,
-    text: 'I talk to users before I design. At Descomplica, interviews showed that students study in the gaps of their day, which led us to build audio lessons, offline downloads and dark mode in place of more features.',
+    text: 'I talk to users before I design. At Descomplica, interviews showed that students study in the gaps of their day, which helped bring audio summaries into our roadmap.',
     links: [{ label: 'Descomplica Mobile', href: '/work/descomplica-mobile/' }],
   },
   {
