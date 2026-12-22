@@ -32,7 +32,7 @@ opening:
   impact:
     heading: Impact at a glance.
     items:
-      - { value: "20%+", label: Increase in completed learning activities }
+      - { value: "20%+", label: Increase in learning activities completed in the app }
       - { value: "80%", label: Of surveyed students found in-app notifications useful }
       - { value: "30K+", label: Students using the mobile app }
     note: These results reflect the collective work of the Mobile squad across several product releases.
@@ -52,6 +52,7 @@ import MediaSection from '../../components/case/MediaSection.astro';
 import SourcesDiagram from '../../components/case/SourcesDiagram.astro';
 import ReadingModes from '../../components/case/ReadingModes.astro';
 import Reference from '../../components/case/Reference.astro';
+import ResultMetrics from '../../components/case/ResultMetrics.astro';
 import Validation from '../../components/case/Validation.astro';
 
 {/* The Overview phone (/images/work/descomplica/intro.png) is kept for reuse later in the case study. */}
@@ -189,24 +190,57 @@ import Validation from '../../components/case/Validation.astro';
   </Fragment>
 </EditorialSection>
 
-<Split src="/images/work/descomplica/subtitles-tooltip.webp" bg="#51cca4" alt="Phone showing a video lesson with a tooltip announcing subtitles." title="Tooltips for New Features" width={1681} height={2048} reverse>
-  <p>New features only create value if students find them. I proposed a lightweight tooltip pattern that introduces new features and updates in context, right where students use them.</p>
-  <p>It gave the squad a reusable way to announce releases — first used for dark mode and subtitles.</p>
-</Split>
+<EditorialSection label="The solution · 04" title="Making new features easier to find." id="solution-tooltips" layout="split" accent>
+  <p>During our interviews, we found that students were often unaware of new features and improvements introduced in the app.</p>
+  <p>I proposed a reusable tooltip pattern that introduced new functionality directly within the context where students would use it. Each tooltip paired a short explanation with a visual indication of where to interact.</p>
+  <p>This gave the squad a consistent way to introduce future releases, starting with dark mode and subtitles.</p>
+  <Fragment slot="after">
+    <div class="ce-figs">
+      <ZoomImage src="/images/work/descomplica/dark-mode-tooltip.webp" sizes={[800, 1200]} width={1681} height={2048}
+        displaySizes="(min-width: 1200px) 540px, (min-width: 700px) 46vw, 92vw"
+        captionTitle="Dark mode" caption="Introducing reading preferences directly within the course summary."
+        alt="A course summary in the Descomplica app, dimmed behind a tooltip that points to the highlighted reading settings icon. The tooltip, in Portuguese, tells students they can now read articles in dark mode and invites them to tap the icon to try it." />
+      <ZoomImage src="/images/work/descomplica/subtitles-tooltip.webp" sizes={[800, 1200]} width={1681} height={2048}
+        displaySizes="(min-width: 1200px) 540px, (min-width: 700px) 46vw, 92vw"
+        captionTitle="Subtitles" caption="Helping students discover subtitle controls while watching a lesson."
+        alt="A phone in landscape playing a video lesson, dimmed behind a tooltip that points to the highlighted Subtitles button. The tooltip, in Portuguese, tells students they can now watch lessons with subtitles and explains how to turn them on or off with that button." />
+    </div>
+  </Fragment>
+</EditorialSection>
 
-## Results
+<EditorialSection label="Results" title="A change in how students engaged with the app." id="results">
+  <Fragment slot="after">
+    <ResultMetrics items={[
+      { value: '20%+', label: 'Increase in activities completed in the app' },
+      { value: '~20%', label: 'Increase in time spent in the app' },
+      { value: '80%', label: 'Of surveyed students found notifications useful' },
+    ]} />
+    <div class="ce-results-text">
+      <p>Approximately six to eight months after the introduction of notifications, our first major release during my time in the squad, we observed improvements in student engagement across the mobile app.</p>
+      <p>We tracked these changes through Mixpanel, alongside qualitative feedback collected through student surveys.</p>
+    </div>
+    <p class="ce-scope-note">These metrics reflect overall mobile app performance during this period, with multiple improvements contributing to the experience.</p>
+  </Fragment>
+</EditorialSection>
 
-- **Notifications validated with students.** After an initial beta release, in-app notifications were made available to everyone. In a survey of more than 150 students following the full release, 80% said they found in-app notifications useful.
-- **More activity in the app.** The squad’s KPI dashboards showed student activity in the app rose by more than 20% after these releases.
-- **Happier, more engaged students.** Satisfaction surveys improved, along with time spent in the app and the number of tasks students completed.
-- **Designed for learning on the move.** Student research brought text-to-speech audio summaries into the roadmap; the audio experience was entering implementation towards the end of my time at Descomplica. A new bottom navigation made Downloads, where students could find saved videos and summaries, a permanent destination.
-- **More ways to read.** Reading preferences with dark and high-contrast themes gave students more choice in how they read course summaries, in different environments and for different visual needs.
-- **A pattern the squad reused.** In-context tooltips gave the team a standard way to announce new features.
-
-<p class="cs-note">These results came from the whole squad’s work. I designed the notifications, the push strategy, the audio player and navigation, dark and high-contrast modes, and the tooltip pattern.</p>
-
-## Reflection
-
-Interviewing students showed me how much the context people live in shapes the way they use an interface. Many of them had only small windows of time in their day to study, and the app’s job was to help them stay engaged — and not drop out of their courses.
-
-The most important lesson was that they didn’t want more features. They wanted the app to be more useful, easier to access and adapted to their habits. That changed how I prioritize: before adding something new, I ask whether it fits the moments people actually have.
+<EditorialSection label="Reflections" title="Looking beyond the screen." id="reflections">
+  <Fragment slot="after">
+    <div class="ce-cols">
+      <div>
+        <h3 class="ce-col-title">Designing within constraints.</h3>
+        <div class="ce-col-body">
+          <p>One of the biggest challenges was balancing the experience I wanted to create with the technical effort required to deliver it.</p>
+          <p>Working closely with engineering meant having frequent conversations about feasibility, priorities and where additional effort could make a meaningful difference for students.</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="ce-col-title">What I would do differently today.</h3>
+        <div class="ce-col-body">
+          <p>At the time, much of my attention went into refining individual interactions and the visual experience of the app.</p>
+          <p>Looking back, I would spend more time mapping the entire student journey, from opening the app to completing a lesson and returning to it later. I’d look more closely at the moments between those interactions, where friction can easily go unnoticed.</p>
+        </div>
+      </div>
+    </div>
+    <Statement text="A beautifully designed screen can still be part of a frustrating journey." highlight="a frustrating journey." />
+  </Fragment>
+</EditorialSection>

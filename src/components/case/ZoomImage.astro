@@ -4,8 +4,10 @@
 // and focus returns to the image. On phones the enlarged image can be panned.
 import '../../styles/case-editorial.css';
 // bg: background behind a transparent image (also used in the enlarged view).
-interface Props { src: string; alt: string; width: number; height: number; sizes?: number[]; bg?: string }
-const { src, alt, width, height, sizes = [], bg } = Astro.props;
+// displaySizes: the `sizes` attribute, for images shown narrower than the full content width.
+// captionTitle / caption: optional small heading (H3) and line of text below the image.
+interface Props { src: string; alt: string; width: number; height: number; sizes?: number[]; bg?: string; displaySizes?: string; captionTitle?: string; caption?: string }
+const { src, alt, width, height, sizes = [], bg, displaySizes, captionTitle, caption } = Astro.props;
 const variant = (w: number) => src.replace(/(\.\w+)$/, `-${w}$1`);
 const srcset = sizes.length ? [...sizes.map((w) => `${variant(w)} ${w}w`), `${src} ${width}w`].join(', ') : undefined;
 ---
@@ -14,7 +16,7 @@ const srcset = sizes.length ? [...sizes.map((w) => `${variant(w)} ${w}w`), `${sr
   <button type="button" class="ce-zoom-trigger" aria-haspopup="dialog" aria-label={`Enlarge image: ${alt}`} data-zoom-open>
     <img
       src={src} srcset={srcset}
-      sizes="(min-width: 1200px) 1120px, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2.5rem))"
+      sizes={displaySizes ?? "(min-width: 1200px) 1120px, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2.5rem))"}
       alt="" width={width} height={height} loading="lazy" decoding="async"
     />
     <span class="ce-zoom-hint" aria-hidden="true">
@@ -30,6 +32,12 @@ const srcset = sizes.length ? [...sizes.map((w) => `${variant(w)} ${w}w`), `${sr
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
     </div>
   </dialog>
+  {(captionTitle || caption) && (
+    <figcaption class="ce-zoom-caption">
+      {captionTitle && <h3 class="ce-zoom-caption-title">{captionTitle}</h3>}
+      {caption && <p class="ce-zoom-caption-text">{caption}</p>}
+    </figcaption>
+  )}
 </figure>
 
 <script>

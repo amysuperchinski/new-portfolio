@@ -1,0 +1,16 @@
+---
+// Large result figures in a row (same style as "Impact at a glance" at the top of the case study).
+// No cards, counters or icons; a short project-green accent sits on each figure's top rule.
+import '../../styles/case-opening.css';
+interface Props { items: { value: string; label: string }[] }
+const { items } = Astro.props;
+---
+
+<ul class="co-metrics ce-result-metrics" role="list">
+  {items.map((m) => (
+    <li>
+      <p class="co-metric-value">{m.value}</p>
+      <p class="co-metric-label">{m.label}</p>
+    </li>
+  ))}
+</ul>

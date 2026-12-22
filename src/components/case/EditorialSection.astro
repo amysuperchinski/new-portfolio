@@ -15,8 +15,10 @@ const { label, title, id, layout = 'stack', columns = false, accent = false } = 
     <p class="ce-label">{label}</p>
     <h2 id={id} class="ce-title">{title}</h2>
   </div>
-  <div class:list={['ce-body', { 'ce-body--cols': columns }]}>
-    <slot />
-  </div>
+  {Astro.slots.has('default') && (
+    <div class:list={['ce-body', { 'ce-body--cols': columns }]}>
+      <slot />
+    </div>
+  )}
   {Astro.slots.has('after') && <div class="ce-after"><slot name="after" /></div>}
 </section>
