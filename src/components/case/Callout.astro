@@ -1,0 +1,11 @@
+---
+// Quiet full-width note on a very light tint of the project colour. No icon, border or shadow.
+import '../../styles/case-editorial.css';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+
+<div class="ce-callout">
+  <h3 class="ce-callout-title">{title}</h3>
+  <div class="ce-callout-text"><slot /></div>
+</div>

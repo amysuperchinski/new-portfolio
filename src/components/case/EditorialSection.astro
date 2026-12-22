@@ -1,0 +1,20 @@
+---
+// Wide editorial section for case studies: small label + H2, then content.
+// layout "split": label and heading on the left (~40%), content on the right (~60%).
+// layout "stack": label and heading above, content below at a comfortable reading width.
+// Anything passed to the "after" slot spans the full content width below (callouts, lists).
+import '../../styles/case-editorial.css';
+interface Props { label: string; title: string; id: string; layout?: 'split' | 'stack' }
+const { label, title, id, layout = 'stack' } = Astro.props;
+---
+
+<section class:list={['ce-section', `ce-section--${layout}`]} aria-labelledby={id}>
+  <div class="ce-head">
+    <p class="ce-label">{label}</p>
+    <h2 id={id} class="ce-title">{title}</h2>
+  </div>
+  <div class="ce-body">
+    <slot />
+  </div>
+  {Astro.slots.has('after') && <div class="ce-after"><slot name="after" /></div>}
+</section>

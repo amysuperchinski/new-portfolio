@@ -1,0 +1,17 @@
+---
+// Numbered editorial rows (same layout as "Questions I keep coming back to" on the About page).
+import '../../styles/case-editorial.css';
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<ol class="ce-insights" role="list">
+  {items.map((item, i) => (
+    <li class="ce-insight">
+      <span class="ce-insight-num" aria-hidden="true">{pad(i + 1)}</span>
+      <h3 class="ce-insight-title">{item.title}</h3>
+      <p class="ce-insight-text">{item.text}</p>
+    </li>
+  ))}
+</ol>

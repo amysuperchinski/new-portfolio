@@ -40,27 +40,52 @@ opening:
 import Placeholder from '../../components/Placeholder.astro';
 import Band from '../../components/case/Band.astro';
 import Split from '../../components/case/Split.astro';
+import EditorialSection from '../../components/case/EditorialSection.astro';
+import Callout from '../../components/case/Callout.astro';
+import Statement from '../../components/case/Statement.astro';
+import Scenarios from '../../components/case/Scenarios.astro';
+import Insights from '../../components/case/Insights.astro';
 
-<Split src="/images/work/descomplica/intro.png" bg="#45d8a3" alt="Descomplica app on a phone, with a tooltip announcing a new reading mode." title="Overview" width={950} height={1200}>
-  <p>Descomplica is one of Brazil’s largest online education platforms, with pre-university and entrance-exam courses, undergraduate and postgraduate programs, and learning platforms for corporate training — on desktop and mobile.</p>
-  <p>I joined the Mobile squad as Product Designer to introduce new features and raise the quality of the app experience. I worked end to end: running discovery with the product manager, turning ideas into flows and prototypes, handing off to iOS and Android engineers, and reviewing the build against the design.</p>
-</Split>
+{/* The Overview phone (/images/work/descomplica/intro.png) is kept for reuse later in the case study. */}
 
-## The Challenge
+<EditorialSection label="The challenge" title="Making mobile learning part of everyday life." id="the-challenge" layout="split">
+  <p>Descomplica is one of Brazil’s largest online education platforms, offering everything from university entrance exam preparation to undergraduate and postgraduate degrees.</p>
+  <p>While the desktop platform already offered a more complete learning experience, the mobile app was still catching up. The business wanted to increase student engagement and reduce churn, and our challenge was to understand how mobile could better support those goals.</p>
+  <p>As the sole Product Designer in the Mobile squad, I worked alongside a Product Manager, Tech Lead and developers, taking features from discovery and prototyping through to implementation and design QA.</p>
+  <Fragment slot="after">
+    <Callout title="An important constraint.">
+      <p>Many of our students were using entry-level smartphones and had limited mobile data. Every improvement had to balance functionality, accessibility and performance.</p>
+    </Callout>
+  </Fragment>
+</EditorialSection>
 
-The app lagged behind the desktop platform. Features students relied on there — like notifications about their courses and activities — didn’t exist on mobile, and there was no consistent way to tell students when something new arrived in the app.
+<EditorialSection label="Discovery" title="When does learning actually happen?" id="discovery">
+  <p>Together with the Product Manager, I interviewed around 15 to 20 students to understand how they studied, what frustrated them and where the mobile app fitted into their routines.</p>
+  <p>Many were already working while pursuing a second degree or postgraduate qualification. Their study sessions often happened in the small windows of time available throughout the day.</p>
+  <Fragment slot="after">
+    <Statement text="For many students, studying was something they fitted into their day, whenever and wherever they could." highlight="whenever and wherever they could." />
+    <Scenarios
+      items={[
+        { icon: 'commute', title: 'Morning commute', text: 'Reviewing course material while travelling to work.' },
+        { icon: 'coffee', title: 'Lunch break', text: 'Making progress during a short break between commitments.' },
+        { icon: 'headphones', title: 'At the gym', text: 'Studying while exercising, when looking at a screen wasn’t always practical.' },
+      ]}
+      caption="Illustrative study scenarios based on student interviews."
+    />
+  </Fragment>
+</EditorialSection>
 
-The goal was to bring students back to the app more often and help them get more out of each study session, without adding noise to their day.
-
-There was also a hard constraint: many of our students were on a tight budget and used older, entry-level phones. Whatever we added had to keep the app light and simple.
-
-## Discovery
-
-Together with the product manager, I interviewed students who used the platform to understand their study habits, complaints, problems and what they valued in the app. Two insights shaped the squad’s roadmap:
-
-**Students study in the gaps of their day.** Many were already working and studying for a second degree or a postgraduate course. They used the app on their commute, at lunchtime, even at the gym — short sessions, often on the move. That pointed us to features that fit those moments: audio versions of lessons they could follow without looking at the screen, dark mode for comfortable reading, and notifications so they could follow their progress and updates without opening the desktop platform.
-
-**New features went unnoticed.** Students told us it was hard to know what had changed in the app. So instead of shipping more, we made sure what we shipped was discovered — which led to in-context tooltips for new features.
+<EditorialSection label="From insights to opportunities" title="Looking beyond the roadmap." id="insights-to-opportunities" layout="split">
+  <p>Some of the improvements, including in-app notifications, were already part of our roadmap. Research helped us understand how those features should work in the context of students’ everyday lives, while also revealing opportunities we hadn’t initially considered.</p>
+  <p>Students’ study habits helped bring audio lessons into the roadmap. Conversations with an accessibility specialist opened up possibilities for alternative reading modes, and feedback about unnoticed features led me to propose a reusable pattern for contextual guidance.</p>
+  <Fragment slot="after">
+    <Insights items={[
+      { title: 'Learning needed to be more flexible.', text: 'Students weren’t always in a position to watch a video or read a summary. Listening to lessons and accessing content offline could give them more opportunities to study throughout the day.' },
+      { title: 'Reading needed to accommodate different needs.', text: 'Working with a designer specialising in accessibility, I explored how research conducted for the desktop platform could inform alternative reading experiences on mobile.' },
+      { title: 'New features were going unnoticed.', text: 'Students told us they weren’t always aware of improvements to the app. I proposed introducing new functionality through contextual tooltips, making it discoverable at the moment it became relevant.' },
+    ]} />
+  </Fragment>
+</EditorialSection>
 
 ## In-app Notifications
 

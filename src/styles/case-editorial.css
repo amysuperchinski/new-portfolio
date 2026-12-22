@@ -1,0 +1,121 @@
+/* Editorial case study sections (src/components/case/EditorialSection, Callout, Statement,
+   Scenarios, Insights). Same language as the redesigned case study opening and the About page.
+   Project colours come from the case study: --tint (brand green) and --accent (dark green). */
+
+/* ---------- Section shell: breaks out of the narrow text column to the full content width ---------- */
+.cs .ce-section {
+  --wide: min(var(--page-w, 100vw) - 2 * var(--gutter), 70rem);
+  width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2);
+  margin-top: clamp(3.5rem, 2rem + 5vw, 7rem);
+  padding-top: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  border-top: 1px solid var(--color-line);
+}
+.cs .ce-section + .ce-section { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); }
+
+.ce-label {
+  font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--color-muted); /* 6.4:1 */
+}
+/* Same style as "Impact at a glance." and the homepage section titles */
+.cs .ce-title {
+  margin: var(--space-3) 0 0; padding: 0; border: 0;
+  font-family: var(--font-sans); font-size: var(--text-2xl); font-weight: 500; line-height: 1.15;
+  letter-spacing: -0.01em; color: var(--color-ink-soft); text-wrap: balance;
+}
+.ce-body { margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+.ce-body > * { max-width: 40rem; }
+.cs .ce-body p {
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); /* 17 → 19px, like the About page */
+  line-height: 1.65; color: var(--color-ink-soft); text-wrap: pretty;
+}
+.ce-body p + p { margin-top: 1.1em; }
+.ce-after { margin-top: clamp(2.5rem, 1.75rem + 2.5vw, 4rem); }
+
+@media (min-width: 900px) {
+  .ce-section--split { display: grid; grid-template-columns: 4fr 6fr; column-gap: clamp(2.5rem, 1rem + 4vw, 6rem); align-items: start; }
+  .ce-section--split .ce-head { max-width: 22rem; }
+  .ce-section--split .ce-body { margin-top: 0; padding-top: 1.7rem; } /* first line sits level with the heading */
+  .ce-section--split .ce-after { grid-column: 1 / -1; }
+}
+
+/* ---------- Callout ---------- */
+.ce-callout {
+  background: color-mix(in srgb, var(--tint) 12%, #fff); /* #ebf8f3 for Descomplica */
+  border-radius: var(--radius-md);
+  padding: clamp(1.75rem, 1.25rem + 2vw, 3.25rem) clamp(1.5rem, 1rem + 3vw, 4rem);
+}
+.cs .ce-callout-title {
+  margin: 0; font-size: var(--text-xl); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.cs .ce-callout-text p {
+  margin-top: var(--space-3); max-width: 46rem;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65; color: var(--color-ink-soft); /* 9.4:1 */
+  text-wrap: pretty;
+}
+
+/* ---------- Statement (like the About manifesto, a little smaller and left-aligned) ---------- */
+.cs .ce-statement {
+  max-width: 21em;
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem); /* 26 → 42px */
+  font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; color: #4b4b4b; text-wrap: balance;
+}
+.ce-hl {
+  color: var(--color-ink);
+  --hl: color-mix(in srgb, var(--tint) 35%, #fff); /* same green highlight as the headline */
+  background: linear-gradient(to bottom, transparent 0.14em, var(--hl) 0.14em);
+  padding: 0 0.06em 0.02em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---------- Study scenarios ---------- */
+.ce-scenarios { margin-top: clamp(3rem, 2rem + 3vw, 5rem); }
+.cs .ce-scenario-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); }
+.cs .ce-scenario + .ce-scenario { margin-top: 0; } /* the grid gap handles spacing */
+.ce-scenario { display: grid; grid-template-columns: 4.5rem 1fr; column-gap: var(--space-5); align-items: start; }
+.ce-illo { grid-row: span 2; width: 4.5rem; height: auto; overflow: visible; }
+.ce-illo path { fill: none; stroke: #2e2e2e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ce-illo .ce-illo-accent { stroke: var(--tint); stroke-width: 2.25; }
+.ce-illo .ce-illo-fill { fill: color-mix(in srgb, var(--tint) 30%, #fff); }
+.cs .ce-scenario-title { margin: 0.35rem 0 0; font-size: var(--text-md); font-weight: 600; line-height: 1.3; color: var(--color-ink); }
+.cs .ce-scenario-text { margin-top: var(--space-2); font-size: var(--text-base); line-height: 1.6; color: var(--color-ink-soft); text-wrap: pretty; }
+.cs .ce-caption { margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); font-size: var(--text-sm); color: var(--color-muted); }
+@media (min-width: 760px) {
+  .cs .ce-scenario-list { grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); }
+  .ce-scenario { display: block; }
+  .ce-illo { width: clamp(5rem, 3.5rem + 2.5vw, 6rem); margin-bottom: var(--space-5); } /* 80 → 96px (~92px at 1440) */
+  .cs .ce-scenario-title { margin-top: 0; font-size: var(--text-lg); }
+  .cs .ce-scenario-text { max-width: 20em; font-size: var(--text-md); }
+}
+
+/* ---------- Numbered insights (layout of "Questions I keep coming back to") ---------- */
+.cs .ce-insights { list-style: none; padding: 0; margin: 0; }
+.cs .ce-insights li + li { margin-top: 0; }
+.ce-insight {
+  display: grid; gap: var(--space-2) var(--space-5);
+  grid-template-columns: 2.5rem 1fr;
+  padding-block: clamp(1.75rem, 1.25rem + 1.6vw, 2.75rem);
+  border-top: 1px solid var(--color-line);
+}
+.ce-insight:last-child { border-bottom: 1px solid var(--color-line); }
+.ce-insight-num {
+  grid-row: span 2; padding-top: 0.45em;
+  font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.06em;
+  color: var(--accent, var(--color-ink-soft)); /* Descomplica dark green, 6.4:1 */
+}
+.cs .ce-insight-title {
+  margin: 0; font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem); /* 22 → 30px */
+  font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; color: var(--color-ink); text-wrap: balance;
+}
+.cs .ce-insight-text {
+  max-width: 36em; font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65;
+  color: var(--color-ink-soft); text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .ce-insight { grid-template-columns: 8fr 42fr 50fr; gap: var(--space-6); align-items: start; }
+  .ce-insight-num { grid-row: auto; }
+  .cs .ce-insight-text { padding-top: 0.25em; }
+}
+
+/* The next (older-style) section keeps its own divider; give it room after the wide sections */
+.cs .prose > .ce-section + h2 { margin-top: clamp(4rem, 2.5rem + 5vw, 7.5rem); }

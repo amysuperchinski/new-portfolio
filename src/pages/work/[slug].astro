@@ -33,7 +33,7 @@ const requestSubject = encodeURIComponent(`Access to the ${d.title} case study`)
 ---
 
 <BaseLayout title={d.title} description={d.summary} image={d.cover}>
-  <article class="cs" style={d.tint ? `--tint: ${d.tint}` : undefined}>
+  <article class="cs" style={[d.tint && `--tint: ${d.tint}`, d.accent && `--accent: ${d.accent}`].filter(Boolean).join('; ') || undefined}>
     {d.opening ? (
       <CaseOpening label={d.title} opening={d.opening} heroImage={d.heroImage ?? d.cover} heroAlt={d.heroImageAlt ?? d.coverAlt} />
     ) : (
