@@ -1,0 +1,18 @@
+---
+// Image (~45%) + text (~55%) sub-section. On tall enough desktop screens the image stays
+// in view (sticky) while the longer text scrolls past it. Stacks on mobile, image first.
+import '../../styles/case-editorial.css';
+interface Props { label: string; title: string; id: string; src: string; alt: string; width: number; height: number; sticky?: boolean }
+const { label, title, id, src, alt, width, height, sticky = false } = Astro.props;
+---
+
+<section class:list={['ce-media', { 'ce-media--sticky': sticky }]} aria-labelledby={id}>
+  <div class="ce-media-figure">
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </div>
+  <div class="ce-media-copy">
+    <p class="ce-label">{label}</p>
+    <h3 id={id} class="ce-subtitle">{title}</h3>
+    <div class="ce-media-body"><slot /></div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+// A sub-section inside an EditorialSection: small label + H3, content, optional full-width "after" slot.
+// No divider of its own, so it reads as part of the parent chapter.
+import '../../styles/case-editorial.css';
+interface Props { label: string; title: string; id: string; layout?: 'split' | 'stack' }
+const { label, title, id, layout = 'stack' } = Astro.props;
+---
+
+<section class:list={['ce-sub', `ce-sub--${layout}`]} aria-labelledby={id}>
+  <div class="ce-head">
+    <p class="ce-label">{label}</p>
+    <h3 id={id} class="ce-subtitle">{title}</h3>
+  </div>
+  <div class="ce-body">
+    <slot />
+  </div>
+  {Astro.slots.has('after') && <div class="ce-after"><slot name="after" /></div>}
+</section>

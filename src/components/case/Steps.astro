@@ -1,0 +1,19 @@
+---
+// Compact numbered sequence (e.g. a research approach). Smaller than the Discovery insights.
+import '../../styles/case-editorial.css';
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<ol class="ce-steps" role="list">
+  {items.map((item, i) => (
+    <li class="ce-step">
+      <span class="ce-step-num" aria-hidden="true">{pad(i + 1)}</span>
+      <div>
+        <h4 class="ce-step-title">{item.title}</h4>
+        <p class="ce-step-text">{item.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>

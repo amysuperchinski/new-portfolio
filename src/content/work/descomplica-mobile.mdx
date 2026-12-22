@@ -45,6 +45,12 @@ import Callout from '../../components/case/Callout.astro';
 import Statement from '../../components/case/Statement.astro';
 import Scenarios from '../../components/case/Scenarios.astro';
 import Insights from '../../components/case/Insights.astro';
+import SubSection from '../../components/case/SubSection.astro';
+import ZoomImage from '../../components/case/ZoomImage.astro';
+import Annotations from '../../components/case/Annotations.astro';
+import MediaSection from '../../components/case/MediaSection.astro';
+import Steps from '../../components/case/Steps.astro';
+import Validation from '../../components/case/Validation.astro';
 
 {/* The Overview phone (/images/work/descomplica/intro.png) is kept for reuse later in the case study. */}
 
@@ -87,19 +93,41 @@ import Insights from '../../components/case/Insights.astro';
   </Fragment>
 </EditorialSection>
 
-## In-app Notifications
+<EditorialSection label="The solution · 01" title="Helping students stay informed." id="solution-notifications" layout="split" accent>
+  <p>Students could already receive updates about their courses through the desktop platform, but the same experience wasn’t available on mobile.</p>
+  <p>Bringing notifications into the app was already part of our roadmap. As the sole designer in the Mobile squad, I was responsible for adapting this experience to mobile and defining how we could communicate with students both inside and outside the app.</p>
+  <Fragment slot="after">
+    <SubSection label="In-app notifications" title="From an update to an action." id="in-app-notifications" layout="split">
+      <p>Working within Descomplica’s existing design system, I adapted the desktop notification experience to the structure and navigation of the mobile app.</p>
+      <p>I wanted students to be able to quickly understand what had changed, identify what needed their attention and get straight back to learning.</p>
+      <Fragment slot="after">
+        <ZoomImage src="/images/work/descomplica/notifications.webp" sizes={[800, 1200]} width={2000} height={1333} alt="Two phones showing in-app notifications. Left: the Notifications list, with an unread notification about a new micro-certificate at the top, followed by older updates about corrected assignments. Right: the opened notification, congratulating the student and offering a button to go to the course." />
+        <Annotations items={[
+          { title: 'Most recent first', text: 'Notifications were grouped by date, with the latest updates appearing first, so students could quickly catch up on what they had missed.' },
+          { title: 'Keeping track of what’s new', text: 'Unread notifications were visually distinguished and automatically marked as read when opened, without requiring additional actions from students.' },
+          { title: 'Taking students straight there', text: 'Tapping a notification opened the relevant activity whenever possible. For more general updates, students were taken directly to the associated course.' },
+        ]} />
+      </Fragment>
+    </SubSection>
 
-Notifications already existed on desktop. My job was to work out how they should behave in the app: what to show, how to group and prioritize it, and how it fits native navigation on iOS and Android.
+    <MediaSection label="Push notification strategy" title="Knowing when to interrupt." id="push-notifications" src="/images/work/descomplica/push.png" width={683} height={800} sticky alt="A phone showing an Android push notification from Descomplica Faculdade Digital that says “Hey, we’ve been missing you around here!”, with options to add it to the calendar or be reminded later, over the student’s list of courses.">
+      <p>While the engineering team worked on in-app notifications, I took ownership of researching and defining our push notification strategy.</p>
+      <p>We wanted to remind students about their activities without becoming another unwanted interruption in their day. That meant understanding when they were most likely to be receptive to a reminder.</p>
+      <Statement size="sm" text="When is a reminder actually helpful?" highlight="When is a reminder actually helpful?" />
+      <Steps items={[
+        { title: 'Understanding mobile behaviour', text: 'I independently reviewed published research and articles on smartphone usage patterns, looking at when people were most likely to check their phones throughout the day.' },
+        { title: 'Looking at our own data', text: 'I cross-referenced those findings with Descomplica’s usage data to understand when our students were already accessing the app.' },
+        { title: 'Defining the strategy', text: 'I used both sources to inform when we should send activity reminders, aiming to reach students at moments that fitted naturally into their routines.' },
+      ]} />
+      <p>The strategy was implemented and released to students as part of the mobile experience.</p>
+    </MediaSection>
 
-We shipped it first to a beta group of students so we could learn before a full release. Feedback was positive, so we rolled it out to everyone and followed up with a survey: **80% of students said the feature was useful**, and we saw more students engaging and completing activities in the app.
-
-<Band src="/images/work/descomplica/notifications.webp" bg="#53cea7" alt="Two phones: the notifications list grouped by type, and the empty state when there are no new notifications." width={4500} height={3000} />
-
-<Split src="/images/work/descomplica/push.png" bg="#111111" alt="Phone showing a push notification permission prompt over the Descomplica study plan." title="Push Notification Strategy" width={683} height={800} reverse>
-  <p>While engineering built in-app notifications, I researched and defined the strategy for push notifications.</p>
-  <p>Push is a powerful engagement lever, but it’s costly when misused: too many, or at the wrong time, and students silence them or delete the app. The strategy focused on frequency and timing, so every push earned its place.</p>
-  <p>It followed the same principle as the rest of the work: help students do everything they needed in the app, without depending on the desktop platform — while keeping the app light enough for the older devices many of them used.</p>
-</Split>
+    <Validation value="80%" label="Of surveyed students found in-app notifications useful." title="Did students find it useful?" id="notifications-validation">
+      <p>We initially released in-app notifications to a beta group of students before making the feature available to everyone. Following the full release, we surveyed more than 150 students to understand how useful they found the new experience.</p>
+      <p>The feedback we received focused primarily on requests for additional improvements, with no recurring concerns about the existing design.</p>
+    </Validation>
+  </Fragment>
+</EditorialSection>
 
 <Split src="/images/work/descomplica/dark-mode-tooltip.webp" bg="#51cca4" alt="Phone showing a course summary with a tooltip inviting the student to try dark mode." title="Dark Mode & High Contrast" width={1681} height={2048}>
   <p>Reading long course summaries on a bright screen is tiring, especially in dim light. I designed an initial dark mode for the summaries reader.</p>
@@ -125,7 +153,7 @@ Alongside it, I redesigned the bottom navigation around three clear destinations
 
 ## Results
 
-- **Notifications validated before launch.** In a beta survey of more than 150 students, 80% said in-app notifications were useful and improved how they used the app. We then rolled the feature out to everyone.
+- **Notifications validated with students.** After an initial beta release, in-app notifications were made available to everyone. In a survey of more than 150 students following the full release, 80% said they found in-app notifications useful.
 - **More activity in the app.** The squad’s KPI dashboards showed student activity in the app rose by more than 20% after these releases.
 - **Happier, more engaged students.** Satisfaction surveys improved, along with time spent in the app and the number of tasks students completed.
 - **Learning on the move.** Audio lessons, an in-app player and offline downloads let students keep studying on the commute or with a poor connection.

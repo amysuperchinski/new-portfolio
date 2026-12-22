@@ -2,11 +2,12 @@
 // Large editorial statement (an insight in the designer's own words, not a quotation).
 // `highlight` is a phrase inside `text` that gets the soft project-green highlight.
 import '../../styles/case-editorial.css';
-interface Props { text: string; highlight?: string }
-const { text, highlight } = Astro.props;
+// size "sm": a smaller version, e.g. for a research question inside a section.
+interface Props { text: string; highlight?: string; size?: 'md' | 'sm' }
+const { text, highlight, size = 'md' } = Astro.props;
 const [before, after] = highlight ? text.split(highlight) : [text, undefined];
 ---
 
-<p class="ce-statement">
+<p class:list={['ce-statement', { 'ce-statement--sm': size === 'sm' }]}>
   {after === undefined ? text : <>{before}<span class="ce-hl">{highlight}</span>{after}</>}
 </p>

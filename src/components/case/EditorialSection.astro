@@ -5,11 +5,12 @@
 // columns: on desktop, the body paragraphs sit in two equal columns across the full width.
 // Anything passed to the "after" slot spans the full content width below (callouts, lists).
 import '../../styles/case-editorial.css';
-interface Props { label: string; title: string; id: string; layout?: 'split' | 'stack'; columns?: boolean }
-const { label, title, id, layout = 'stack', columns = false } = Astro.props;
+// accent: marks the start of a new chapter (e.g. "The solution · 01") with a short project-green segment on the divider.
+interface Props { label: string; title: string; id: string; layout?: 'split' | 'stack'; columns?: boolean; accent?: boolean }
+const { label, title, id, layout = 'stack', columns = false, accent = false } = Astro.props;
 ---
 
-<section class:list={['ce-section', `ce-section--${layout}`]} aria-labelledby={id}>
+<section class:list={['ce-section', `ce-section--${layout}`, { 'ce-section--accent': accent }]} aria-labelledby={id}>
   <div class="ce-head">
     <p class="ce-label">{label}</p>
     <h2 id={id} class="ce-title">{title}</h2>

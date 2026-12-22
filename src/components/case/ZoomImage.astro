@@ -1,0 +1,51 @@
+---
+// Large product image that can be opened at full size in a modal dialog.
+// Keyboard: the image is a button (Enter/Space opens), Esc or the close button closes,
+// and focus returns to the image. On phones the enlarged image can be panned.
+import '../../styles/case-editorial.css';
+interface Props { src: string; alt: string; width: number; height: number; sizes?: number[] }
+const { src, alt, width, height, sizes = [] } = Astro.props;
+const variant = (w: number) => src.replace(/(\.\w+)$/, `-${w}$1`);
+const srcset = sizes.length ? [...sizes.map((w) => `${variant(w)} ${w}w`), `${src} ${width}w`].join(', ') : undefined;
+---
+
+<figure class="ce-zoom" data-zoom>
+  <button type="button" class="ce-zoom-trigger" aria-haspopup="dialog" aria-label={`Enlarge image: ${alt}`} data-zoom-open>
+    <img
+      src={src} srcset={srcset}
+      sizes="(min-width: 1200px) 1120px, calc(100vw - 2 * clamp(1rem, 0.5rem + 2.5vw, 2.5rem))"
+      alt="" width={width} height={height} loading="lazy" decoding="async"
+    />
+    <span class="ce-zoom-hint" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /></svg>
+      Enlarge
+    </span>
+  </button>
+  <dialog class="ce-zoom-dialog" aria-label="Enlarged image">
+    <button type="button" class="ce-zoom-close" aria-label="Close enlarged image" data-zoom-close>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    </button>
+    <div class="ce-zoom-scroll" tabindex="0">
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    </div>
+  </dialog>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((fig) => {
+    const open = fig.querySelector<HTMLButtonElement>('[data-zoom-open]');
+    const dialog = fig.querySelector<HTMLDialogElement>('dialog');
+    const close = fig.querySelector<HTMLButtonElement>('[data-zoom-close]');
+    if (!open || !dialog || !close || typeof dialog.showModal !== 'function') return;
+    const scroller = dialog.querySelector<HTMLElement>('.ce-zoom-scroll');
+    open.addEventListener('click', () => {
+      dialog.showModal();
+      // On phones the image is wider than the screen: start a little in, on the first phone, not on the empty edge
+      if (scroller) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) * 0.18;
+    });
+    close.addEventListener('click', () => dialog.close());
+    // Click on the dark backdrop (outside the image) closes it
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => open.focus());
+  });
+</script>

@@ -1,0 +1,17 @@
+---
+// Numbered design decisions shown under a product image (equal columns on desktop).
+import '../../styles/case-editorial.css';
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<ol class="ce-notes" role="list">
+  {items.map((item, i) => (
+    <li class="ce-note">
+      <span class="ce-note-num" aria-hidden="true">{pad(i + 1)}</span>
+      <h4 class="ce-note-title">{item.title}</h4>
+      <p class="ce-note-text">{item.text}</p>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,18 @@
+---
+// Result panel: one large figure on the left, heading and explanation on the right.
+import '../../styles/case-editorial.css';
+interface Props { value: string; label: string; title: string; id: string }
+const { value, label, title, id } = Astro.props;
+---
+
+<section class="ce-validation" aria-labelledby={id}>
+  {/* Heading first for screen readers; the figure is shown on the left on desktop */}
+  <div class="ce-validation-copy">
+    <h3 id={id} class="ce-subtitle">{title}</h3>
+    <div class="ce-validation-text"><slot /></div>
+  </div>
+  <div class="ce-validation-metric">
+    <p class="ce-validation-value">{value}</p>
+    <p class="ce-validation-label">{label}</p>
+  </div>
+</section>
