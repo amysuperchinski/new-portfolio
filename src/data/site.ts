@@ -139,7 +139,7 @@ export const experience: Job[] = [
     "highlights": [
       "Designed and shipped a new notifications feature that 80% of surveyed students found useful. Together with the squad's other releases, the app saw a 20%+ increase in completed learning activities, alongside gains in satisfaction and time in app.",
       "Ran discovery alongside the product manager — user interviews that surfaced the problems and opportunities feeding the squad's roadmap.",
-      "Partnered with the accessibility team to deliver dark mode and high-contrast mode, making the app usable in dim light and for users with reduced vision.",
+      "Worked with an accessibility specialist to design reading preferences for course summaries, including dark and high-contrast themes for different environments and visual needs.",
       "Translated learning-journey requirements into native iOS and Android patterns, prepared specs and handoff, and reviewed the build against the design."
     ]
   },

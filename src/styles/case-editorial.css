@@ -57,7 +57,7 @@
   color: var(--color-ink);
 }
 .cs .ce-callout-text p {
-  margin-top: var(--space-3); max-width: 46rem;
+  margin-top: var(--space-3); max-width: none; /* fills the full width of the box */
   font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65; color: var(--color-ink-soft); /* 9.4:1 */
   text-wrap: pretty;
 }
@@ -273,3 +273,87 @@
   .ce-diagram-outcome { margin-top: 0; text-align: center; }
   .cs .ce-diagram-outcome .ce-diagram-text { max-width: 26rem; margin-inline: auto; }
 }
+
+/* ======================================================================
+   Reading modes showcase (ReadingModes.astro)
+   ====================================================================== */
+.rm {
+  display: grid; grid-template-columns: 1fr;
+  grid-template-areas: "title" "tabs" "stage" "copy";
+  background: var(--color-grey-soft); /* very subtle neutral, same in every state */
+  border-radius: var(--radius-md);
+  padding: clamp(2rem, 1.25rem + 3vw, 4.5rem) clamp(1.25rem, 0.75rem + 3vw, 4.5rem);
+}
+.cs .rm-title {
+  grid-area: title; margin: 0; font-size: var(--text-xl); font-weight: 500; line-height: 1.2;
+  letter-spacing: -0.01em; color: var(--color-ink); text-wrap: balance;
+}
+
+/* Tabs: same interaction and type as the About gallery categories, with a green indicator */
+.rm-tabs { grid-area: tabs; display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 0.6rem + 1vw, 1.5rem); margin-top: var(--space-4); }
+.rm-tabs[hidden] { display: none; }
+.rm-tabs button {
+  position: relative; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: var(--text-base); font-weight: 500; color: var(--color-muted); /* 6:1 on the grey */
+}
+.rm-tabs button::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px;
+  background: var(--accent, var(--color-ink)); /* dark Descomplica green, 5.5:1 on the grey */
+  transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease-out);
+}
+.rm-tabs button:hover { color: var(--color-ink); }
+.rm-tabs button[aria-selected='true'] { color: var(--color-ink); font-weight: 600; } /* not colour alone: weight + underline */
+.rm-tabs button[aria-selected='true']::after { transform: scaleX(1); }
+.rm-tabs button:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 4px; border-radius: 2px; }
+
+/* Phone: all screens share one box, so switching never moves or resizes anything */
+.rm-stage {
+  grid-area: stage; justify-self: center; position: relative;
+  width: clamp(15rem, 68vw, 22rem); aspect-ratio: var(--rm-ratio);
+  margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+.rm-screen {
+  position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0;
+  translate: var(--rm-shift, 0 0);
+  opacity: 0; transition: opacity 220ms ease-in-out;
+}
+.rm-screen.is-active { opacity: 1; }
+
+/* Text for the active mode: all panels share one cell, so the height never jumps */
+.rm-copy { grid-area: copy; display: grid; margin-top: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.rm-panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 220ms ease-in-out, visibility 0s linear 220ms; }
+.rm-panel.is-active { opacity: 1; visibility: visible; transition: opacity 220ms ease-in-out, visibility 0s; }
+.rm-panel:focus-visible { outline: 2px solid var(--color-teal-strong); outline-offset: 6px; border-radius: 2px; }
+.cs .rm-panel-title { margin: 0; font-size: var(--text-lg); font-weight: 500; line-height: 1.3; color: var(--color-ink); }
+.rm.is-enhanced .rm-panel-mode { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* the tab already names it */
+.cs .rm-panel-text { margin-top: var(--space-2); max-width: 34rem; font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); line-height: 1.65; color: var(--color-ink-soft); text-wrap: pretty; } /* 9.4:1 */
+
+@media (min-width: 900px) {
+  .rm {
+    grid-template-columns: 45fr 55fr; column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+    grid-template-rows: 1fr auto auto auto 1fr; /* centres the left column against the phone */
+    grid-template-areas: ". stage" "title stage" "tabs stage" "copy stage" ". stage";
+  }
+  .rm-stage { margin-top: 0; align-self: center; width: clamp(19rem, 12rem + 10vw, 22rem); } /* phone ~500–550px tall */
+  .rm-copy { margin-top: clamp(1.5rem, 1rem + 1vw, 2.25rem); }
+}
+
+/* Without JavaScript: three screens side by side, every description visible */
+.rm:not(.is-enhanced) .rm-stage { width: 100%; aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.rm:not(.is-enhanced) .rm-screen { position: static; opacity: 1; height: auto; }
+.rm:not(.is-enhanced) .rm-copy { gap: var(--space-5); }
+.rm:not(.is-enhanced) .rm-panel { grid-area: auto; opacity: 1; visibility: visible; }
+
+/* No fade while the showcase sets itself up */
+.rm.is-starting .rm-screen, .rm.is-starting .rm-panel { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-screen, .rm-panel, .rm-panel.is-active, .rm-tabs button::after { transition: none; }
+}
+
+/* ---------- Further reading ---------- */
+.ce-ref { margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); }
+.cs .ce-ref-link { margin-top: var(--space-2); font-size: var(--text-md); font-weight: 500; line-height: 1.4; }
+.ce-ref-link a { text-underline-offset: 3px; } /* site link colour (teal, 5.6:1) */
+.ce-ref-icon { display: inline-block; margin-left: 0.3em; vertical-align: -0.08em; }
+.cs .ce-ref-text { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }

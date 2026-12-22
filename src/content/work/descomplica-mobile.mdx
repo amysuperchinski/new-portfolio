@@ -50,6 +50,8 @@ import ZoomImage from '../../components/case/ZoomImage.astro';
 import Annotations from '../../components/case/Annotations.astro';
 import MediaSection from '../../components/case/MediaSection.astro';
 import SourcesDiagram from '../../components/case/SourcesDiagram.astro';
+import ReadingModes from '../../components/case/ReadingModes.astro';
+import Reference from '../../components/case/Reference.astro';
 import Validation from '../../components/case/Validation.astro';
 
 {/* The Overview phone (/images/work/descomplica/intro.png) is kept for reuse later in the case study. */}
@@ -130,12 +132,32 @@ import Validation from '../../components/case/Validation.astro';
   </Fragment>
 </EditorialSection>
 
-<Split src="/images/work/descomplica/dark-mode-tooltip.webp" bg="#51cca4" alt="Phone showing a course summary with a tooltip inviting the student to try dark mode." title="Dark Mode & High Contrast" width={1681} height={2048}>
-  <p>Reading long course summaries on a bright screen is tiring, especially in dim light. I designed an initial dark mode for the summaries reader.</p>
-  <p>Working with the accessibility team, I studied color modes and also designed a high-contrast mode for students with low vision or color vision deficiencies — so the same content works for more people, in more contexts.</p>
-</Split>
-
-<Band src="/images/work/descomplica/dark-mode.webp" bg="#56d0aa" alt="Three phones showing the reading settings with light, dark and high-contrast modes applied to the same summary." width={2048} height={1365} />
+{/* dark-mode-tooltip.webp and dark-mode.webp stay in /images for later sections. */}
+<EditorialSection label="The solution · 02" title="One reading experience doesn’t fit everyone." id="solution-reading" layout="split" accent>
+  <p>Reading a course summary on a crowded bus in the middle of the day is a very different experience from reading it in bed at night. Beyond environmental conditions, students also have different visual needs and reading preferences.</p>
+  <p>Working alongside a designer specialising in accessibility, I explored how research conducted for Descomplica’s desktop platform could inform the mobile experience. We started with course summaries, with the intention of eventually extending these preferences across the app.</p>
+  <Fragment slot="after">
+    <ReadingModes
+      title="The same content, experienced differently."
+      width={1533}
+      height={2401}
+      modes={[
+        { id: 'preferences', tab: 'Reading preferences', title: 'Giving students a choice.', src: '/images/work/descomplica/reading-preferences.webp',
+          text: 'Students could personalise their reading experience directly from a course summary, choosing between three themes — Solar, Meia Luz and Lunar — without leaving the content they were reading.',
+          alt: 'A course summary in the Descomplica app with the Personalise panel open over it, showing three reading themes to choose from: Solar (selected), Meia Luz and Lunar, with Cancel and Save changes buttons.' },
+        { id: 'dark', tab: 'Dark mode', title: 'A softer approach to contrast.', src: '/images/work/descomplica/reading-dark.webp', shift: '0.42% -0.33%',
+          text: 'I chose a very dark grey for the reading background to soften the contrast between the text and its surroundings. The intention was to create a more subtle reading experience while preserving the familiar visual language of the app.',
+          alt: 'The course summary “Visão Geral da Arquitetura de Computadores” in dark mode: light text on a very dark grey background, with the Descomplica logo and a line illustration in green.' },
+        { id: 'contrast', tab: 'High contrast', title: 'Making visual distinctions clearer.', src: '/images/work/descomplica/reading-contrast.webp', shift: '0.1% 0%',
+          text: 'Drawing on the accessibility research behind the desktop experience, I adapted a more restricted colour palette for mobile, combining a near-black background, light text and bright yellow accents to create stronger visual distinctions.',
+          alt: 'The same course summary in high contrast: light text on a near-black background, with the Descomplica logo and the line illustration in bright yellow.' },
+      ]}
+    />
+    <Reference href="https://uxdesign.cc/high-contrast-when-you-think-the-dark-mode-is-enough-d190218d4bba" title="High-contrast — when you think dark mode is enough">
+      Written by Jahde Vaccani, the accessibility specialist I collaborated with at Descomplica.
+    </Reference>
+  </Fragment>
+</EditorialSection>
 
 ## Audio & Offline Learning
 
@@ -158,7 +180,7 @@ Alongside it, I redesigned the bottom navigation around three clear destinations
 - **More activity in the app.** The squad’s KPI dashboards showed student activity in the app rose by more than 20% after these releases.
 - **Happier, more engaged students.** Satisfaction surveys improved, along with time spent in the app and the number of tasks students completed.
 - **Learning on the move.** Audio lessons, an in-app player and offline downloads let students keep studying on the commute or with a poor connection.
-- **More students included.** Dark mode and high-contrast mode made the app usable in dim light and for students with low vision.
+- **More ways to read.** Reading preferences with dark and high-contrast themes gave students more choice in how they read course summaries, in different environments and for different visual needs.
 - **A pattern the squad reused.** In-context tooltips gave the team a standard way to announce new features.
 
 <p class="cs-note">These results came from the whole squad’s work. I designed the notifications, the push strategy, the audio player and navigation, dark and high-contrast modes, and the tooltip pattern.</p>

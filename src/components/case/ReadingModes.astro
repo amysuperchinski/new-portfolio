@@ -1,0 +1,101 @@
+---
+// Interactive showcase: one phone, several original product screens, switched with tabs.
+// WAI-ARIA tabs pattern (arrow keys, Home, End). The screens crossfade in place; nothing moves.
+// Without JavaScript: all screens are shown side by side, with every description below.
+import '../../styles/case-editorial.css';
+interface Mode {
+  id: string;
+  tab: string;          // tab label
+  title: string;        // heading for this mode
+  text: string;
+  src: string;          // original asset; a -800 copy is expected next to it
+  alt: string;
+  shift?: string;       // tiny CSS translate to line the phone up with the others, e.g. "0.42% -0.33%"
+}
+interface Props { title: string; modes: Mode[]; width: number; height: number; id?: string }
+const { title, modes, width, height, id = 'reading-modes' } = Astro.props;
+const small = (src: string) => src.replace(/(\.\w+)$/, '-800$1');
+---
+
+<div class="rm" data-rm style={`--rm-ratio: ${width} / ${height}`}>
+  <h3 class="rm-title" id={`${id}-title`}>{title}</h3>
+
+  <div class="rm-tabs" role="tablist" aria-labelledby={`${id}-title`} data-rm-tabs hidden>
+    {modes.map((m, i) => (
+      <button type="button" role="tab" id={`${id}-tab-${m.id}`} aria-controls={`${id}-panel-${m.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        {m.tab}
+      </button>
+    ))}
+  </div>
+
+  <div class="rm-stage">
+    {modes.map((m, i) => (
+      <img
+        class:list={['rm-screen', { 'is-active': i === 0 }]}
+        data-rm-screen={m.id}
+        src={m.src} srcset={`${small(m.src)} 800w, ${m.src} ${width}w`}
+        sizes="(min-width: 900px) 22rem, 75vw"
+        alt={m.alt} width={width} height={height}
+        loading="lazy" decoding="async"
+        style={m.shift ? `--rm-shift: ${m.shift}` : undefined}
+      />
+    ))}
+  </div>
+
+  <div class="rm-copy">
+    {modes.map((m, i) => (
+      <div class:list={['rm-panel', { 'is-active': i === 0 }]} id={`${id}-panel-${m.id}`} data-rm-panel={m.id}>
+        <h4 class="rm-panel-title"><span class="rm-panel-mode">{m.tab}: </span>{m.title}</h4>
+        <p class="rm-panel-text">{m.text}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rm]').forEach((root) => {
+    const tablist = root.querySelector<HTMLElement>('[data-rm-tabs]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const screens = [...root.querySelectorAll<HTMLImageElement>('[data-rm-screen]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-rm-panel]')];
+    if (!tablist || tabs.length < 2) return;
+
+    root.classList.add('is-enhanced', 'is-starting');
+    tablist.hidden = false;
+    panels.forEach((p, k) => {
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', tabs[k].id);
+      p.tabIndex = 0;
+    });
+    // The other screens are needed straight away for a smooth crossfade
+    screens.forEach((s) => { s.loading = 'eager'; });
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        screens[k].classList.toggle('is-active', on);
+        screens[k].toggleAttribute('aria-hidden', !on); // only the visible screen is announced
+        panels[k].classList.toggle('is-active', on);
+        panels[k].inert = !on;                          // hidden panels: out of the tab order and the accessibility tree
+      });
+      if (focus) tabs[i].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const next = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n
+          : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + n) % n
+          : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+    select(0);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-starting')));
+  });
+</script>
