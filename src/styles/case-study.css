@@ -1,5 +1,14 @@
 /* Case study pages */
-.cs { --tint: var(--color-surface-alt); }
+.cs {
+  --tint: var(--color-surface-alt);
+  /* Full-bleed elements size themselves against the page's real width, not 100vw.
+     100vw includes the vertical scrollbar on systems with always-visible scrollbars,
+     which made .cs-band and .cs-gallery ~8–15px wider than the page. The article spans
+     the full page width, so 100cqw = page width without the scrollbar. */
+  container-type: inline-size;
+  --page-w: 100vw; /* fallback for browsers without container query units */
+}
+@supports (width: 1cqw) { .cs { --page-w: 100cqw; } }
 
 /* Hero */
 .cs-hero { background: var(--tint); padding-block: var(--space-7) 0; overflow: hidden; }
@@ -34,7 +43,7 @@
 /* Elements that break out of the narrow text column */
 .cs-band, .cs-split, .cs-metrics, .cs-twocol { margin-block: var(--space-9); }
 .cs-band {
-  width: 100vw; margin-inline: calc(50% - 50vw);
+  width: var(--page-w); margin-inline: calc(50% - var(--page-w) / 2);
   background: var(--media-bg, var(--tint)); padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--gutter);
 }
 .cs-band img { width: min(100%, 72rem); margin-inline: auto; border-radius: 0; }
@@ -42,7 +51,7 @@
 .cs-band figcaption { text-align: center; margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-ink-soft); }
 
 .cs-split {
-  --wide: min(100vw - 2 * var(--gutter), 70rem);
+  --wide: min(var(--page-w) - 2 * var(--gutter), 70rem);
   width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2);
   display: grid; gap: var(--space-7); align-items: center;
 }
@@ -57,7 +66,7 @@
 }
 
 .cs-metrics {
-  --wide: min(100vw - 2 * var(--gutter), 70rem);
+  --wide: min(var(--page-w) - 2 * var(--gutter), 70rem);
   width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2);
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 18.5rem)); justify-content: center;
   gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
@@ -83,7 +92,7 @@
 
 /* Browser-framed scrollable screenshot */
 .cs-screen {
-  --wide: min(100vw - 2 * var(--gutter), 62rem);
+  --wide: min(var(--page-w) - 2 * var(--gutter), 62rem);
   width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2); margin-block: var(--space-8);
   background: var(--tint); border-radius: var(--radius-lg); padding: clamp(1rem, 0.5rem + 2vw, 2.5rem);
 }
@@ -95,7 +104,7 @@
 
 /* Image row */
 .cs-gallery {
-  width: 100vw; margin-inline: calc(50% - 50vw); margin-block: var(--space-8);
+  width: var(--page-w); margin-inline: calc(50% - var(--page-w) / 2); margin-block: var(--space-8);
   background: var(--media-bg, var(--tint)); padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--gutter);
 }
 .cs-gallery-grid { width: min(100%, 64rem); margin-inline: auto; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: clamp(0.75rem, 0.5rem + 1vw, 2rem); }
@@ -104,7 +113,7 @@
 
 /* Two screenshots side by side */
 .cs-screen-pair {
-  --wide: min(100vw - 2 * var(--gutter), 70rem);
+  --wide: min(var(--page-w) - 2 * var(--gutter), 70rem);
   width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2); margin-block: var(--space-8);
   display: grid; gap: var(--space-5);
 }

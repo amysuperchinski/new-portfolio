@@ -8,7 +8,7 @@
 .co-hero { padding-top: clamp(1.5rem, 1rem + 2vw, 3rem); }
 .co-back { margin-left: -2px; }
 .co-label {
-  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 1.875rem); /* ~48px of visible space below the back link on desktop (its 44px touch area adds the rest) */
   font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.01em; color: var(--color-muted); /* 6.4:1 */
 }
 /* Same display type as the homepage and About page headings (DM Sans 600) */
@@ -41,7 +41,7 @@
 
 /* ---------- Product showcase ---------- */
 .co-showcase {
-  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  margin-top: clamp(2rem, 1.25rem + 2vw, 3rem); /* ~48px below the categories on desktop */
   background: var(--tint); /* the image itself is transparent, so this is its only background */
   border-radius: var(--radius-md); overflow: hidden;
 }
@@ -86,7 +86,7 @@
   font-size: var(--text-md); line-height: 1.5; color: var(--color-ink-soft); text-wrap: pretty;
 }
 .co-impact-note {
-  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); max-width: 40rem;
+  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); /* spans the full content width, like the metrics above */
   font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); /* 6.4:1 */
 }
 

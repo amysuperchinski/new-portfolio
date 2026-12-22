@@ -137,7 +137,7 @@ export const experience: Job[] = [
     "location": "Remote · Rio de Janeiro, Brazil · Online education",
     "summary": "End-to-end product design on the mobile squad of one of Brazil's largest online education platforms, from discovery through engineering handoff, for an app used by more than 30,000 students.",
     "highlights": [
-      "Designed and shipped a new notifications feature that 80% of beta students found useful, contributing to a 20%+ lift in student activity alongside gains in satisfaction, time in app and task completion.",
+      "Designed and shipped a new notifications feature that 80% of surveyed students found useful. Together with the squad's other releases, the app saw a 20%+ increase in completed learning activities, alongside gains in satisfaction and time in app.",
       "Ran discovery alongside the product manager — user interviews that surfaced the problems and opportunities feeding the squad's roadmap.",
       "Partnered with the accessibility team to deliver dark mode and high-contrast mode, making the app usable in dim light and for users with reduced vision.",
       "Translated learning-journey requirements into native iOS and Android patterns, prepared specs and handoff, and reviewed the build against the design."
@@ -232,7 +232,7 @@ export const workCards: Record<string, WorkCard> = {
   'descomplica-mobile': {
     category: 'EdTech · Mobile Experience',
     description: 'Helping students learn on their own terms through a more accessible and engaging mobile experience, shaped by their everyday study habits.',
-    highlights: [{ value: '20%+', text: 'increase in student activity' }, { value: '30K+', text: 'students' }],
+    highlights: [{ value: '20%+', text: 'increase in completed activities' }, { value: '30K+', text: 'students' }],
     coverPosition: '50% 30%',
     thumb: {
       type: 'phone', src: '/images/work/thumbs/descomplica-s1-course-unread.webp', size: [520, 863],
