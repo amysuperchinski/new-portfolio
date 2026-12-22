@@ -85,10 +85,9 @@ import Validation from '../../components/case/Validation.astro';
 </EditorialSection>
 
 <EditorialSection label="From insights to opportunities" title="Looking beyond the roadmap." id="insights-to-opportunities" layout="split">
-  <p>Some of the improvements, including in-app notifications, were already part of our roadmap. Research helped us understand how those features should work in the context of students’ everyday lives, while also revealing opportunities we hadn’t initially considered.</p>
-  <p>Students’ study habits helped bring audio lessons into the roadmap. Conversations with an accessibility specialist opened up possibilities for alternative reading modes, and feedback about unnoticed features led me to propose a reusable pattern for contextual guidance.</p>
+  <p>While some improvements were already on the roadmap, our research revealed additional opportunities to support students throughout their learning journey and helped shape the direction of the mobile experience.</p>
   <Fragment slot="after">
-    <Insights items={[
+    <Insights numbered={false} items={[
       { title: 'Learning needed to be more flexible.', text: 'Students weren’t always in a position to watch a video or read a summary. Listening to lessons and accessing content offline could give them more opportunities to study throughout the day.' },
       { title: 'Reading needed to accommodate different needs.', text: 'Working with a designer specialising in accessibility, I explored how research conducted for the desktop platform could inform alternative reading experiences on mobile.' },
       { title: 'New features were going unnoticed.', text: 'Students told us they weren’t always aware of improvements to the app. I proposed introducing new functionality through contextual tooltips, making it discoverable at the moment it became relevant.' },
@@ -144,7 +143,7 @@ import Validation from '../../components/case/Validation.astro';
       height={2401}
       modes={[
         { id: 'preferences', tab: 'Settings', icon: 'sliders', title: 'Giving students a choice.', src: '/images/work/descomplica/reading-preferences.webp',
-          text: 'Students could personalise their reading experience directly from a course summary, choosing between three themes — Solar, Meia Luz and Lunar — without leaving the content they were reading.',
+          text: 'I designed a settings panel that allowed students to personalise their reading experience directly within a course summary, choosing between three themes — Solar, Meia Luz and Lunar — without leaving the content they were reading.',
           alt: 'A course summary in the Descomplica app with the Personalise panel open over it, showing three reading themes to choose from: Solar (selected), Meia Luz and Lunar, with Cancel and Save changes buttons.' },
         { id: 'dark', tab: 'Dark mode', icon: 'moon', title: 'A softer approach to contrast.', src: '/images/work/descomplica/reading-dark.webp', shift: '0.42% -0.33%',
           text: 'I chose a very dark grey for the reading background to soften the contrast between the text and its surroundings. The intention was to create a more subtle reading experience while preserving the familiar visual language of the app.',
@@ -178,12 +177,7 @@ import Validation from '../../components/case/Validation.astro';
       <p>I designed a new bottom navigation that brought three destinations into persistent view, allowing students to move between their courses, downloaded content and personal area more directly.</p>
       <Fragment slot="after">
         <ZoomImage src="/images/work/descomplica/audio-player.webp" sizes={[800, 1200]} width={2000} height={1333} bg="color-mix(in srgb, var(--tint) 12%, #fff)" alt="Two phones showing the new bottom navigation with three destinations: Disciplinas (Courses), Downloads and Meu app (My app). Left: the course list. Right: a lesson summary being read aloud, with the green audio player bar above the navigation." />
-        <Annotations numbered={false} items={[
-          { title: 'Courses', text: 'Access current subjects and learning materials.' },
-          { title: 'Downloads', text: 'Find saved videos and summaries for offline study.' },
-          { title: 'My app', text: 'Access the personal area of the app.' },
-        ]} />
-        <p class="ce-closing">Video downloads were already available in the app. Making Downloads a permanent navigation destination gave offline learning a more visible place in the experience.</p>
+        <p class="ce-closing">Video downloads were already available, but accessing them required navigating through the menu. Giving Downloads a permanent place in the bottom navigation made offline learning easier to find, particularly for students with limited mobile data.</p>
         <p class="ce-scope-note">The audio experience was entering implementation towards the end of my time at Descomplica.</p>
       </Fragment>
     </SubSection>
@@ -216,10 +210,10 @@ import Validation from '../../components/case/Validation.astro';
       { value: '80%', label: 'Of surveyed students found notifications useful' },
     ]} />
     <div class="ce-results-text">
-      <p>Approximately six to eight months after the introduction of notifications, our first major release during my time in the squad, we observed improvements in student engagement across the mobile app.</p>
-      <p>We tracked these changes through Mixpanel, alongside qualitative feedback collected through student surveys.</p>
+      <p>Around six to eight months after the introduction of notifications, we observed an increase in both completed learning activities and time spent in the mobile app.</p>
+      <p>We monitored these engagement metrics through Mixpanel. Separately, a post-release survey with more than 150 students helped us understand how useful they found in-app notifications.</p>
     </div>
-    <p class="ce-scope-note">These metrics reflect overall mobile app performance during this period, with multiple improvements contributing to the experience.</p>
+    <p class="ce-scope-note">The engagement figures reflect the collective work of the Mobile squad across multiple releases.</p>
   </Fragment>
 </EditorialSection>
 

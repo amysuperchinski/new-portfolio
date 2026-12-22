@@ -437,3 +437,11 @@
 .ce-col-body { margin-top: var(--space-4); display: grid; gap: 1.1em; }
 .cs .ce-col-body p { font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65; color: var(--color-ink-soft); text-wrap: pretty; }
 .ce-cols + .ce-statement { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+
+/* Insights without numbers: one column on mobile; on desktop the title and text
+   sit on the same 40/60 columns as the split section intro above */
+.ce-insights--plain .ce-insight { grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .ce-insights--plain .ce-insight { grid-template-columns: 4fr 6fr; column-gap: clamp(2.5rem, 1rem + 4vw, 6rem); }
+  .ce-insights--plain .ce-insight-title { max-width: 22rem; }
+}
