@@ -206,7 +206,7 @@
 .ce-media-body { margin-top: clamp(1.25rem, 1rem + 1vw, 2rem); max-width: 38rem; }
 .cs .ce-media-body > p { font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.65; color: var(--color-ink-soft); text-wrap: pretty; }
 .ce-media-body > p + p { margin-top: 1.1em; }
-.ce-media-body > * + .ce-statement, .ce-media-body > .ce-steps, .ce-media-body > .ce-steps + p { margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
+.ce-media-body > * + .ce-statement, .ce-media-body > .ce-steps, .ce-media-body > .ce-steps + p, .ce-media-body > .ce-diagram + p { margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
 @media (min-width: 900px) {
   .ce-media { grid-template-columns: 45fr 55fr; column-gap: clamp(3rem, 1.5rem + 4vw, 6rem); align-items: start; }
   .ce-media-figure { max-width: none; }
@@ -247,4 +247,29 @@
 .ce-validation-text p + p { margin-top: 1.1em; }
 @media (min-width: 900px) {
   .ce-validation { grid-template-columns: 4fr 6fr; column-gap: clamp(2.5rem, 1rem + 4vw, 6rem); align-items: start; }
+}
+
+/* ---------- Sources → outcome diagram (Push notification strategy) ---------- */
+.ce-diagram { margin: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) 0 0; container-type: inline-size; }
+.cs .ce-diagram-sources { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-5); }
+.cs .ce-diagram-sources > li + li { margin-top: 0; }
+.cs .ce-diagram-title { margin: 0; font-size: var(--text-base); font-weight: 500; line-height: 1.4; color: var(--color-ink); }
+.cs .ce-diagram-text { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.55; color: var(--color-ink-soft); text-wrap: pretty; } /* 10:1 */
+.ce-diagram-lines { display: none; }
+.ce-diagram-lines path { fill: none; stroke: var(--tint); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.ce-diagram-outcome {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: color-mix(in srgb, var(--tint) 12%, #fff); /* same pale green as the other notes */
+  border-radius: var(--radius-md);
+}
+/* Narrow: sources stacked, joined by a thin green line on the left that leads into the outcome */
+.cs .ce-diagram-sources { padding-left: var(--space-4); border-left: 1px solid var(--tint); }
+
+/* Enough room: sources side by side, lines converging on the outcome below */
+@container (min-width: 26rem) {
+  .cs .ce-diagram-sources { grid-template-columns: 1fr 1fr; gap: var(--space-6); padding-left: 0; border-left: 0; text-align: center; }
+  .ce-diagram-lines { display: block; width: 100%; height: 2.5rem; margin-top: var(--space-3); }
+  .ce-diagram-outcome { margin-top: 0; text-align: center; }
+  .cs .ce-diagram-outcome .ce-diagram-text { max-width: 26rem; margin-inline: auto; }
 }

@@ -49,7 +49,7 @@ import SubSection from '../../components/case/SubSection.astro';
 import ZoomImage from '../../components/case/ZoomImage.astro';
 import Annotations from '../../components/case/Annotations.astro';
 import MediaSection from '../../components/case/MediaSection.astro';
-import Steps from '../../components/case/Steps.astro';
+import SourcesDiagram from '../../components/case/SourcesDiagram.astro';
 import Validation from '../../components/case/Validation.astro';
 
 {/* The Overview phone (/images/work/descomplica/intro.png) is kept for reuse later in the case study. */}
@@ -112,17 +112,18 @@ import Validation from '../../components/case/Validation.astro';
 
     <MediaSection label="Push notification strategy" title="Knowing when to interrupt." id="push-notifications" src="/images/work/descomplica/push.png" width={683} height={800} sticky alt="A phone showing an Android push notification from Descomplica Faculdade Digital that says “Hey, we’ve been missing you around here!”, with options to add it to the calendar or be reminded later, over the student’s list of courses.">
       <p>While the engineering team worked on in-app notifications, I took ownership of researching and defining our push notification strategy.</p>
-      <p>We wanted to remind students about their activities without becoming another unwanted interruption in their day. That meant understanding when they were most likely to be receptive to a reminder.</p>
-      <Statement size="sm" text="When is a reminder actually helpful?" highlight="When is a reminder actually helpful?" />
-      <Steps items={[
-        { title: 'Understanding mobile behaviour', text: 'I independently reviewed published research and articles on smartphone usage patterns, looking at when people were most likely to check their phones throughout the day.' },
-        { title: 'Looking at our own data', text: 'I cross-referenced those findings with Descomplica’s usage data to understand when our students were already accessing the app.' },
-        { title: 'Defining the strategy', text: 'I used both sources to inform when we should send activity reminders, aiming to reach students at moments that fitted naturally into their routines.' },
-      ]} />
-      <p>The strategy was implemented and released to students as part of the mobile experience.</p>
+      <p>I wanted to understand when a reminder would feel helpful and when it would become an interruption.</p>
+      <SourcesDiagram
+        sources={[
+          { title: 'External research', text: 'Published studies on smartphone usage patterns.' },
+          { title: 'Product analytics', text: 'When students typically accessed the Descomplica app.' },
+        ]}
+        outcome={{ title: 'Push notification timing strategy', text: 'Activity reminders informed by students’ existing usage patterns and daily routines.' }}
+      />
+      <p>By cross-referencing published research with our own usage data, I defined a timing strategy around students’ existing routines. The strategy was subsequently released to production.</p>
     </MediaSection>
 
-    <Validation value="80%" label="Of surveyed students found in-app notifications useful." title="Did students find it useful?" id="notifications-validation">
+    <Validation value="80%" label="Of surveyed students found in-app notifications useful." title="What students thought." id="notifications-validation">
       <p>We initially released in-app notifications to a beta group of students before making the feature available to everyone. Following the full release, we surveyed more than 150 students to understand how useful they found the new experience.</p>
       <p>The feedback we received focused primarily on requests for additional improvements, with no recurring concerns about the existing design.</p>
     </Validation>

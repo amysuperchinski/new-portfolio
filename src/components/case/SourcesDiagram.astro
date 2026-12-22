@@ -1,0 +1,28 @@
+---
+// Two sources of information converging into one decision.
+// All text is HTML; the connecting lines are decorative. Screen readers hear the
+// relationship through the list label and the hidden "Informed by both sources" lead-in.
+import '../../styles/case-editorial.css';
+interface Item { title: string; text: string }
+interface Props { sources: [Item, Item]; outcome: Item; label?: string }
+const { sources, outcome, label = 'Research sources' } = Astro.props;
+---
+
+<figure class="ce-diagram">
+  <ul class="ce-diagram-sources" role="list" aria-label={label}>
+    {sources.map((s) => (
+      <li class="ce-diagram-source">
+        <h4 class="ce-diagram-title">{s.title}</h4>
+        <p class="ce-diagram-text">{s.text}</p>
+      </li>
+    ))}
+  </ul>
+  <svg class="ce-diagram-lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M25 0 C25 22 50 18 50 40" />
+    <path d="M75 0 C75 22 50 18 50 40" />
+  </svg>
+  <div class="ce-diagram-outcome">
+    <h4 class="ce-diagram-title"><span class="visually-hidden">Informed by both sources: </span>{outcome.title}</h4>
+    <p class="ce-diagram-text">{outcome.text}</p>
+  </div>
+</figure>
