@@ -31,6 +31,14 @@
 .ce-body p + p { margin-top: 1.1em; }
 .ce-after { margin-top: clamp(2.5rem, 1.75rem + 2.5vw, 4rem); }
 
+/* Two-column body (Discovery): full content width, equal columns on desktop */
+.ce-body--cols > * { max-width: none; }
+.cs .ce-body--cols p + p { margin-top: 1.25rem; } /* ~20px when stacked */
+@media (min-width: 900px) { /* both columns stay ~400px+ wide, a comfortable measure */
+  .ce-body--cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(3rem, 1.5rem + 2vw, 4rem); align-items: start; }
+  .cs .ce-body--cols p + p { margin-top: 0; }
+}
+
 @media (min-width: 900px) {
   .ce-section--split { display: grid; grid-template-columns: 4fr 6fr; column-gap: clamp(2.5rem, 1rem + 4vw, 6rem); align-items: start; }
   .ce-section--split .ce-head { max-width: 22rem; }
@@ -56,7 +64,7 @@
 
 /* ---------- Statement (like the About manifesto, a little smaller and left-aligned) ---------- */
 .cs .ce-statement {
-  max-width: 21em;
+  /* Full content width; balance keeps the lines even without hard breaks */
   font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem); /* 26 → 42px */
   font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; color: #4b4b4b; text-wrap: balance;
 }
